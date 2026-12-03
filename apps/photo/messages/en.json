@@ -19,7 +19,8 @@
   },
   "landing": {
     "galleryTitle": "A few real moments",
-    "testimonialTitle": "What couples say"
+    "testimonialTitle": "What couples say",
+    "cta": "Enter now"
   },
   "form": {
     "optional": "optional",

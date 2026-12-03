@@ -17,6 +17,9 @@ const HERO_ID = "inicio";
 
 type Props = PageProps<"/[locale]/landing/[slug]">;
 
+// Campaigns are edited in /admin: re-read them at most once a minute without a redeploy.
+export const revalidate = 60;
+
 export async function generateStaticParams() {
   return (await getCampaignSlugs()).map((slug) => ({ slug }));
 }
@@ -30,12 +33,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const languages = Object.fromEntries(routing.locales.map((l) => [l, getPathname({ locale: l, href: href(slug) })]));
   return {
     title: campaign.copy.metaTitle,
-    description: campaign.copy.metaDescription,
+    description: campaign.copy.metaDescription ?? campaign.copy.intro,
     alternates: {
       canonical: getPathname({ locale, href: href(slug) }),
       languages: { ...languages, "x-default": languages[routing.defaultLocale] },
     },
-    openGraph: { title: campaign.copy.metaTitle, description: campaign.copy.metaDescription, locale },
+    openGraph: { title: campaign.copy.metaTitle, description: campaign.copy.metaDescription ?? campaign.copy.intro, locale },
   };
 }
 
@@ -50,6 +53,7 @@ export default async function CampaignLanding({ params }: Props) {
     getFeaturedTestimonial(locale),
   ]);
   const { copy, images } = campaign;
+  const cta = copy.cta ?? t("cta");
   const otherLocale: Locale = locale === "es" ? "en" : "es";
 
   return (
@@ -83,7 +87,7 @@ export default async function CampaignLanding({ params }: Props) {
               )}
               <div className="mt-6">
                 <a href={`#${FORM_ID}`} className={buttonClasses("accent", "w-full sm:w-auto")}>
-                  {copy.cta}
+                  {cta}
                 </a>
               </div>
             </div>
@@ -149,7 +153,7 @@ export default async function CampaignLanding({ params }: Props) {
               </p>
             ))}
             <a href={`#${FORM_ID}`} className={buttonClasses("secondary", "mt-8")}>
-              {copy.cta}
+              {cta}
             </a>
           </div>
         </section>
@@ -169,7 +173,7 @@ export default async function CampaignLanding({ params }: Props) {
         </div>
       </footer>
 
-      <StickyCta label={copy.cta} heroId={HERO_ID} formId={FORM_ID} />
+      <StickyCta label={cta} heroId={HERO_ID} formId={FORM_ID} />
     </>
   );
 }
