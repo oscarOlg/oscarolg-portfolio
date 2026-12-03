@@ -1,86 +1,82 @@
 /**
  * Campaigns (landing pages like /landing/engagement-giveaway). ADR 0008 §3.
- * Today: JSON fixtures in src/content/campaigns. Session 3 replaces the body of these functions
- * with `getCampaign` from packages/db; pages and components don't change.
+ * The shape is `Campaign` from @oscarolg/db, plus the optional display fields below.
+ *
+ * Today the pages read the JSON fixtures in src/content/campaigns. Once the giveaway campaign is
+ * in the database, swap `getCampaign` to:
+ *   import { getCampaign as dbGetCampaign, getDb } from "@oscarolg/db";
+ *   return dbGetCampaign(getDb(), slug, locale);
  */
-import type { Locale } from "@/i18n/routing";
-import type { Photo } from "./photos";
+import {
+  type Campaign as DbCampaign,
+  type CampaignCopy as DbCampaignCopy,
+  type CampaignFieldConfig,
+  type CoreLeadField,
+  CORE_LEAD_FIELDS,
+  type Locale,
+  type Localized,
+  type PhotoRef,
+  pick,
+} from "@oscarolg/db";
 import engagementGiveaway from "@/content/campaigns/engagement-giveaway.json";
 
-export const CORE_FIELDS = ["name", "partnerName", "phone", "weddingDate", "venue", "message"] as const;
-export type CoreField = (typeof CORE_FIELDS)[number];
+export type { CoreLeadField };
+export { CORE_LEAD_FIELDS };
 
-export type CampaignField = {
-  id: string;
-  kind: "text" | "textarea" | "date" | "month" | "tel" | "select";
-  label: string;
-  required: boolean;
-  options?: string[];
-};
-
-export type CampaignCopy = {
-  metaTitle: string;
-  metaDescription: string;
-  eyebrow?: string;
-  title: string;
-  intro: string;
+/** DB copy + optional display extras (proposed to session 3 for the campaigns table). */
+export type CampaignCopy = DbCampaignCopy & {
+  /** Button text. Default: "Quiero participar". */
+  cta?: string;
+  /** Short line under the intro, e.g. what they win. */
   prize?: string;
-  cta: string;
-  stepsTitle: string;
-  steps: string[];
-  formTitle: string;
-  formIntro: string;
-  aboutTitle: string;
-  about: string[];
-  rules?: string;
+  /** Meta description for search/social. Default: the intro. */
+  metaDescription?: string;
 };
 
-export type Campaign = {
+export type Campaign = Omit<DbCampaign, "copy"> & {
+  copy: CampaignCopy;
+  /** Core fields the form shows, in this order (`name` always comes first). Default: all. */
+  coreFields: CoreLeadField[];
+};
+
+export type CampaignField = Campaign["fields"][number];
+
+/** A campaign stored with both languages, as in the DB row. */
+type CampaignRecord = {
   slug: string;
   type: string;
   active: boolean;
   startsAt: string | null;
   endsAt: string | null;
-  copy: CampaignCopy;
-  images: { hero: Photo; gallery: Photo[] };
-  /** Core fields the form shows, in order. `name` is always shown and required. */
-  coreFields: CoreField[];
-  /** Core fields this campaign makes required (besides `name`). */
-  required: CoreField[];
-  fields: CampaignField[];
-  whatsappTemplate: string;
-};
-
-type Localized<T> = { es: T; en: T };
-type CampaignRecord = Omit<Campaign, "copy" | "fields" | "whatsappTemplate" | "coreFields" | "required"> & {
   copy: Localized<CampaignCopy>;
-  coreFields: string[];
-  required: string[];
-  fields: (Omit<CampaignField, "label" | "options" | "kind"> & {
-    kind: string;
-    label: Localized<string>;
-    options?: Localized<string[]>;
-  })[];
-  whatsappTemplate: Localized<string>;
+  images: { hero: PhotoRef | null; gallery: PhotoRef[] };
+  coreFields?: CoreLeadField[];
+  requiredCoreFields: CoreLeadField[];
+  fields: CampaignFieldConfig[];
+  whatsappTemplate: Localized;
 };
 
-const records: CampaignRecord[] = [engagementGiveaway as CampaignRecord];
+const records = [engagementGiveaway as unknown as CampaignRecord];
 
-const isCoreField = (f: string): f is CoreField => (CORE_FIELDS as readonly string[]).includes(f);
-
-function resolve(record: CampaignRecord, locale: Locale): Campaign {
+function resolve(r: CampaignRecord, locale: Locale): Campaign {
   return {
-    ...record,
-    copy: record.copy[locale],
-    coreFields: record.coreFields.filter(isCoreField),
-    required: record.required.filter(isCoreField),
-    fields: record.fields.map((f) => ({
-      ...f,
-      kind: f.kind as CampaignField["kind"],
-      label: f.label[locale],
-      options: f.options?.[locale],
+    slug: r.slug,
+    type: r.type,
+    active: r.active,
+    startsAt: r.startsAt,
+    endsAt: r.endsAt,
+    copy: pick(r.copy, locale),
+    images: r.images,
+    coreFields: r.coreFields ?? [...CORE_LEAD_FIELDS],
+    required: r.requiredCoreFields,
+    fields: r.fields.map((f) => ({
+      id: f.id,
+      kind: f.kind,
+      label: pick(f.label, locale),
+      required: f.required,
+      ...(f.options ? { options: pick(f.options, locale) } : {}),
     })),
-    whatsappTemplate: record.whatsappTemplate[locale],
+    whatsappTemplate: pick(r.whatsappTemplate, locale),
   };
 }
 

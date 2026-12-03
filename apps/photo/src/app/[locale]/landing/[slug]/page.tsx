@@ -29,13 +29,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!campaign) return {};
   const languages = Object.fromEntries(routing.locales.map((l) => [l, getPathname({ locale: l, href: href(slug) })]));
   return {
-    title: campaign.copy.metaTitle,
-    description: campaign.copy.metaDescription,
+    title: campaign.copy.title,
+    description: campaign.copy.metaDescription ?? campaign.copy.intro,
     alternates: {
       canonical: getPathname({ locale, href: href(slug) }),
       languages: { ...languages, "x-default": languages[routing.defaultLocale] },
     },
-    openGraph: { title: campaign.copy.metaTitle, description: campaign.copy.metaDescription, locale },
+    openGraph: { title: campaign.copy.title, description: campaign.copy.metaDescription ?? campaign.copy.intro, locale },
   };
 }
 
@@ -50,6 +50,7 @@ export default async function CampaignLanding({ params }: Props) {
     getFeaturedTestimonial(locale),
   ]);
   const { copy, images } = campaign;
+  const cta = copy.cta ?? t("cta");
   const otherLocale: Locale = locale === "es" ? "en" : "es";
 
   return (
@@ -71,7 +72,7 @@ export default async function CampaignLanding({ params }: Props) {
       <main id="contenido">
         {/* Hero: photo first, promise, one action. */}
         <section id={HERO_ID} className="relative flex min-h-[88svh] items-end overflow-hidden bg-ink">
-          <Photo photo={images.hero} locale={locale} fill priority sizes="100vw" className="object-cover" />
+          {images.hero && <Photo photo={images.hero} locale={locale} fill priority sizes="100vw" className="object-cover" />}
           <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/50 to-ink/20 md:bg-gradient-to-r md:from-ink/80 md:via-ink/40 md:to-transparent" aria-hidden="true" />
           <div className="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-10 text-paper md:px-8 md:pb-16">
             <div className="max-w-xl">
@@ -83,7 +84,7 @@ export default async function CampaignLanding({ params }: Props) {
               )}
               <div className="mt-6">
                 <a href={`#${FORM_ID}`} className={buttonClasses("accent", "w-full sm:w-auto")}>
-                  {copy.cta}
+                  {cta}
                 </a>
               </div>
             </div>
@@ -92,7 +93,7 @@ export default async function CampaignLanding({ params }: Props) {
 
         {/* How it works + social proof, right before the form. */}
         <section className="mx-auto max-w-3xl px-4 py-14">
-          <h2 className="font-serif text-3xl">{copy.stepsTitle}</h2>
+          <h2 className="font-serif text-3xl">{t("stepsTitle")}</h2>
           <ol className="mt-6 space-y-5">
             {copy.steps.map((step, i) => (
               <li key={i} className="flex gap-4">
@@ -120,8 +121,8 @@ export default async function CampaignLanding({ params }: Props) {
         {/* The form. */}
         <section id={FORM_ID} className="bg-sand py-14" aria-labelledby={`${FORM_ID}-title`}>
           <div className="mx-auto max-w-xl px-4">
-            <h2 id={`${FORM_ID}-title`} className="font-serif text-3xl">{copy.formTitle}</h2>
-            <p className="mt-3 text-muted">{copy.formIntro}</p>
+            <h2 id={`${FORM_ID}-title`} className="font-serif text-3xl">{t("formTitle")}</h2>
+            <p className="mt-3 text-muted">{t("formIntro")}</p>
             <div className="mt-8">
               <LeadForm source={campaign.slug} coreFields={campaign.coreFields} required={campaign.required} fields={campaign.fields} />
             </div>
@@ -142,12 +143,14 @@ export default async function CampaignLanding({ params }: Props) {
         <section className="mx-auto grid max-w-5xl items-center gap-8 px-4 pb-16 sm:grid-cols-2">
           <Photo photo={site.oscarPhoto} locale={locale} sizes="(min-width: 640px) 50vw, 100vw" className="aspect-[4/5] w-full object-cover" />
           <div>
-            <h2 className="font-serif text-3xl">{copy.aboutTitle}</h2>
-            {copy.about.map((p, i) => (
-              <p key={i} className="mt-4 text-lg">{p}</p>
+            <h2 className="font-serif text-3xl">{t("aboutTitle")}</h2>
+            {t.raw("about").map((p: string, i: number) => (
+              <p key={i} className="mt-4 text-lg">
+                {p}
+              </p>
             ))}
             <a href={`#${FORM_ID}`} className={buttonClasses("secondary", "mt-8")}>
-              {copy.cta}
+              {cta}
             </a>
           </div>
         </section>
@@ -167,7 +170,7 @@ export default async function CampaignLanding({ params }: Props) {
         </div>
       </footer>
 
-      <StickyCta label={copy.cta} heroId={HERO_ID} formId={FORM_ID} />
+      <StickyCta label={cta} heroId={HERO_ID} formId={FORM_ID} />
     </>
   );
 }

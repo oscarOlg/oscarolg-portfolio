@@ -4,11 +4,14 @@ import { useLocale, useTranslations } from "next-intl";
 import { startTransition, useActionState, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { submitLead } from "@/app/actions/submit-lead";
 import { Link } from "@/i18n/navigation";
-import type { Campaign, CoreField } from "@/lib/campaigns";
-import { UTM_FIELDS, type LeadErrorCode, type LeadResult } from "@/lib/leads/schema";
-import { whatsappUrl } from "@/lib/whatsapp";
+import type { Campaign, CoreLeadField } from "@/lib/campaigns";
+import type { LeadErrorCode, LeadResult } from "@/lib/leads/schema";
 
 type Props = Pick<Campaign, "coreFields" | "required" | "fields"> & { source: string };
+
+const UTM_FIELDS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid"] as const;
+/** Plain chat link, for when something fails and they should just write directly. */
+const WHATSAPP_CHAT = `https://wa.me/${(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "")}`;
 
 const inputClass =
   "w-full rounded-none border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-muted " +
@@ -53,8 +56,8 @@ export function LeadForm({ source, coreFields, required, fields }: Props) {
     startTransition(() => dispatch(data));
   }
 
-  const isRequired = (f: CoreField) => f === "name" || required.includes(f);
-  const shown = new Set<CoreField>(["name", ...coreFields]);
+  const isRequired = (f: CoreLeadField) => required.includes(f);
+  const shown = new Set<CoreLeadField>(coreFields);
   const errorFor = (name: string) => errors[name]?.[0];
   const hasErrors = Object.keys(errors).length > 0;
 
@@ -76,7 +79,7 @@ export function LeadForm({ source, coreFields, required, fields }: Props) {
             {state.formError === "server" && (
               <>
                 {" "}
-                <a href={whatsappUrl()} className="font-bold underline">
+                <a href={WHATSAPP_CHAT} className="font-bold underline">
                   WhatsApp
                 </a>
               </>
@@ -85,11 +88,9 @@ export function LeadForm({ source, coreFields, required, fields }: Props) {
         )}
       </div>
 
-      {shown.has("name") && (
-        <Field name="name" label={t("name")} required error={errorFor("name")}>
-          {(p) => <input {...p} type="text" autoComplete="name" className={inputClass} />}
-        </Field>
-      )}
+      <Field name="name" label={t("name")} required error={errorFor("name")}>
+        {(p) => <input {...p} type="text" autoComplete="name" className={inputClass} />}
+      </Field>
       {shown.has("partnerName") && (
         <Field name="partnerName" label={t("partnerName")} required={isRequired("partnerName")} error={errorFor("partnerName")}>
           {(p) => <input {...p} type="text" autoComplete="off" className={inputClass} />}

@@ -19,7 +19,16 @@
   },
   "landing": {
     "galleryTitle": "A few real moments",
-    "testimonialTitle": "What couples say"
+    "testimonialTitle": "What couples say",
+    "stepsTitle": "How to enter",
+    "formTitle": "Tell me about you two",
+    "formIntro": "When you send it, WhatsApp opens with your message ready to go. I'll reply in the same chat.",
+    "cta": "Enter the giveaway",
+    "aboutTitle": "Hi, I'm Oscar",
+    "about": [
+      "I'm a wedding photographer based in Ciudad Juárez. I'm an introvert by nature: I'd rather observe and keep things calm than interrupt every moment to make you pose.",
+      "I'll give you gentle direction so you look natural and feel at ease in front of the camera, even if it's your first session."
+    ]
   },
   "form": {
     "optional": "optional",

@@ -1,0 +1,166 @@
+// @vitest-environment node
+// Integration test: the real action against a real (in-memory) Postgres with the real migrations.
+import { type Db, createCampaign, getLead, listLeads } from "@oscarolg/db";
+import { createTestDb } from "@oscarolg/db/testing";
+import { randomUUID } from "node:crypto";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+const state = vi.hoisted(() => ({
+  db: null as unknown,
+  dbDown: false,
+  ip: "203.0.113.10",
+  cookies: {} as Record<string, string>,
+}));
+
+vi.mock("server-only", () => ({}));
+vi.mock("next/headers", () => ({
+  headers: async () => new Headers({ "x-forwarded-for": `${state.ip}, 10.0.0.1` }),
+  cookies: async () => ({ get: (name: string) => (name in state.cookies ? { value: state.cookies[name] } : undefined) }),
+}));
+vi.mock("@oscarolg/db", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@oscarolg/db")>();
+  return {
+    ...real,
+    getDb: () => {
+      if (state.dbDown) throw new real.DatabaseNotConfiguredError();
+      return state.db;
+    },
+  };
+});
+
+const { submitLead } = await import("./submit-lead");
+
+let close: () => Promise<void>;
+beforeAll(async () => {
+  const t = await createTestDb();
+  state.db = t.db;
+  close = t.close;
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER = "+52 656 000 0000";
+  await createCampaign(t.db, {
+    slug: "engagement-giveaway",
+    type: "giveaway",
+    active: true,
+    copy: { es: { title: "t", intro: "i", steps: [] } },
+    fields: [{ id: "hasPhotographer", kind: "select", label: { es: "¿Ya tienen fotógrafo?" }, required: true, options: { es: ["Sí", "No"] } }],
+    requiredCoreFields: ["phone"],
+    whatsappTemplate: { es: "¡Hola, Oscar! Queremos participar 💍\n\n{details}" },
+  });
+});
+afterAll(async () => close());
+beforeEach(() => {
+  state.dbDown = false;
+  state.ip = `203.0.113.${Math.floor(Math.random() * 250)}`;
+  state.cookies = {};
+});
+
+function form(fields: Record<string, string>): FormData {
+  const fd = new FormData();
+  for (const [k, v] of Object.entries(fields)) fd.set(k, v);
+  return fd;
+}
+
+const giveawayEntry = (extra: Record<string, string> = {}) =>
+  form({
+    source: "engagement-giveaway",
+    locale: "es",
+    name: "Ana",
+    partnerName: "Luis",
+    phone: "656 123 4567",
+    weddingDate: "2027-10",
+    message: "Nuestra historia de prueba.",
+    "answers.hasPhotographer": "No",
+    eventId: randomUUID(),
+    utm_source: "facebook",
+    fbclid: "abc123",
+    ...extra,
+  });
+
+describe("submitLead", () => {
+  it("saves a giveaway entry and returns the WhatsApp link", async () => {
+    state.cookies = { _fbp: "fb.1.1.111" };
+    const result = await submitLead(null, giveawayEntry());
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+
+    const url = new URL(result.whatsappUrl);
+    expect(url.origin + url.pathname).toBe("https://wa.me/526560000000");
+    expect(url.searchParams.get("text")).toContain("Queremos participar");
+    expect(url.searchParams.get("text")).toContain("Fecha de boda: octubre de 2027");
+    expect(url.searchParams.get("text")).toContain("¿Ya tienen fotógrafo? No");
+
+    const saved = await getLead(state.db as Db, result.leadId!);
+    expect(saved).toMatchObject({
+      source: "engagement-giveaway",
+      status: "new",
+      name: "Ana",
+      phone: "+526561234567",
+      phoneRaw: "656 123 4567",
+      weddingDate: "2027-10-01",
+      weddingDatePrecision: "month",
+      answers: { hasPhotographer: "No" },
+      utmSource: "facebook",
+      fbp: "fb.1.1.111",
+      eventId: result.eventId,
+    });
+    expect(saved?.fbc).toMatch(/^fb\.1\.\d+\.abc123$/);
+    expect(saved?.campaignId).not.toBeNull();
+    expect(saved?.ipHash).toHaveLength(64); // hashed, never the raw IP
+    expect(saved?.ipHash).not.toContain("203.0.113");
+  });
+
+  it("applies the campaign's rules", async () => {
+    const result = await submitLead(null, giveawayEntry({ phone: "", "answers.hasPhotographer": "" }));
+    expect(result).toEqual({
+      ok: false,
+      fieldErrors: { phone: ["required"], "answers.hasPhotographer": ["required"] },
+    });
+  });
+
+  it("makes an eventId when the browser didn't send one (no JavaScript)", async () => {
+    const fd = giveawayEntry();
+    fd.delete("eventId");
+    const result = await submitLead(null, fd);
+    expect(result.ok && result.eventId).toMatch(/^[0-9a-f-]{36}$/);
+  });
+
+  it("saves one lead when the same submission arrives twice", async () => {
+    const eventId = randomUUID();
+    const a = await submitLead(null, giveawayEntry({ eventId }));
+    const b = await submitLead(null, giveawayEntry({ eventId }));
+    expect(a.ok && b.ok && a.leadId === b.leadId).toBe(true);
+  });
+
+  it("rate-limits a visitor after 5 leads in 10 minutes", async () => {
+    for (let i = 0; i < 5; i++) expect((await submitLead(null, giveawayEntry())).ok).toBe(true);
+    expect(await submitLead(null, giveawayEntry())).toEqual({ ok: false, fieldErrors: {}, formError: "rate_limited" });
+  });
+
+  it("silently drops bots that fill the honeypot", async () => {
+    const before = (await listLeads(state.db as Db, {}, 1000)).length;
+    const result = await submitLead(null, giveawayEntry({ website: "http://spam.example" }));
+    expect(result).toMatchObject({ ok: true, leadId: null });
+    expect((await listLeads(state.db as Db, {}, 1000)).length).toBe(before);
+  });
+
+  it("still sends the couple to WhatsApp when the database is down, and logs no personal data", async () => {
+    state.dbDown = true;
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const result = await submitLead(null, giveawayEntry());
+    expect(result).toMatchObject({ ok: true, leadId: null });
+    expect(result.ok && result.whatsappUrl).toContain("https://wa.me/");
+    const logged = JSON.stringify(log.mock.calls);
+    expect(logged).not.toContain("Ana");
+    expect(logged).not.toContain("656 123 4567");
+    log.mockRestore();
+  });
+
+  it("works for the general contact form", async () => {
+    const result = await submitLead(null, form({ source: "contact", locale: "en", name: "Sam", eventId: randomUUID() }));
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(new URL(result.whatsappUrl).searchParams.get("text")).toBe(
+        "Hi Oscar! I'd love to talk about photos for our wedding.\n\nNames: Sam",
+      );
+    }
+  });
+});

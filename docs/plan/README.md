@@ -131,13 +131,14 @@ Session 1 should finish before 2, 3 and the code part of 5.
 | ADR | Decision | Status |
 |---|---|---|
 | [0001](../adr/0001-rebuild-as-monorepo.md) | Rebuild in this repo as a pnpm/Turborepo monorepo | Accepted |
-| [0002](../adr/0002-content-and-media.md) | Drop Sanity; Postgres + Cloudinary + in-repo copy; own `/admin` | Proposed |
+| [0002](../adr/0002-content-and-media.md) | Drop Sanity; Postgres + Cloudinary + in-repo copy; own `/admin` | Accepted |
 | [0003](../adr/0003-dev-portfolio-location.md) | Dev portfolio = `apps/dev` on a free subdomain | Proposed |
 | [0004](../adr/0004-monorepo-layout-and-legacy-cutover.md) | Live site moves unchanged to `legacy/` (npm, outside the workspace); Vercel Root Directory → `legacy` at merge | Accepted |
 | [0005](../adr/0005-ci-pipeline.md) | GitHub Actions + Turborepo `--affected`; legacy lint/tests non-blocking | Accepted |
 | [0006](../adr/0006-claude-code-setup.md) | CLAUDE.md files for knowledge; 2 subagents + `/prelaunch-check`; Copilot agents removed | Accepted |
 | [0007](../adr/0007-hosting-plan.md) | Stay on Vercel Hobby for now; choose Pro or Cloudflare before launch | Proposed |
 | [0008](../adr/0008-photo-site-contracts.md) | Photo site ↔ backend contracts: Cloudinary `next/image` loader, one `submitLead` Server Action, campaign config shape | Accepted |
+| [0009](../adr/0009-admin-auth.md) | Admin login: one scrypt-hashed password + signed cookie, no auth library | Accepted |
 
 ## Open questions (for Oscar)
 

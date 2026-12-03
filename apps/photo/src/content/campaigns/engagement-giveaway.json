@@ -1,5 +1,5 @@
 {
-  "$comment": "Fixture with the same shape as the campaigns table (ADR 0008). Replaced by the DB in session 3. Photos temporarily point at the old Sanity CDN.",
+  "$comment": "Fixture in the shape of a campaigns row (ADR 0008, @oscarolg/db). Seed for the DB; photos temporarily point at the old Sanity CDN.",
   "slug": "engagement-giveaway",
   "type": "giveaway",
   "active": true,
@@ -37,17 +37,36 @@
       }
     ]
   },
-  "coreFields": ["name", "partnerName", "phone", "weddingDate", "venue", "message"],
-  "required": ["message"],
+  "coreFields": [
+    "partnerName",
+    "phone",
+    "weddingDate",
+    "venue",
+    "message"
+  ],
+  "requiredCoreFields": [
+    "message"
+  ],
   "fields": [
     {
       "id": "hasPhotographer",
       "kind": "select",
       "required": true,
-      "label": { "es": "¿Ya tienen fotógrafo de boda?", "en": "Do you already have a wedding photographer?" },
+      "label": {
+        "es": "¿Ya tienen fotógrafo de boda?",
+        "en": "Do you already have a wedding photographer?"
+      },
       "options": {
-        "es": ["Todavía no", "Estamos decidiendo", "Sí, ya apartamos"],
-        "en": ["Not yet", "We're deciding", "Yes, already booked"]
+        "es": [
+          "Todavía no",
+          "Estamos decidiendo",
+          "Sí, ya apartamos"
+        ],
+        "en": [
+          "Not yet",
+          "We're deciding",
+          "Yes, already booked"
+        ]
       }
     },
     {
@@ -59,61 +78,55 @@
         "en": "What have you set aside for wedding photography?"
       },
       "options": {
-        "es": ["Aún no lo sabemos", "Menos de $10,000 MXN", "$10,000 a $15,000 MXN", "$15,000 a $20,000 MXN", "Más de $20,000 MXN"],
-        "en": ["We don't know yet", "Under $10,000 MXN", "$10,000 to $15,000 MXN", "$15,000 to $20,000 MXN", "Over $20,000 MXN"]
+        "es": [
+          "Aún no lo sabemos",
+          "Menos de $10,000 MXN",
+          "$10,000 a $15,000 MXN",
+          "$15,000 a $20,000 MXN",
+          "Más de $20,000 MXN"
+        ],
+        "en": [
+          "We don't know yet",
+          "Under $10,000 MXN",
+          "$10,000 to $15,000 MXN",
+          "$15,000 to $20,000 MXN",
+          "Over $20,000 MXN"
+        ]
       }
     }
   ],
   "copy": {
     "es": {
-      "metaTitle": "Sesión de compromiso de regalo",
       "metaDescription": "¿Recién comprometidos? Participen para ganar una sesión de compromiso con Oscar Olg, fotógrafo de bodas en Ciudad Juárez y El Paso.",
       "eyebrow": "¿Recién comprometidos?",
       "title": "Ganen una sesión de compromiso",
       "intro": "Estoy eligiendo a un grupo pequeño de parejas que buscan fotógrafo de boda para regalarles una sesión de compromiso. Es la mejor forma de conocernos antes del gran día.",
       "prize": "Sesión de compromiso de regalo, valorada en $3,000 MXN",
       "cta": "Quiero participar",
-      "stepsTitle": "Cómo participar",
       "steps": [
         "Cuéntenme su historia en el formulario.",
         "Les respondo por WhatsApp. Si son seleccionados, agendamos una videollamada breve.",
         "Hacemos su sesión en la locación que ustedes elijan."
       ],
-      "formTitle": "Cuéntenme de ustedes",
-      "formIntro": "Al enviar, se abrirá WhatsApp con su mensaje listo. Les respondo en el mismo chat.",
-      "aboutTitle": "Hola, soy Oscar",
-      "about": [
-        "Soy fotógrafo de bodas en Ciudad Juárez. Por naturaleza soy introvertido: prefiero observar y crear un espacio tranquilo a interrumpir cada momento para pedirles que posen.",
-        "Les doy una guía suave para que se vean naturales y se sientan cómodos frente a la cámara, aunque sea su primera sesión."
-      ],
       "rules": "Para parejas que se casan en Ciudad Juárez, El Paso o alrededores. Elijo a las parejas según su historia y mi disponibilidad de fechas."
     },
     "en": {
-      "metaTitle": "Free engagement session giveaway",
       "metaDescription": "Just engaged? Enter to win an engagement session with Oscar Olg, wedding photographer in Ciudad Juárez and El Paso.",
       "eyebrow": "Just engaged?",
       "title": "Win an engagement session",
       "intro": "I'm choosing a small group of couples who are looking for their wedding photographer and gifting them an engagement session. It's the best way to get to know each other before the big day.",
       "prize": "Free engagement session, a $3,000 MXN value",
       "cta": "Enter the giveaway",
-      "stepsTitle": "How to enter",
       "steps": [
         "Tell me your story in the form.",
         "I'll reply on WhatsApp. If you're selected, we'll set up a short video call.",
         "We do your session at a location you choose."
       ],
-      "formTitle": "Tell me about you two",
-      "formIntro": "When you send it, WhatsApp opens with your message ready to go. I'll reply in the same chat.",
-      "aboutTitle": "Hi, I'm Oscar",
-      "about": [
-        "I'm a wedding photographer based in Ciudad Juárez. I'm an introvert by nature: I'd rather observe and keep things calm than interrupt every moment to make you pose.",
-        "I'll give you gentle direction so you look natural and feel at ease in front of the camera, even if it's your first session."
-      ],
       "rules": "For couples getting married in Ciudad Juárez, El Paso or nearby. I choose couples based on their story and my date availability."
     }
   },
   "whatsappTemplate": {
-    "es": "Hola Oscar, queremos participar en el giveaway de sesión de compromiso.\n\nNombre: {name}\nPareja: {partnerName}\nTeléfono: {phone}\nFecha de boda: {weddingDate}\nLugar: {venue}\n¿Ya tienen fotógrafo?: {answers.hasPhotographer}\nInversión contemplada: {answers.budget}\n\nNuestra historia:\n{message}",
-    "en": "Hi Oscar, we'd like to enter the engagement session giveaway.\n\nName: {name}\nPartner: {partnerName}\nPhone: {phone}\nWedding date: {weddingDate}\nVenue: {venue}\nPhotographer booked?: {answers.hasPhotographer}\nPhotography budget: {answers.budget}\n\nOur story:\n{message}"
+    "es": "¡Hola, Oscar! Queremos participar en el giveaway de sesión de compromiso.\n\n{details}",
+    "en": "Hi Oscar! We'd like to enter the engagement session giveaway.\n\n{details}"
   }
 }

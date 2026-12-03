@@ -1,49 +1,82 @@
 import { describe, expect, it } from "vitest";
-import { normalizePhone, parseLead } from "./schema";
+import { formDataToObject, parseWeddingDate, validateLead, type LeadFormConfig } from "./schema";
 
-const campaign = {
-  coreFields: ["name", "phone", "weddingDate", "message"] as const,
-  required: ["message"] as const,
-  fields: [{ id: "budget", kind: "select" as const, label: "x", required: true, options: ["A", "B"] }],
+const valid = { source: "engagement-giveaway", locale: "es", name: "Ana", answers: {} };
+
+const giveaway: LeadFormConfig = {
+  required: ["phone"],
+  fields: [
+    { id: "hasPhotographer", kind: "select", label: "¿Ya tienen fotógrafo?", required: true, options: ["Sí", "No"] },
+    { id: "budget", kind: "text", label: "Presupuesto", required: false },
+  ],
 };
-const c = { ...campaign, coreFields: [...campaign.coreFields], required: [...campaign.required] };
 
-function form(values: Record<string, string>) {
-  const fd = new FormData();
-  const base = { source: "engagement-giveaway", locale: "es", eventId: "6f1c2a8e-4b9d-4c3e-9a51-2f0e7d6b1a23" };
-  for (const [k, v] of Object.entries({ ...base, ...values })) fd.set(k, v);
-  return fd;
-}
-
-describe("parseLead", () => {
-  it("accepts a valid entry and normalizes the phone", () => {
-    const r = parseLead(form({ name: "Ana", message: "Hola", "answers.budget": "A", phone: "656 123 4567", weddingDate: "2027-06" }), c);
-    expect(r.success).toBe(true);
-    if (r.success) expect(r.data.phone).toBe("+526561234567");
-  });
-
-  it("returns error codes keyed by FormData name", () => {
-    const r = parseLead(form({ name: "", "answers.budget": "Z", weddingDate: "junio", phone: "12" }), c);
-    expect(r.success).toBe(false);
-    if (!r.success) {
-      expect(r.fieldErrors.name).toEqual(["required"]);
-      expect(r.fieldErrors.message).toEqual(["required"]);
-      expect(r.fieldErrors["answers.budget"]).toEqual(["invalid"]);
-      expect(r.fieldErrors.weddingDate).toEqual(["invalid_date"]);
-      expect(r.fieldErrors.phone).toEqual(["invalid_phone"]);
-    }
-  });
-
-  it("rejects a filled honeypot", () => {
-    const r = parseLead(form({ name: "Bot", message: "x", "answers.budget": "A", website: "spam.example" }), c);
-    expect(r.success).toBe(false);
+describe("parseWeddingDate", () => {
+  it("accepts real days and months only", () => {
+    expect(parseWeddingDate("2027-02-28")).toEqual({ date: "2027-02-28", precision: "day" });
+    expect(parseWeddingDate("2027-10")).toEqual({ date: "2027-10-01", precision: "month" });
+    expect(parseWeddingDate("2027-02-30")).toBeNull();
+    expect(parseWeddingDate("2027-13")).toBeNull();
+    expect(parseWeddingDate("16/10/2027")).toBeNull();
   });
 });
 
-describe("normalizePhone", () => {
-  it("guesses the country from the area code", () => {
-    expect(normalizePhone("(915) 555-0100")).toBe("+19155550100");
-    expect(normalizePhone("+52 656 123 4567")).toBe("+526561234567");
-    expect(normalizePhone("ext 12")).toBe("ext 12");
+describe("formDataToObject", () => {
+  it("groups answers.<id> fields", () => {
+    const fd = new FormData();
+    fd.set("name", "Ana");
+    fd.set("answers.budget", "algo");
+    expect(formDataToObject(fd)).toEqual({ name: "Ana", answers: { budget: "algo" } });
+  });
+});
+
+describe("validateLead", () => {
+  it("accepts the minimum contact form and drops empty optionals", () => {
+    const result = validateLead({ ...valid, source: "contact", partnerName: "  ", venue: "" }, null);
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.data.name).toBe("Ana");
+      expect(result.data.partnerName).toBeUndefined();
+      expect(result.data.answers).toEqual({});
+    }
+  });
+
+  it("returns error codes keyed by field name", () => {
+    const result = validateLead(
+      { source: "contact", locale: "fr", name: "", phone: "12", weddingDate: "mañana", message: "x".repeat(3001), answers: {} },
+      null,
+    );
+    expect(result).toEqual({
+      success: false,
+      fieldErrors: {
+        locale: ["invalid"],
+        name: ["required"],
+        phone: ["invalid_phone"],
+        weddingDate: ["invalid_date"],
+        message: ["too_long"],
+      },
+    });
+  });
+
+  it("applies the campaign's required core fields and extra questions", () => {
+    const result = validateLead({ ...valid, answers: { hasPhotographer: "Tal vez", unknown: "x" } }, giveaway);
+    expect(result).toEqual({
+      success: false,
+      fieldErrors: { phone: ["required"], "answers.hasPhotographer": ["invalid"] },
+    });
+  });
+
+  it("keeps only known answers", () => {
+    const result = validateLead({ ...valid, phone: "656 123 4567", answers: { hasPhotographer: "No", unknown: "x" } }, giveaway);
+    expect(result.success && result.data.answers).toEqual({ hasPhotographer: "No" });
+  });
+
+  it("ignores a broken eventId or utm instead of failing the couple", () => {
+    const result = validateLead({ ...valid, eventId: "not-a-uuid", utm_source: "x".repeat(500) }, null);
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.data.eventId).toBeUndefined();
+      expect(result.data.utm_source).toBeUndefined();
+    }
   });
 });
