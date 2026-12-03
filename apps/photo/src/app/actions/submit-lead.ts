@@ -1,16 +1,9 @@
 "use server";
 // The one Server Action behind every lead form (ADR 0008 §2).
 // Order: validate → save → WhatsApp link → return. A database problem never blocks the couple.
-import {
-  type CampaignRow,
-  type Locale,
-  countLeadsFromIpSince,
-  getCampaignRow,
-  getDb,
-  insertLead,
-  toCampaign,
-} from "@oscarolg/db";
+import { type Locale, countLeadsFromIpSince, getDb, insertLead } from "@oscarolg/db";
 import { randomUUID } from "node:crypto";
+import { resolveCampaign } from "@/lib/campaigns";
 import { formDataToObject, type LeadResult, parseWeddingDate, validateLead } from "@/lib/leads/schema";
 import { normalizePhone } from "@/lib/leads/phone";
 import { DEFAULT_TEMPLATES, buildWhatsAppMessage, buildWhatsAppUrl } from "@/lib/leads/whatsapp";
@@ -28,14 +21,10 @@ export async function submitLead(_prev: LeadResult | null, formData: FormData): 
     typeof input.eventId === "string" && /^[0-9a-f-]{36}$/i.test(input.eventId) ? input.eventId : randomUUID();
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "";
 
-  // 1. Campaign config (which fields are required). If the DB is down we validate the basics only.
-  let campaignRow: CampaignRow | null = null;
-  try {
-    if (source !== "contact") campaignRow = await getCampaignRow(getDb(), source);
-  } catch (error) {
-    logDbError("campaign", eventId, error);
-  }
-  const campaign = campaignRow ? toCampaign(campaignRow, locale) : null;
+  // 1. Campaign config (which fields are required): from the DB, or the fixture if the DB has no
+  //    row or is down. With neither, only the basics are validated.
+  const resolved = source === "contact" ? null : await resolveCampaign(source, locale);
+  const campaign = resolved?.campaign ?? null;
 
   // 2. Validate.
   const result = validateLead(input, campaign);
@@ -62,7 +51,7 @@ export async function submitLead(_prev: LeadResult | null, formData: FormData): 
     const wedding = lead.weddingDate ? parseWeddingDate(lead.weddingDate) : null;
     const { fbp, fbc } = await metaCookies(lead.fbclid);
     leadId = await insertLead(db, {
-      campaignId: campaignRow?.id ?? null,
+      campaignId: resolved?.campaignId ?? null,
       source: lead.source,
       locale,
       name: lead.name,

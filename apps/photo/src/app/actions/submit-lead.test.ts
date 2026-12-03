@@ -146,13 +146,39 @@ describe("submitLead", () => {
   it("still sends the couple to WhatsApp when the database is down, and logs no personal data", async () => {
     state.dbDown = true;
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
-    const result = await submitLead(null, giveawayEntry());
+    // With the DB down the JSON fixture's rules apply, so use answers from its option lists.
+    const result = await submitLead(
+      null,
+      giveawayEntry({ "answers.hasPhotographer": "Todavía no", "answers.budget": "Aún no lo sabemos" }),
+    );
     expect(result).toMatchObject({ ok: true, leadId: null });
     expect(result.ok && result.whatsappUrl).toContain("https://wa.me/");
     const logged = JSON.stringify(log.mock.calls);
     expect(logged).not.toContain("Ana");
     expect(logged).not.toContain("656 123 4567");
     log.mockRestore();
+  });
+
+  it("uses the JSON campaign fixture when the database can't be reached", async () => {
+    state.dbDown = true;
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const result = await submitLead(
+      null,
+      form({
+        source: "engagement-giveaway",
+        locale: "es",
+        name: "Ana",
+        message: "Historia de prueba.",
+        "answers.hasPhotographer": "Todavía no",
+        "answers.budget": "Aún no lo sabemos",
+        eventId: randomUUID(),
+      }),
+    );
+    log.mockRestore();
+    expect(result.ok).toBe(true);
+    const text = result.ok ? new URL(result.whatsappUrl).searchParams.get("text") : "";
+    expect(text).toContain("Queremos participar en el giveaway"); // fixture template, not the default
+    expect(text).toContain("Todavía no"); // campaign answers kept
   });
 
   it("works for the general contact form", async () => {

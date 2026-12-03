@@ -1,56 +1,51 @@
 /**
  * Campaigns (landing pages like /landing/engagement-giveaway). ADR 0008 §3.
- * The shape is `Campaign` from @oscarolg/db.
  *
- * Today the pages read the JSON fixtures in src/content/campaigns. Once the giveaway campaign is
- * in the database, swap `getCampaign` to:
- *   import { getCampaign as dbGetCampaign, getDb } from "@oscarolg/db";
- *   return dbGetCampaign(getDb(), slug, locale);
+ * Source of truth: the `campaigns` table (edited in /admin). The JSON files in
+ * src/content/campaigns are the fallback when the database has no row for that slug or isn't
+ * reachable (local dev without DATABASE_URL, CI builds, an outage), so the giveaway page and its
+ * form keep working either way. `pnpm --filter photo db:seed-campaigns` copies them into the DB.
  */
 import {
   type Campaign,
-  type CampaignCopy,
   type CampaignFieldConfig,
-  type CoreLeadField,
+  type CampaignRow,
+  CORE_LEAD_FIELDS,
+  DatabaseNotConfiguredError,
   type Locale,
-  type Localized,
-  type PhotoRef,
+  type NewCampaign,
+  getCampaignRow,
+  getDb,
+  listCampaigns,
   pick,
+  toCampaign,
 } from "@oscarolg/db";
 import engagementGiveaway from "@/content/campaigns/engagement-giveaway.json";
 
-export type { Campaign, CampaignCopy, CoreLeadField };
-
+export type { Campaign, CampaignCopy, CoreLeadField } from "@oscarolg/db";
+export { CORE_LEAD_FIELDS };
 export type CampaignField = Campaign["fields"][number];
 
-/** A campaign stored with both languages, as in the DB row. */
-type CampaignRecord = {
-  slug: string;
-  type: string;
-  active: boolean;
+/** A campaign stored with both languages: the JSON fixture shape, same as a DB row. */
+export type CampaignRecord = Omit<NewCampaign, "id" | "startsAt" | "endsAt" | "createdAt" | "updatedAt"> & {
   startsAt: string | null;
   endsAt: string | null;
-  copy: Localized<CampaignCopy>;
-  images: { hero: PhotoRef | null; gallery: PhotoRef[] };
-  coreFields: CoreLeadField[];
-  requiredCoreFields: CoreLeadField[];
   fields: CampaignFieldConfig[];
-  whatsappTemplate: Localized;
 };
 
-const records = [engagementGiveaway as unknown as CampaignRecord];
+export const FIXTURES: CampaignRecord[] = [engagementGiveaway as unknown as CampaignRecord];
 
-function resolve(r: CampaignRecord, locale: Locale): Campaign {
+function resolveFixture(r: CampaignRecord, locale: Locale): Campaign {
   return {
     slug: r.slug,
     type: r.type,
-    active: r.active,
+    active: r.active ?? false,
     startsAt: r.startsAt,
     endsAt: r.endsAt,
     copy: pick(r.copy, locale),
-    images: r.images,
-    coreFields: r.coreFields,
-    required: r.requiredCoreFields,
+    images: r.images ?? { hero: null, gallery: [] },
+    coreFields: r.coreFields?.length ? r.coreFields : [...CORE_LEAD_FIELDS],
+    required: r.requiredCoreFields ?? [],
     fields: r.fields.map((f) => ({
       id: f.id,
       kind: f.kind,
@@ -62,12 +57,54 @@ function resolve(r: CampaignRecord, locale: Locale): Campaign {
   };
 }
 
-/** Active campaign by slug, or null (the page then 404s). */
-export async function getCampaign(slug: string, locale: Locale): Promise<Campaign | null> {
-  const record = records.find((r) => r.slug === slug && r.active);
-  return record ? resolve(record, locale) : null;
+/** DB row for this slug, or null if there's none or the DB can't be reached. Never throws. */
+async function dbRow(slug: string): Promise<CampaignRow | null> {
+  try {
+    return await getCampaignRow(getDb(), slug);
+  } catch (error) {
+    if (!(error instanceof DatabaseNotConfiguredError)) {
+      console.error("[campaigns] database read failed, using fixtures", { name: (error as Error)?.name });
+    }
+    return null;
+  }
 }
 
+function withDefaults(c: Campaign): Campaign {
+  return { ...c, coreFields: c.coreFields.length ? c.coreFields : [...CORE_LEAD_FIELDS] };
+}
+
+/**
+ * Campaign + its DB id, active or not. Used by the lead Server Action: an entry is accepted
+ * (and saved) even if the campaign just ended, so no couple gets an error.
+ * `campaignId` is null when the config came from a fixture.
+ */
+export async function resolveCampaign(
+  slug: string,
+  locale: Locale,
+): Promise<{ campaign: Campaign; campaignId: string | null } | null> {
+  const row = await dbRow(slug);
+  if (row) return { campaign: withDefaults(toCampaign(row, locale)), campaignId: row.id };
+  const fixture = FIXTURES.find((r) => r.slug === slug);
+  return fixture ? { campaign: resolveFixture(fixture, locale), campaignId: null } : null;
+}
+
+/** Active campaign by slug, or null (the page then 404s). */
+export async function getCampaign(slug: string, locale: Locale): Promise<Campaign | null> {
+  const found = await resolveCampaign(slug, locale);
+  return found?.campaign.active ? found.campaign : null;
+}
+
+/** Slugs of active campaigns, from the DB plus fixtures not yet in the DB. */
 export async function getCampaignSlugs(): Promise<string[]> {
-  return records.filter((r) => r.active).map((r) => r.slug);
+  let rows: CampaignRow[] = [];
+  try {
+    rows = await listCampaigns(getDb());
+  } catch {
+    // No DB: fixtures only.
+  }
+  const inDb = new Set(rows.map((r) => r.slug));
+  return [
+    ...rows.filter((r) => r.active).map((r) => r.slug),
+    ...FIXTURES.filter((r) => r.active && !inDb.has(r.slug)).map((r) => r.slug),
+  ];
 }

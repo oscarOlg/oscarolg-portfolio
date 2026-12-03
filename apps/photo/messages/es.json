@@ -19,7 +19,8 @@
   },
   "landing": {
     "galleryTitle": "Algunos momentos reales",
-    "testimonialTitle": "Lo que dicen las parejas"
+    "testimonialTitle": "Lo que dicen las parejas",
+    "cta": "Quiero participar"
   },
   "form": {
     "optional": "opcional",
