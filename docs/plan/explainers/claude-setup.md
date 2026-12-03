@@ -14,6 +14,22 @@ The four files in `.github/agents/` mix **knowledge** (stack, prices, personas) 
 The knowledge is duplicated and already outdated (prices). Roles like "Business Strategist" don't
 need to be agents — a normal session with the right brief does that job better.
 
+## Review of the 4 existing agents (Dec 2026)
+
+| Agent | Verdict | Keep anything? |
+|---|---|---|
+| `portfolio-dev` (165 lines) | Replace. Mostly a manual for Sanity + seed scripts that the rebuild removes; would actively mislead. | Nothing — the new CLAUDE.md files cover stack and commands. |
+| `design-strategy` (185 lines) | Replace. A generic "senior developer" persona plus a list of best practices; no concrete procedure or output. | Its accessibility/mobile rules → the UX checklist of `ux-reviewer`. |
+| `business-strategy` (75 lines) | Remove. Strategy is better done in a normal session with the plan as context. | Its "key questions" → session 4/6 briefs. |
+| `marketing-analytics` (395 lines) | Replace. Built for a large-budget ads operation (40+ GA4 events, lookalikes, weekly ROAS); outdated prices. | Event names actually used; persona notes → brand brief. |
+
+Common issues: Copilot format (Claude Code doesn't load `.github/agents`), knowledge copied into
+each agent (goes stale), personas instead of tasks, no defined input/output.
+
+**What makes a good agent:** one clear job, a defined input ("a URL/page"), a defined output
+("a prioritized list of max 10 issues"), only the tools it needs, and it points to the
+source-of-truth docs instead of copying them.
+
 ## Proposed minimal set (create in session 1, add more only when a need repeats)
 **CLAUDE.md files**: root, `apps/photo`, `apps/dev`.
 

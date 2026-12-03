@@ -5,6 +5,14 @@
 ## Goal
 Make the business run smoothly for one person: less admin, fewer surprises, legally covered.
 
+## Stage
+Early: no SAT registration, contracts or T&C yet. Order for a starting business:
+1. Simple **contract + deposit** for every booking (protects income now).
+2. **Aviso de privacidad** on the website (the forms already collect personal data).
+3. Talk to an accountant about registering with SAT (small individual businesses often use
+   RESICO) — needed before giving facturas.
+4. The rest below as the business grows.
+
 ## Topics (pick in order of urgency)
 1. **Pricing & packages** — final wedding prices (one source of truth: the DB from session 3),
    portrait price list, deposits and payment schedule.

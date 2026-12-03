@@ -6,6 +6,14 @@
 Know exactly which ads and channels produce **booked weddings**, and open a paid portrait
 channel. Mostly strategy and content; code parts are coordinated with sessions 2–3.
 
+## Reality check
+Budget is 250–500 MXN/month. Don't design a big-budget ads system. Priority order:
+1. Find out where the 7 bookings came from and double down on that channel.
+2. Local SEO + Google Business Profile + reviews (Track D) — free, compounding.
+3. Referral routine: past couples, planners, venues.
+4. Instagram/Reels content plan.
+5. Small, focused Meta campaigns (click-to-WhatsApp) with a clear test per month.
+
 ## Inputs Oscar provides
 - Meta Ads Manager export (CSV) — last 90 days: campaign, ad set, ad, spend, results, cost per result.
 - Rough funnel: WhatsApp conversations/month → quotes sent → bookings.

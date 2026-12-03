@@ -17,6 +17,18 @@ session** with a brief in [`sessions/`](./sessions). This file and the ADRs in
 3. **A site that's easy to maintain** for one person + Claude, with no scripts to remember.
 4. **Show full-stack engineering skills** to employers, using this real business as the case study.
 
+## Business snapshot (Dec 2026)
+
+- Live site: **www.oscarolgphoto.com**
+- Meta ad spend: **250–500 MXN / month** (cost per lead unknown).
+- Weddings: **4 in 2026**, **3 already booked for 2027**. Portraits: collaborations only.
+- Early stage: no SAT registration, contracts or terms & conditions yet.
+
+**What this means for priorities:** at this budget Meta's algorithm can't learn from conversions
+(it needs dozens per week), so paid ads are a small lever. The biggest free levers are Google
+Business Profile + reviews, referrals from past couples and vendors, and Instagram content.
+Server-side tracking (CAPI) is still worth building, but mainly for later scale and for the CV.
+
 ## Current state (summary — details in [audit-current-site.md](./audit-current-site.md))
 
 - Next.js 16 + React 19 + Tailwind + Sanity + EmailJS on Vercel. ~7.8k lines of TS.
@@ -102,9 +114,10 @@ Session 1 should finish before 2, 3 and the code part of 5.
 
 ## Open questions (for Oscar)
 
-- [ ] What is the live domain of the photography site?
+- [x] Live domain: www.oscarolgphoto.com
+- [ ] Where did the 7 bookings (2026 + 2027) come from? (ads / Instagram / referral / vendor / Google)
+- [ ] Average price paid per wedding so far?
 - [ ] Is the repo public today? (Recruiters need it public → see "private business docs" below.)
-- [ ] Monthly Meta ad spend, cost per lead, and weddings booked per year (rough numbers are fine).
 - [ ] Vercel plan: the free **Hobby** plan is meant for non-commercial use. A business site
       should be checked against Vercel's current terms (Pro plan, or Cloudflare/Netlify free tiers).
 - [ ] Private business docs: pricing psychology (`BUISNESS_RULES.md`, packages, campaign docs)
