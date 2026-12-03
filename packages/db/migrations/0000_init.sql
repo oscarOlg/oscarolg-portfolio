@@ -82,6 +82,13 @@ CREATE TABLE "packages" (
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+CREATE TABLE "photo_placements" (
+	"photo_id" uuid NOT NULL,
+	"slot" text NOT NULL,
+	"position" integer DEFAULT 0 NOT NULL,
+	CONSTRAINT "photo_placements_slot_photo_id_pk" PRIMARY KEY("slot","photo_id")
+);
+--> statement-breakpoint
 CREATE TABLE "photos" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"gallery_id" uuid NOT NULL,
@@ -91,7 +98,6 @@ CREATE TABLE "photos" (
 	"alt_es" text DEFAULT '' NOT NULL,
 	"alt_en" text DEFAULT '' NOT NULL,
 	"position" integer DEFAULT 0 NOT NULL,
-	"featured_on" text[] DEFAULT '{}'::text[] NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
 	CONSTRAINT "photos_cloudinary_id_unique" UNIQUE("cloudinary_id")
@@ -118,11 +124,13 @@ CREATE TABLE "testimonials" (
 --> statement-breakpoint
 ALTER TABLE "galleries" ADD CONSTRAINT "galleries_cover_photo_id_photos_id_fk" FOREIGN KEY ("cover_photo_id") REFERENCES "public"."photos"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "leads" ADD CONSTRAINT "leads_campaign_id_campaigns_id_fk" FOREIGN KEY ("campaign_id") REFERENCES "public"."campaigns"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "photo_placements" ADD CONSTRAINT "photo_placements_photo_id_photos_id_fk" FOREIGN KEY ("photo_id") REFERENCES "public"."photos"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "photos" ADD CONSTRAINT "photos_gallery_id_galleries_id_fk" FOREIGN KEY ("gallery_id") REFERENCES "public"."galleries"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "testimonials" ADD CONSTRAINT "testimonials_gallery_id_galleries_id_fk" FOREIGN KEY ("gallery_id") REFERENCES "public"."galleries"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX "leads_created_at_idx" ON "leads" USING btree ("created_at");--> statement-breakpoint
 CREATE INDEX "leads_status_idx" ON "leads" USING btree ("status");--> statement-breakpoint
 CREATE INDEX "leads_campaign_idx" ON "leads" USING btree ("campaign_id");--> statement-breakpoint
 CREATE INDEX "leads_ip_hash_created_at_idx" ON "leads" USING btree ("ip_hash","created_at");--> statement-breakpoint
+CREATE INDEX "photo_placements_slot_position_idx" ON "photo_placements" USING btree ("slot","position");--> statement-breakpoint
 CREATE INDEX "photos_gallery_position_idx" ON "photos" USING btree ("gallery_id","position");--> statement-breakpoint
 CREATE INDEX "rate_limit_hits_key_created_at_idx" ON "rate_limit_hits" USING btree ("key","created_at");

@@ -4,3 +4,4 @@ export * from "./schema";
 export * from "./client";
 export * from "./campaigns";
 export * from "./leads";
+export * from "./photos";
