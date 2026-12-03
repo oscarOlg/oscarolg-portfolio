@@ -92,6 +92,13 @@ Lightroom (iPad/PC) → export web-size JPGs → open site.com/admin on iPad
 Claude can also do it for you: share a Google Drive folder or the exported files in a session
 and ask "add this as the Ana & Luis gallery" — the admin will have an API the session can call.
 
+## How to run the sessions
+
+Each workstream is a separate Claude Code session on this repository (claude.ai/code or the
+Claude app → new session → repo `oscarolg-portfolio`). Paste the "Start with" line from the
+brief as the first message. Each session works on its own branch and opens a PR into `main`
+when you ask. The planning session can also create them for you.
+
 ## Workstreams & sessions
 
 | # | Session | Brief | Depends on |
@@ -129,7 +136,9 @@ Session 1 should finish before 2, 3 and the code part of 5.
 - [x] Bookings come mostly from the giveaway landing page; average ~10,000 MXN.
 - [x] Giveaway numbers (per 1-week campaign): 5–10 entries → almost all "win" → 4–5 reply and
       book the video call → free session → some book a wedding.
-- [ ] How many giveaway campaigns ran in 2026, and how many of the 7 weddings came from them?
+- [x] Giveaway campaigns run about every 2 months (~6/year), ad copy already "5 winning couples…".
+      Rough math: ~6 × 4–5 calls ≈ 25–30 calls/year → most of 7 weddings ≈ **~1 in 4 calls books**.
+- [ ] Oscar has his own leads → conversion method for the giveaway; share it in session 4.
 - [ ] Connect Google Drive so sessions can read the existing contracts.
 - [ ] Is the repo public today? (Recruiters need it public → see "private business docs" below.)
 - [ ] Vercel plan: the free **Hobby** plan is meant for non-commercial use. A business site

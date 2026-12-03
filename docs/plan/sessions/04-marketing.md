@@ -27,9 +27,11 @@ Budget is 250–500 MXN/month. Don't design a big-budget ads system. Priority or
 Ideas to test:
 - **Biggest leak = the congratulations reply.** Reply within minutes, send a voice note,
   give a claim deadline (e.g. 48 h), include a booking link for the video call, follow up on day 1 and 3.
-- **Honest framing:** if almost everyone gets a session, consider presenting it as
-  "X free sessions this month" instead of a giveaway — likely more trust, and it may avoid the
-  rules for sorteos (confirm in session 6).
+- Ads already use "5 winning couples…" framing — good. Check the page and the rules text say
+  the same, so it reads as a limited offer rather than a random draw (confirm in session 6).
+- Cadence: one campaign about every 2 months (~6/year). Plan dynamics on a yearly calendar.
+- **Start the session by asking Oscar for his current leads → conversion method** and turn it
+  into a written, repeatable process (WhatsApp templates + statuses).
 - Track each step in `/admin` leads (session 3) instead of memory.
 
 ## Inputs Oscar provides
