@@ -137,7 +137,7 @@ Session 1 should finish before 2, 3 and the code part of 5.
 | [0005](../adr/0005-ci-pipeline.md) | GitHub Actions + Turborepo `--affected`; legacy lint/tests non-blocking | Accepted |
 | [0006](../adr/0006-claude-code-setup.md) | CLAUDE.md files for knowledge; 2 subagents + `/prelaunch-check`; Copilot agents removed | Accepted |
 | [0007](../adr/0007-hosting-plan.md) | Stay on Vercel Hobby for now; choose Pro or Cloudflare before launch | Proposed |
-| [0008](../adr/0008-photo-site-contracts.md) | Photo site ↔ backend contracts: Cloudinary `next/image` loader, one `submitLead` Server Action, campaign config shape | Proposed (sessions 2 + 3) |
+| [0008](../adr/0008-photo-site-contracts.md) | Photo site ↔ backend contracts: Cloudinary `next/image` loader, one `submitLead` Server Action, campaign config shape | Accepted |
 
 ## Open questions (for Oscar)
 

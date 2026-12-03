@@ -1,6 +1,6 @@
 # ADR 0008 — Contracts between the photo site and the backend: images and leads
 
-- **Status:** Proposed by session 2. Waiting for session 3 to confirm or amend.
+- **Status:** Accepted by sessions 2 and 3 (2026-12-03), with session 3's amendments folded in.
 
 ## Context
 Session 2 builds the public pages and forms in `apps/photo`. Session 3 builds the database,
@@ -19,7 +19,9 @@ that every lead is stored before WhatsApp opens.
 ### 1. Images: Cloudinary loader for `next/image`
 
 **Stored per photo (session 3, `photos` table):** `cloudinaryId` (the Cloudinary `public_id`, no
-extension, e.g. `galleries/ana-luis/001`), `width`, `height` (of the original upload), `altEs`, `altEn`.
+extension, e.g. `galleries/ana-luis/001`), `width`, `height`, `altEs`, `altEn`. Width and height are
+the dimensions of the asset **as stored in Cloudinary** (after the 2560 px cap), as the upload
+response returns them, not the camera original's.
 Campaigns, testimonials and packages reference photos the same way (`cloudinaryId` + size + alt).
 
 **Rendered (session 2):** `next/image` with a custom loader. Vercel's image optimizer is not used.
@@ -35,6 +37,8 @@ export default function cloudinaryLoader({ src, width, quality }: { src: string;
 - `src` is the `cloudinaryId`. Components always pass `width`, `height`, `alt` (by locale) and `sizes`.
 - To keep transformations low, `images.deviceSizes = [640, 828, 1200, 1920]` and
   `images.imageSizes = [96, 256, 384]`. Each photo then has at most ~7 derived versions.
+- A unit test checks that `quality` is `undefined` when a component doesn't set it. If Next 16 always
+  passes 75, the loader treats 75 as "auto" (`q_auto`).
 - Hero images use `priority`. Everything else is lazy (default).
 - **Upload rules (session 3):** signed direct upload from `/admin`; the upload preset limits the long
   edge to 2560 px and strips EXIF location. Folder: `<type>/<slug>/` (e.g. `wedding/ana-luis/`).
@@ -58,7 +62,7 @@ Session 3 owns the action and the zod schema. Session 2 owns the form UI and imp
 | `locale` | yes | `"es"` \| `"en"` |
 | `name` | yes | |
 | `partnerName` | no | |
-| `phone` | no | E.164 if given; the WhatsApp chat gives us the number anyway |
+| `phone` | no* | Free text as typed ("656 123 4567", "(915) 555-…"). The server normalizes it: 10 digits → +52 or +1 by area code, otherwise kept as typed |
 | `weddingDate` | no | `YYYY-MM-DD`, or `YYYY-MM` if they only know the month |
 | `venue` | no | free text (venue or city) |
 | `message` | no | the "story" / "what matters most" text |
@@ -66,6 +70,9 @@ Session 3 owns the action and the zod schema. Session 2 owns the form UI and imp
 | `eventId` | yes | UUID made in the browser, used to deduplicate Pixel and Conversions API events |
 | `utm_source` … `utm_content`, `fbclid` | no | copied from the landing URL into hidden fields |
 | `website` | must be empty | honeypot against bots |
+
+\* Core fields are optional in the base schema. A campaign can make any of them required with
+`Campaign.required` (see below). The giveaway will probably require `phone` (Oscar's call; it's config).
 
 The server reads `_fbp`/`_fbc` cookies, IP and user agent itself (they are not form fields).
 
@@ -77,21 +84,29 @@ type LeadResult =
   | { ok: false; fieldErrors: Partial<Record<string, string[]>>; formError?: "rate_limited" | "server" };
 ```
 
-- `fieldErrors` values are **message keys** (e.g. `"required"`, `"invalid_date"`), not text. The UI
+- `fieldErrors` is keyed by the FormData field name (campaign answers as `answers.<fieldId>`), so the UI
+  maps each error straight to its input. Values are **error codes**, not text: the `LeadErrorCode` union
+  exported from `schema.ts` (`required`, `invalid`, `invalid_date`, `too_long`, `invalid_phone`). The UI
   translates them per locale.
+- **Rate limit:** server-side, counted per hashed IP in the leads table. A hit returns
+  `formError: "rate_limited"`; the UI just shows a message.
 - **Order on the server:** validate → save lead → build the WhatsApp URL (message template comes
   from the campaign or contact config, per locale) → return. The Conversions API call runs after the
   response with `after()` from `next/server`, so it never delays the couple.
 - **The couple never gets stuck:** if the database write fails, the action logs the error and still
-  returns `ok: true` with `leadId: null` and the WhatsApp URL.
+  returns `ok: true` with `leadId: null` and the WhatsApp URL. It logs only the error and `eventId`, with
+  no personal data in Vercel logs. The WhatsApp message still carries the details.
 - **UI behaviour (session 2):** on `ok: true`, fire the Pixel `Lead` event with `eventId`, then
   navigate the same tab to `whatsappUrl` (not `window.open`, which in-app browsers block) and show a
   thank-you state with an "Abrir WhatsApp" button as a fallback.
 - No personal data (names, phone, story) goes to Google Analytics or the browser Pixel.
+- **Privacy notice:** every form shows a link to the aviso de privacidad next to the submit button
+  (LFPDPPP, Mexico). That's UI (session 2); the text comes from session 6. No checkbox in the contract.
 
 ### 3. Campaign config (shape both sides use)
 
-`getCampaign(slug, locale)` (session 3, from the `campaigns` table) returns:
+`getCampaign(slug, locale)` (session 3) lives in `packages/db` with the `Campaign` type, and is
+re-exported from `apps/photo/src/lib/campaigns.ts`. It returns:
 
 ```ts
 type Campaign = {
@@ -101,12 +116,14 @@ type Campaign = {
   images: { hero: Photo; gallery: Photo[] };
   fields: { id: string; kind: "text" | "textarea" | "date" | "month" | "tel" | "select";
             label: string; required: boolean; options?: string[] }[];
+  required?: ("phone" | "weddingDate" | "venue" | "partnerName" | "message")[];  // core fields this campaign requires
   whatsappTemplate: string;   // e.g. "Hola Oscar, queremos participar… {name} {weddingDate}"
 };
 ```
 
 Until the table exists, session 2 reads the same shape from a JSON fixture
-(`apps/photo/src/content/campaigns/engagement-giveaway.json`), so swapping the source is one function.
+(`apps/photo/src/content/campaigns/engagement-giveaway.json`) behind `apps/photo/src/lib/campaigns.ts`,
+so swapping the source is one import.
 
 ## Consequences
 - + Both sessions can build in parallel against fixtures; the swap to real data is local.
