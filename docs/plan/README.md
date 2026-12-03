@@ -20,10 +20,14 @@ session** with a brief in [`sessions/`](./sessions). This file and the ADRs in
 ## Business snapshot (Dec 2026)
 
 - Live site: **www.oscarolgphoto.com**
-- Meta ad spend: **250–500 MXN / month** (cost per lead unknown).
-- Weddings: **4 in 2026**, **3 already booked for 2027**. Portraits: collaborations only.
-- Average wedding: **~10,000 MXN** → ~70,000 MXN booked from ~3,000–6,000 MXN/year of ads.
-- Early stage: no SAT registration or terms & conditions yet; some contracts exist in Google Drive.
+- Small one-person business: a handful of weddings a year, booked well ahead. Portraits are
+  collaborations only so far (no paid portrait leads yet).
+- Very small monthly Meta Ads budget. It's tiny, but the return on it is high, because one booked
+  wedding pays for years of ads.
+- Early stage: legal/admin basics (contracts, terms) are still being set up (session 6).
+
+> Real figures (revenue, ad spend, bookings, conversion rates) are private:
+> Google Drive → `Recursos para negocio / Estrategia y docs del sitio (antes en GitHub) / Números del negocio (privado)`. Sessions read them with the Google Drive connector. Don't copy them into this repo.
 
 ### The funnel that works (protect it!)
 ```
@@ -137,15 +141,15 @@ Session 1 should finish before 2, 3 and the code part of 5.
 ## Open questions (for Oscar)
 
 - [x] Live domain: www.oscarolgphoto.com
-- [x] Bookings come mostly from the giveaway landing page; average ~10,000 MXN.
-- [x] Giveaway numbers (per 1-week campaign): 5–10 entries → almost all "win" → 4–5 reply and
-      book the video call → free session → some book a wedding.
-- [x] Giveaway campaigns run about every 2 months (~6/year), ad copy already "5 winning couples…".
-      Rough math: ~6 × 4–5 calls ≈ 25–30 calls/year → most of 7 weddings ≈ **~1 in 4 calls books**.
+- [x] Bookings come mostly from the giveaway landing page.
+- [x] Giveaway funnel: entries → almost all "win" → some reply and book the video call → free
+      session → a good share book a wedding. Campaigns run about every 2 months.
+      Real counts and conversion rates: private Drive doc (see Business snapshot).
 - [ ] Oscar has his own leads → conversion method for the giveaway; share it in session 4.
 - [x] Google Drive is connected (sessions can read contracts and private docs).
-- [x] The repo **is public**. The business docs are now out of the current files, but they're still
-      in the git history. Oscar decides: make the repo private until phase 5, or accept it.
+- [x] The repo **stays public** (Oscar's decision, Dec 2026), so recruiters can see the code, history and CI.
+      Real business figures and the business docs live in Google Drive. The old git history still
+      contains the April 2026 docs, and Oscar accepted that (low risk).
 - [x] Vercel plan: on **Hobby** (free), keeping costs low for now → [ADR 0007](../adr/0007-hosting-plan.md)
       (decide Pro vs Cloudflare before the photo-site launch).
 - [x] Private business docs → **Google Drive**: `Recursos para negocio / Estrategia y docs del sitio

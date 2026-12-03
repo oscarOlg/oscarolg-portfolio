@@ -52,10 +52,12 @@ Node 24 (`.nvmrc`, same as Vercel), pnpm 10 (`packageManager` in package.json).
 - Commit messages: Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `ci:`).
 - Branches: one per session/task. PRs go into `main`. CI must be green (`.github/workflows/`).
 
-## Privacy: this repo may be public
+## Privacy: this repo is public
 - No secrets in code. Env vars go in Vercel (and `.env.local`, which is git-ignored).
 - No pricing strategy, sales scripts, client data or contracts in the repo. Public brand rules live
   in `docs/brand/guidelines.md`.
+- This repo is **public** (recruiters read it). Never write real business figures (revenue, ad spend,
+  booking counts, conversion rates, client names) in it. They are in the Drive doc "Números del negocio".
 - Private business docs (prices, offers, giveaway playbook, WhatsApp/call templates, contracts) live in
   Oscar's Google Drive under `Recursos para negocio / Estrategia y docs del sitio (antes en GitHub)`.
   Read them with the Google Drive connector, and never copy them into the repo.
