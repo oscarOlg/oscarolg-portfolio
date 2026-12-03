@@ -4,8 +4,8 @@ import type { LeadInput } from "./schema";
 import { parseWeddingDate } from "./schema";
 
 const LABELS = {
-  es: { names: "Nombres", date: "Fecha de boda", venue: "Lugar", story: "Nuestra historia" },
-  en: { names: "Names", date: "Wedding date", venue: "Venue", story: "Our story" },
+  es: { names: "Nombres", date: "Fecha de boda", venue: "Lugar", story: "Nuestra historia", priorities: "Lo más importante para nosotros" },
+  en: { names: "Names", date: "Wedding date", venue: "Venue", story: "Our story", priorities: "What matters most to us" },
 } as const;
 
 /** Used by the contact form, and by campaigns that have no template yet. */
@@ -38,6 +38,8 @@ export function buildWhatsAppMessage(
   lead: MessageInput,
   locale: Locale,
   fields: Campaign["fields"] = [],
+  /** What the `message` field asked: a campaign's love story, or the contact form's priorities. */
+  messageKind: "story" | "priorities" = "story",
 ): string {
   const l = LABELS[locale];
   const couple = lead.partnerName ? `${lead.name} & ${lead.partnerName}` : lead.name;
@@ -55,7 +57,7 @@ export function buildWhatsAppMessage(
     [`${l.names}: ${couple}`, weddingDate && `${l.date}: ${weddingDate}`, lead.venue && `${l.venue}: ${lead.venue}`]
       .filter(Boolean)
       .join("\n"),
-    lead.message ? `${l.story}:\n${lead.message}` : "",
+    lead.message ? `${l[messageKind]}:\n${lead.message}` : "",
     answers,
   ]
     .filter(Boolean)

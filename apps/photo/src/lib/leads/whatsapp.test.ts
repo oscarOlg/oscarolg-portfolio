@@ -37,6 +37,11 @@ describe("buildWhatsAppMessage", () => {
     );
   });
 
+  it("labels the contact form's message as priorities, not a story", () => {
+    const msg = buildWhatsAppMessage("{details}", { name: "Ana", message: "Fotos naturales", answers: {} }, "es", [], "priorities");
+    expect(msg).toBe("Nombres: Ana\n\nLo más importante para nosotros:\nFotos naturales");
+  });
+
   it("fills single placeholders and leaves unknown ones alone", () => {
     const msg = buildWhatsAppMessage("Somos {couple}, boda {weddingDate} {unknown}", { name: "Ana", answers: {} }, "es");
     expect(msg).toBe("Somos Ana, boda  {unknown}");
