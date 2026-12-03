@@ -10,6 +10,7 @@ CREATE TABLE "campaigns" (
 	"copy" jsonb NOT NULL,
 	"images" jsonb DEFAULT '{"hero":null,"gallery":[]}'::jsonb NOT NULL,
 	"fields" jsonb DEFAULT '[]'::jsonb NOT NULL,
+	"core_fields" text[] DEFAULT '{}'::text[] NOT NULL,
 	"required_core_fields" text[] DEFAULT '{}'::text[] NOT NULL,
 	"whatsapp_template" jsonb NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
