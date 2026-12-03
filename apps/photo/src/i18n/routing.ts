@@ -12,6 +12,7 @@ export const routing = defineRouting({
   localeDetection: false,
   pathnames: {
     "/": "/",
+    "/contacto": { es: "/contacto", en: "/contact" },
     "/landing/[slug]": "/landing/[slug]",
     "/aviso-de-privacidad": { es: "/aviso-de-privacidad", en: "/privacy" },
   },

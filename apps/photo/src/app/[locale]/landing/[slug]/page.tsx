@@ -65,7 +65,9 @@ export default async function CampaignLanding({ params }: Props) {
         <Link
           href={href(slug)}
           locale={otherLocale}
-          aria-label={siteT("switchLanguageLabel")}
+          lang={otherLocale}
+          hrefLang={otherLocale}
+          title={siteT("switchLanguageLabel")}
           className="inline-flex min-h-11 items-center px-2 text-sm font-bold underline-offset-4 hover:underline"
         >
           {siteT("switchLanguage")}

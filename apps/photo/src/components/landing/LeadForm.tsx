@@ -7,7 +7,11 @@ import { Link } from "@/i18n/navigation";
 import type { Campaign, CoreLeadField } from "@/lib/campaigns";
 import { UTM_FIELDS, type LeadErrorCode, type LeadResult } from "@/lib/leads/schema";
 
-type Props = Pick<Campaign, "coreFields" | "required" | "fields"> & { source: string };
+type Props = Pick<Campaign, "coreFields" | "required" | "fields"> & {
+  source: string;
+  /** Override a core field's label/placeholder for this form (e.g. the contact form's message question). */
+  labels?: Partial<Record<CoreLeadField, { label?: string; placeholder?: string }>>;
+};
 
 /** Plain chat link, for when something fails and they should just write directly. */
 const WHATSAPP_CHAT = `https://wa.me/${(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "")}`;
@@ -17,7 +21,7 @@ const inputClass =
   "focus-visible:border-accent-ink focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent-ink " +
   "aria-[invalid=true]:border-error";
 
-export function LeadForm({ source, coreFields, required, fields }: Props) {
+export function LeadForm({ source, coreFields, required, fields, labels = {} }: Props) {
   const t = useTranslations("form");
   const locale = useLocale();
   const formRef = useRef<HTMLFormElement>(null);
@@ -136,8 +140,10 @@ export function LeadForm({ source, coreFields, required, fields }: Props) {
       })}
 
       {shown.has("message") && (
-        <Field name="message" label={t("message")} required={isRequired("message")} error={errorFor("message")}>
-          {(p) => <textarea {...p} rows={5} placeholder={t("messagePlaceholder")} className={inputClass} />}
+        <Field name="message" label={labels.message?.label ?? t("message")} required={isRequired("message")} error={errorFor("message")}>
+          {(p) => (
+            <textarea {...p} rows={5} placeholder={labels.message?.placeholder ?? t("messagePlaceholder")} className={inputClass} />
+          )}
         </Field>
       )}
 

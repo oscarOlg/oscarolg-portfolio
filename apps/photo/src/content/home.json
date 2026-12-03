@@ -1,0 +1,70 @@
+{
+  "$comment": "Photos featured on the home page. Fixture until the admin's 'featured on homepage' flag (session 3). Temporarily on the old Sanity CDN.",
+  "hero": {
+    "mobile": {
+      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/26efa35595dbfc4804e8dfff5660051b56797aac-1366x2048.jpg",
+      "width": 1366,
+      "height": 2048,
+      "altEs": "Novios abrazados en un jardín al atardecer",
+      "altEn": "Bride and groom embracing in a garden at sunset"
+    },
+    "desktop": {
+      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/cf25be71eee9e0d82d01e22cd3686f9c582eafac-5658x3773.jpg",
+      "width": 5658,
+      "height": 3773,
+      "altEs": "Novios besándose al salir de la iglesia entre sus invitados",
+      "altEn": "Bride and groom kissing as they walk out of the church among their guests"
+    }
+  },
+  "gallery": [
+    {
+      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/80a08cad7c9b61c92ce7d6163314085eb0521a18-1365x2048.jpg",
+      "width": 1365,
+      "height": 2048,
+      "altEs": "Novia sonriendo a la cámara abrazada del novio",
+      "altEn": "Bride smiling at the camera in the groom's arms"
+    },
+    {
+      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/0b9a06ae684cf1533efefac01b66f74612356579-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios besándose frente a una puerta de herrería",
+      "altEn": "Bride and groom kissing in front of a wrought-iron door"
+    },
+    {
+      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/7b8aa89dbdf48b714d7ef4f18b0ff77f92fcc151-1365x2048.jpg",
+      "width": 1365,
+      "height": 2048,
+      "altEs": "Primer baile bajo luces colgantes",
+      "altEn": "First dance under hanging lights"
+    },
+    {
+      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/c00eac56dc0562ddf7400a587c2e00e4681bc5a1-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios con sus damas y padrinos en el jardín",
+      "altEn": "Bride and groom with their wedding party in the garden"
+    },
+    {
+      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/84612ecf9b72c30bb6dc43cfea09702477b30d19-1366x2048.jpg",
+      "width": 1366,
+      "height": 2048,
+      "altEs": "Novios besándose, él de saco blanco",
+      "altEn": "Bride and groom kissing, he is wearing a white jacket"
+    },
+    {
+      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/d4e7c68015a82992d4a7e055f1f8db65d39295e8-1365x2048.jpg",
+      "width": 1365,
+      "height": 2048,
+      "altEs": "Pareja tomada de la mano mostrando el anillo de compromiso",
+      "altEn": "Couple holding hands, showing the engagement ring"
+    }
+  ],
+  "approach": {
+    "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/a9a7f2fb6a8868b3e57c14900ac4c31a4df39f52-1365x2048.jpg",
+    "width": 1365,
+    "height": 2048,
+    "altEs": "Retrato de una novia junto a la ventana, en blanco y negro",
+    "altEn": "Black and white portrait of a bride by the window"
+  }
+}

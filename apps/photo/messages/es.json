@@ -8,11 +8,6 @@
     "privacy": "Aviso de privacidad",
     "rights": "Todos los derechos reservados."
   },
-  "home": {
-    "title": "Nuevo sitio en construcción",
-    "body": "Mientras tanto, pueden participar en el giveaway de sesión de compromiso.",
-    "cta": "Ver el giveaway"
-  },
   "privacy": {
     "title": "Aviso de privacidad",
     "pending": "Estamos preparando este aviso. Sus datos solo se usan para responderles por WhatsApp sobre su boda o sesión, y nunca se venden ni se comparten."
@@ -52,5 +47,61 @@
       "rate_limited": "Recibimos varios envíos seguidos. Esperen unos minutos y vuelvan a intentarlo.",
       "server": "Algo falló de nuestro lado. Escríbanme directo por WhatsApp, por favor."
     }
+  },
+  "nav": {
+    "contact": "Contacto",
+    "home": "Inicio",
+    "menu": "Menú"
+  },
+  "home": {
+    "metaTitle": "Fotógrafo de bodas en Ciudad Juárez y El Paso",
+    "metaDescription": "Fotografía de bodas documental y editorial en Ciudad Juárez y El Paso. Momentos reales, sin poses rígidas, para que disfruten su día sin estrés.",
+    "titleA": "Vivan su boda sin estrés.",
+    "titleB": "Recuérdenla con estilo.",
+    "subtitle": "Fotografía de bodas en Ciudad Juárez y El Paso. Momentos reales, sin poses rígidas, mientras ustedes disfrutan su día.",
+    "cta": "Consultar disponibilidad",
+    "whatsapp": "Hablemos por WhatsApp",
+    "galleryTitle": "Momentos reales",
+    "galleryIntro": "Bodas contadas tal como se vivieron.",
+    "approachTitle": "Disfruten su boda. Yo me encargo de las fotos.",
+    "approach": [
+      "Mi estilo combina narrativa documental y mirada editorial: imágenes auténticas, elegantes y llenas de vida.",
+      "Les doy una guía suave para los retratos y el resto del día me muevo con discreción, para que ustedes estén con sus invitados y no posando."
+    ],
+    "processTitle": "Cómo trabajamos",
+    "steps": [
+      {
+        "title": "Escríbanme",
+        "body": "Cuéntenme de su boda por el formulario o por WhatsApp."
+      },
+      {
+        "title": "Videollamada",
+        "body": "Platicamos unos minutos sobre su día y lo que más les importa."
+      },
+      {
+        "title": "Sesión previa",
+        "body": "Si la incluyen, nos conocemos frente a la cámara antes de la boda."
+      },
+      {
+        "title": "Su boda",
+        "body": "Ustedes disfrutan. Yo me encargo de que todo quede en fotos."
+      }
+    ],
+    "closingTitle": "Hablemos de su boda",
+    "closingBody": "Cuéntenme la fecha y el lugar, y les confirmo mi disponibilidad."
+  },
+  "contact": {
+    "metaTitle": "Contacto",
+    "metaDescription": "Consulten disponibilidad para su boda en Ciudad Juárez o El Paso. Se abre WhatsApp con su mensaje listo.",
+    "title": "Consulten disponibilidad para su boda",
+    "intro": "Compártanme los datos de su boda y se abrirá WhatsApp con su mensaje listo. Les respondo en el mismo chat.",
+    "message": "¿Qué es lo más importante para ustedes en sus fotos?",
+    "messagePlaceholder": "Por ejemplo: fotos naturales, sin poses forzadas, que capten a la familia…",
+    "direct": "¿Prefieren escribir directo?",
+    "directCta": "Abrir WhatsApp"
+  },
+  "footer": {
+    "followUs": "Síganos",
+    "location": "Ciudad Juárez, Chihuahua · El Paso, Texas"
   }
 }

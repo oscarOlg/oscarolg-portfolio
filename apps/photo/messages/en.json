@@ -8,11 +8,6 @@
     "privacy": "Privacy notice",
     "rights": "All rights reserved."
   },
-  "home": {
-    "title": "New site coming soon",
-    "body": "In the meantime, you can enter the engagement session giveaway.",
-    "cta": "See the giveaway"
-  },
   "privacy": {
     "title": "Privacy notice",
     "pending": "We're preparing this notice. Your details are only used to reply to you on WhatsApp about your wedding or session, and they're never sold or shared."
@@ -52,5 +47,61 @@
       "rate_limited": "We got several entries in a row. Please wait a few minutes and try again.",
       "server": "Something went wrong on our side. Please message me directly on WhatsApp."
     }
+  },
+  "nav": {
+    "contact": "Contact",
+    "home": "Home",
+    "menu": "Menu"
+  },
+  "home": {
+    "metaTitle": "Wedding photographer in El Paso and Ciudad Juárez",
+    "metaDescription": "Documentary, editorial wedding photography in El Paso and Ciudad Juárez. Real moments, no stiff posing, so you can enjoy your day stress-free.",
+    "titleA": "Enjoy your wedding stress-free.",
+    "titleB": "Remember it in style.",
+    "subtitle": "Wedding photography in El Paso and Ciudad Juárez. Real moments, no stiff posing, while you enjoy your day.",
+    "cta": "Check my availability",
+    "whatsapp": "Message me on WhatsApp",
+    "galleryTitle": "Real moments",
+    "galleryIntro": "Weddings told the way they were lived.",
+    "approachTitle": "You enjoy your wedding. I take care of the photos.",
+    "approach": [
+      "My style blends documentary storytelling with an editorial eye: photos that feel genuine, elegant and alive.",
+      "I give you gentle direction for portraits, and for the rest of the day I stay out of the way, so you're with your guests instead of posing."
+    ],
+    "processTitle": "How it works",
+    "steps": [
+      {
+        "title": "Reach out",
+        "body": "Tell me about your wedding through the form or on WhatsApp."
+      },
+      {
+        "title": "Video call",
+        "body": "We chat for a few minutes about your day and what matters most to you."
+      },
+      {
+        "title": "Pre-wedding session",
+        "body": "If you include one, we get comfortable in front of the camera before the big day."
+      },
+      {
+        "title": "Your wedding",
+        "body": "You enjoy it. I make sure it all ends up in photos."
+      }
+    ],
+    "closingTitle": "Let's talk about your wedding",
+    "closingBody": "Tell me your date and venue, and I'll confirm my availability."
+  },
+  "contact": {
+    "metaTitle": "Contact",
+    "metaDescription": "Check availability for your wedding in El Paso or Ciudad Juárez. WhatsApp opens with your message ready to send.",
+    "title": "Check availability for your wedding",
+    "intro": "Share your wedding details and WhatsApp will open with your message ready to go. I'll reply in the same chat.",
+    "message": "What matters most to you in your photos?",
+    "messagePlaceholder": "For example: natural photos, no forced poses, capturing family…",
+    "direct": "Prefer to message directly?",
+    "directCta": "Open WhatsApp"
+  },
+  "footer": {
+    "followUs": "Follow along",
+    "location": "El Paso, Texas · Ciudad Juárez, Chihuahua"
   }
 }

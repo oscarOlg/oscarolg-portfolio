@@ -7,5 +7,9 @@ export type Testimonial = { id: string; names: string; quote: string; photo?: Ph
 
 export async function getFeaturedTestimonial(locale: Locale): Promise<Testimonial | null> {
   const t = data.items[0];
-  return t ? { id: t.id, names: t.names, quote: t.quote[locale], photo: t.photo } : null;
+  return t ? { id: t.id, names: t.names, quote: t.quote[locale], photo: "photo" in t ? t.photo : undefined } : null;
+}
+
+export async function getTestimonials(locale: Locale): Promise<Testimonial[]> {
+  return data.items.map((t) => ({ id: t.id, names: t.names, quote: t.quote[locale], photo: "photo" in t ? t.photo : undefined }));
 }
