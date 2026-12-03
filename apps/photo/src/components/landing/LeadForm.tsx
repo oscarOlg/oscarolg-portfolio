@@ -5,11 +5,10 @@ import { startTransition, useActionState, useEffect, useId, useRef, useState, ty
 import { submitLead } from "@/app/actions/submit-lead";
 import { Link } from "@/i18n/navigation";
 import type { Campaign, CoreLeadField } from "@/lib/campaigns";
-import type { LeadErrorCode, LeadResult } from "@/lib/leads/schema";
+import { UTM_FIELDS, type LeadErrorCode, type LeadResult } from "@/lib/leads/schema";
 
 type Props = Pick<Campaign, "coreFields" | "required" | "fields"> & { source: string };
 
-const UTM_FIELDS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid"] as const;
 /** Plain chat link, for when something fails and they should just write directly. */
 const WHATSAPP_CHAT = `https://wa.me/${(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "")}`;
 

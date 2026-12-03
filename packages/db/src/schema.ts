@@ -67,8 +67,8 @@ export type CampaignCopy = {
   intro: string;
   /** Short line under the intro, e.g. what they win. */
   prize?: string;
-  /** Button text. Default: "Quiero participar". */
-  cta?: string;
+  /** Button text, e.g. "Quiero participar". */
+  cta: string;
   stepsTitle: string;
   steps: string[];
   formTitle: string;
