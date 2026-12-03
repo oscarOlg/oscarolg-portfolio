@@ -19,16 +19,7 @@
   },
   "landing": {
     "galleryTitle": "Algunos momentos reales",
-    "testimonialTitle": "Lo que dicen las parejas",
-    "stepsTitle": "Cómo participar",
-    "formTitle": "Cuéntenme de ustedes",
-    "formIntro": "Al enviar, se abrirá WhatsApp con su mensaje listo. Les respondo en el mismo chat.",
-    "cta": "Quiero participar",
-    "aboutTitle": "Hola, soy Oscar",
-    "about": [
-      "Soy fotógrafo de bodas en Ciudad Juárez. Por naturaleza soy introvertido: prefiero observar y crear un espacio tranquilo a interrumpir cada momento para pedirles que posen.",
-      "Les doy una guía suave para que se vean naturales y se sientan cómodos frente a la cámara, aunque sea su primera sesión."
-    ]
+    "testimonialTitle": "Lo que dicen las parejas"
   },
   "form": {
     "optional": "opcional",
