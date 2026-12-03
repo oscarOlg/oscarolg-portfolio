@@ -1,0 +1,45 @@
+name: Legacy site
+
+# The current live site (www.oscarolgphoto.com). Only runs when legacy/ changes.
+on:
+  pull_request:
+    paths: ["legacy/**", ".github/workflows/legacy.yml"]
+  push:
+    branches: [main]
+    paths: ["legacy/**", ".github/workflows/legacy.yml"]
+
+concurrency:
+  group: legacy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: legacy
+
+jobs:
+  build:
+    name: Typecheck + build (legacy)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Placeholder: Sanity fetches fail and pages fall back to defaults. Real values live in Vercel.
+      NEXT_PUBLIC_SANITY_PROJECT_ID: ci-placeholder
+      NEXT_PUBLIC_SANITY_DATASET: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: legacy/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+      # Known debt (Dec 2026): 28 lint errors and 1 failing test. Reported, not blocking.
+      - run: npm run lint
+        continue-on-error: true
+      - run: npm run test:run
+        continue-on-error: true

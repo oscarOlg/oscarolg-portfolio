@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  monorepo:
+    name: Lint, typecheck, test, build (apps + packages)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # turbo --affected compares against the base branch
+
+      - uses: pnpm/action-setup@v4 # version comes from "packageManager" in package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # On PRs only the apps/packages touched by the change (and their dependents) run.
+      - name: Check affected
+        if: github.event_name == 'pull_request'
+        run: pnpm turbo run lint typecheck test build --affected
+
+      - name: Check everything
+        if: github.event_name == 'push'
+        run: pnpm turbo run lint typecheck test build
