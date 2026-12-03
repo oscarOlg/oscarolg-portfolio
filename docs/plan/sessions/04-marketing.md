@@ -66,3 +66,11 @@ Ideas to test:
   before connecting an ad account; CSV exports are enough to start.
 - A monthly scheduled Claude session can produce a report from the exports you drop in the repo
   (private folder) or share in chat.
+
+## Carried over from the old `marketing-analytics` agent (removed in session 1)
+Events the live site actually sends today (`legacy/src/lib/analytics.ts`), used by the giveaway funnel.
+Start from these, not from the old 40+ event plan:
+`trackCampaignLandingView`, `trackLeadFormView`, `trackLeadFormStarted`, `trackLeadFormFieldFilled`,
+`trackLeadFormCompleted`, `trackLeadFormSubmitted`, `trackLeadFormWhatsAppOpened`, `trackLeadFormError`,
+`trackCTAClick`, `trackCampaignSignup`. UTM parameters (`utm_source/medium/campaign/content/term`) are captured.
+Persona and tone notes now live in `docs/brand/guidelines.md`.

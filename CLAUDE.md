@@ -1,0 +1,69 @@
+# Oscar Olg — monorepo
+
+Photography business site (www.oscarolgphoto.com, Ciudad Juárez + El Paso) and Oscar's software-engineer
+portfolio. Maintained by one person plus Claude. Simple and boring beats clever.
+
+## Read first
+- `docs/plan/README.md`: master plan, goals, the giveaway funnel, the Decisions table.
+- `docs/plan/sessions/NN-*.md`: the brief for your workstream.
+- `docs/adr/`: architecture decisions. If your change affects another workstream, add an ADR
+  (copy the format of an existing one) and add a row to the Decisions table.
+
+## Layout
+```
+apps/photo      New photography site (Next.js 16, es/en). Port 3000. Not live yet.
+apps/dev        Developer portfolio (Next.js 16). Port 3001.
+packages/ui     Shared React components + Tailwind v4 tokens (@oscarolg/ui, styles.css)
+packages/config Shared tsconfig + ESLint presets (@oscarolg/config)
+packages/db     Postgres schema/migrations with Drizzle (empty until session 3)
+legacy/         THE LIVE SITE today. npm, Sanity, own lockfile. NOT part of the pnpm workspace.
+docs/           plan/, adr/, brand/
+```
+
+## Commands (run from the repo root)
+| Task | Command |
+|---|---|
+| Install | `pnpm install` |
+| Run one app | `pnpm dev --filter photo` / `pnpm dev --filter dev` |
+| Everything CI runs | `pnpm check` (lint + typecheck + test + build via Turborepo) |
+| One task | `pnpm lint` · `pnpm typecheck` · `pnpm test` · `pnpm build` (add `--filter <name>`) |
+| Add a dependency | `pnpm add <pkg> --filter photo` |
+| Dead-code report (legacy) | `pnpm knip:legacy` |
+| Legacy site | `cd legacy && npm ci && npm run dev`. Needs `legacy/.env.local` (see `.env.local.example`) |
+
+Node 24 (`.nvmrc`, same as Vercel), pnpm 10 (`packageManager` in package.json).
+
+## The live site must keep working
+- Vercel project `oscarolg-portfolio` serves www.oscarolgphoto.com from **`legacy/`** (Root Directory).
+- Meta ads link to **`/landing/engagement-giveaway`**. Never break or rename that URL. It's the main
+  source of wedding bookings.
+- In `legacy/`, only fix bugs and update content. Build new features in `apps/photo`.
+- Before you touch `legacy/`: `cd legacy && npx tsc --noEmit && npm run build`.
+
+## Conventions
+- TypeScript strict everywhere. Prefer Server Components; add `"use client"` only for interactivity.
+- Workspace packages export TypeScript source (no build step). Apps list them in `transpilePackages`.
+- Styling: Tailwind v4. Brand tokens live in `packages/ui/src/styles.css`, never hard-coded hex values in apps.
+- Tests: Vitest + Testing Library, next to the file (`thing.test.tsx`). Every package has a `test` script.
+- Page copy lives in the repo (JSON/MDX). Dynamic content (galleries, prices, testimonials, leads) goes
+  in the DB via `/admin` (ADR 0002).
+- Spanish (Mexico) is the primary language. Accents must be correct. Tone: `docs/brand/guidelines.md`.
+- Mobile first. Most visitors come from Instagram/Facebook ads on phones.
+- Commit messages: Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `ci:`).
+- Branches: one per session/task. PRs go into `main`. CI must be green (`.github/workflows/`).
+
+## Privacy: this repo may be public
+- No secrets in code. Env vars go in Vercel (and `.env.local`, which is git-ignored).
+- No pricing strategy, client data or contracts in the repo. Public brand rules live in
+  `docs/brand/guidelines.md`. Business strategy is private (see Open questions in the plan).
+- `.github/*.md` and `memories/` hold old business/analytics docs waiting to move to a private
+  place. Don't treat their prices as current, and don't add to them.
+
+## Claude helpers in this repo
+- Subagents (`.claude/agents/`): `ux-reviewer` (screenshots + UX checklist, read-only) and
+  `copywriter-es` (Spanish copy in brand voice, with English variant).
+- Skills (`.claude/skills/`): `/prelaunch-check`.
+- Add a new agent/skill only when a task repeats. Knowledge goes in this file or in docs, not in agents.
+
+## Cloud sessions
+Chromium + Playwright are preinstalled: `require('playwright')`. Don't run `playwright install`.
