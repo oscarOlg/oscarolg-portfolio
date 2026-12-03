@@ -46,7 +46,7 @@ but doesn't block on them. The legacy app is being replaced, so it isn't being c
 
 | Problem | Effect |
 |---|---|
-| Content in 4+ places (Sanity, `config/*.json`, `i18n/*.json`, old `.github/*.md` docs) | Prices disagree (rules doc says 7,000/10,500/14,500; latest commit changed them). Agents read stale data. |
+| Content in 4+ places (Sanity, `config/*.json`, `i18n/*.json`, old `.github/*.md` docs) | Prices disagree between the docs and the site. Agents read stale data. |
 | 13 scripts in `scripts/` for upload/seed/patch/translate | Hard to remember; the real reason Sanity felt unmanageable. |
 | Client-side language switch (`LanguageContext`, 35 client components) | English invisible to Google; heavier JS; no hreflang. |
 | EmailJS installed but unused (knip) | Contact is WhatsApp-only; leads not stored anywhere. |
