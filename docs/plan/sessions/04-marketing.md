@@ -8,7 +8,9 @@ channel. Mostly strategy and content; code parts are coordinated with sessions 2
 
 ## Reality check
 Budget is 250–500 MXN/month. Don't design a big-budget ads system. Priority order:
-1. Find out where the 7 bookings came from and double down on that channel.
+1. **The giveaway funnel is the proven channel** (most of the 7 bookings). Measure it:
+   ad spend → entries → free sessions → bookings; improve the ad, page and follow-up.
+   Then design new dynamics with the same mechanics (portrait minis, XV, San Valentín).
 2. Local SEO + Google Business Profile + reviews (Track D) — free, compounding.
 3. Referral routine: past couples, planners, venues.
 4. Instagram/Reels content plan.

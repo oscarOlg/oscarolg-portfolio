@@ -6,12 +6,16 @@
 Make the business run smoothly for one person: less admin, fewer surprises, legally covered.
 
 ## Stage
-Early: no SAT registration, contracts or T&C yet. Order for a starting business:
+Early: no SAT registration or T&C yet; a few contracts exist in Google Drive. Order for a starting business:
 1. Simple **contract + deposit** for every booking (protects income now).
 2. **Aviso de privacidad** on the website (the forms already collect personal data).
 3. Talk to an accountant about registering with SAT (small individual businesses often use
    RESICO) — needed before giving facturas.
-4. The rest below as the business grows.
+4. **Giveaway rules**: written terms for each dynamic (who can enter, how the winner is chosen,
+   what the free session includes, no obligation to book). Check whether Mexican rules for
+   promotions/sorteos (SEGOB/PROFECO) and Meta's promotion policy apply to the mechanics.
+5. Existing contracts are in Google Drive — review them first (needs the Drive connector).
+6. The rest below as the business grows.
 
 ## Topics (pick in order of urgency)
 1. **Pricing & packages** — final wedding prices (one source of truth: the DB from session 3),

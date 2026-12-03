@@ -33,6 +33,14 @@ Private: /guia (investment guide, link sent via WhatsApp)
 - Performance budget: LCP < 2.5s on mobile, Lighthouse ≥ 90 in all categories; add Lighthouse CI.
 - Tests: Vitest for logic, Playwright for the lead flow.
 
+## Campaign landing pages (top priority — this is the funnel that books weddings)
+- Rebuild `/landing/[slug]` as a reusable template: hero, story/offer, social proof, form,
+  WhatsApp handoff. Each dynamic = one config/DB record (copy, images, form fields, dates, prize).
+- Keep `/landing/engagement-giveaway` at the **same URL** (live ads point to it).
+- Form submits to the server first (entry stored), then opens WhatsApp.
+- Note: the current form asks for budget, which contradicts the "never ask budget" rule — decide
+  with session 4 whether to keep it (it may help qualify giveaway entries).
+
 ## Step 4 — Launch
 - Redirect old URLs (`/services`, `/portfolio/weddings`, `/landing/*` …) to new ones.
 - Verify pixel/CAPI events with session 4 before switching the domain.

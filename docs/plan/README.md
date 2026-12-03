@@ -22,11 +22,22 @@ session** with a brief in [`sessions/`](./sessions). This file and the ADRs in
 - Live site: **www.oscarolgphoto.com**
 - Meta ad spend: **250–500 MXN / month** (cost per lead unknown).
 - Weddings: **4 in 2026**, **3 already booked for 2027**. Portraits: collaborations only.
-- Early stage: no SAT registration, contracts or terms & conditions yet.
+- Average wedding: **~10,000 MXN** → ~70,000 MXN booked from ~3,000–6,000 MXN/year of ads.
+- Early stage: no SAT registration or terms & conditions yet; some contracts exist in Google Drive.
 
-**What this means for priorities:** at this budget Meta's algorithm can't learn from conversions
-(it needs dozens per week), so paid ads are a small lever. The biggest free levers are Google
-Business Profile + reviews, referrals from past couples and vendors, and Instagram content.
+### The funnel that works (protect it!)
+```
+Meta ad → /landing/engagement-giveaway → "love story" form → WhatsApp
+       → free couple session → couple meets Oscar + sees the work → books wedding
+```
+Most bookings came from this. The free session works as the sales meeting. The rebuild must
+keep this page working (ads link to it) and turn it into a **reusable campaign system** so new
+dynamics (portrait minis, XV años, San Valentín…) are a new config, not new code.
+
+**What this means for priorities:** the giveaway funnel is the proven engine — improve and
+measure it first (today its entries are not stored, only sent to WhatsApp). At this budget Meta
+can't optimize on conversions, so keep ad tests small and focused on the giveaway. Free levers
+next: Google Business Profile + reviews, referrals, Instagram content.
 Server-side tracking (CAPI) is still worth building, but mainly for later scale and for the CV.
 
 ## Current state (summary — details in [audit-current-site.md](./audit-current-site.md))
@@ -115,8 +126,9 @@ Session 1 should finish before 2, 3 and the code part of 5.
 ## Open questions (for Oscar)
 
 - [x] Live domain: www.oscarolgphoto.com
-- [ ] Where did the 7 bookings (2026 + 2027) come from? (ads / Instagram / referral / vendor / Google)
-- [ ] Average price paid per wedding so far?
+- [x] Bookings come mostly from the giveaway landing page; average ~10,000 MXN.
+- [ ] Giveaway numbers: entries per campaign, free sessions given, sessions → bookings.
+- [ ] Connect Google Drive so sessions can read the existing contracts.
 - [ ] Is the repo public today? (Recruiters need it public → see "private business docs" below.)
 - [ ] Vercel plan: the free **Hobby** plan is meant for non-commercial use. A business site
       should be checked against Vercel's current terms (Pro plan, or Cloudflare/Netlify free tiers).
