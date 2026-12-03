@@ -117,6 +117,7 @@ type Campaign = {
   fields: { id: string; kind: "text" | "textarea" | "date" | "month" | "tel" | "select";
             label: string; required: boolean; options?: string[] }[];
   required?: ("phone" | "weddingDate" | "venue" | "partnerName" | "message")[];  // core fields this campaign requires
+  coreFields: ("name" | "partnerName" | "phone" | "weddingDate" | "venue" | "message")[];  // core fields the form shows, in order (added by session 2, 2026-12-03)
   whatsappTemplate: string;   // e.g. "Hola Oscar, queremos participar… {name} {weddingDate}"
 };
 ```

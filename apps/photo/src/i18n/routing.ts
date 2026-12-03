@@ -1,0 +1,20 @@
+import { defineRouting } from "next-intl/routing";
+
+/**
+ * Spanish lives at the root (`/bodas`), English under `/en` (`/en/weddings`).
+ * `localeDetection: false`: the URL decides the language; we never redirect on Accept-Language.
+ * Add each new page here with its Spanish and English path.
+ */
+export const routing = defineRouting({
+  locales: ["es", "en"],
+  defaultLocale: "es",
+  localePrefix: "as-needed",
+  localeDetection: false,
+  pathnames: {
+    "/": "/",
+    "/landing/[slug]": "/landing/[slug]",
+    "/aviso-de-privacidad": { es: "/aviso-de-privacidad", en: "/privacy" },
+  },
+});
+
+export type Locale = (typeof routing.locales)[number];

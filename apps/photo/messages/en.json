@@ -1,0 +1,55 @@
+{
+  "site": {
+    "name": "Oscar Olg Photography",
+    "tagline": "Wedding photography in Ciudad Juárez and El Paso",
+    "skipToContent": "Skip to content",
+    "switchLanguage": "Español",
+    "switchLanguageLabel": "View this page in Spanish",
+    "privacy": "Privacy notice",
+    "rights": "All rights reserved."
+  },
+  "home": {
+    "title": "New site coming soon",
+    "body": "In the meantime, you can enter the engagement session giveaway.",
+    "cta": "See the giveaway"
+  },
+  "privacy": {
+    "title": "Privacy notice",
+    "pending": "We're preparing this notice. Your details are only used to reply to you on WhatsApp about your wedding or session, and they're never sold or shared."
+  },
+  "landing": {
+    "galleryTitle": "A few real moments",
+    "testimonialTitle": "What couples say"
+  },
+  "form": {
+    "optional": "optional",
+    "name": "Your name",
+    "partnerName": "Your partner's name",
+    "phone": "Your WhatsApp number",
+    "phoneHint": "In case the message doesn't come through.",
+    "weddingDate": "When is the wedding?",
+    "weddingMonth": "Month",
+    "weddingYear": "Year",
+    "venue": "Where will it be?",
+    "venuePlaceholder": "City or venue, e.g. El Paso…",
+    "message": "Tell me your story",
+    "messagePlaceholder": "How you met, what makes you two unique, and where you'd love your photos…",
+    "select": "Choose an option",
+    "submit": "Send and open WhatsApp",
+    "submitting": "Sending…",
+    "privacyNote": "By sending this you accept our <link>privacy notice</link>.",
+    "errorSummary": "Please check the highlighted fields.",
+    "successTitle": "Thank you! Almost done.",
+    "successBody": "WhatsApp is opening with your message. Just press send.",
+    "successButton": "Open WhatsApp",
+    "errors": {
+      "required": "We need this one.",
+      "invalid": "Please check this.",
+      "invalid_date": "Choose the month and year.",
+      "too_long": "That's a bit long. Try to shorten it.",
+      "invalid_phone": "Include the area code, e.g. 915 555 0100.",
+      "rate_limited": "We got several entries in a row. Please wait a few minutes and try again.",
+      "server": "Something went wrong on our side. Please message me directly on WhatsApp."
+    }
+  }
+}

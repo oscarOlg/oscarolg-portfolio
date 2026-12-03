@@ -1,0 +1,11 @@
+{
+  "$comment": "Public business contact details shown on the site.",
+  "whatsappNumber": "526562932374",
+  "oscarPhoto": {
+    "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/96b8e07cb4b5238ce8a73eec562132b66cfa431e-4000x6000.jpg",
+    "width": 4000,
+    "height": 6000,
+    "altEs": "Oscar con su cámara frente al rostro",
+    "altEn": "Oscar holding his camera up to his face"
+  }
+}
