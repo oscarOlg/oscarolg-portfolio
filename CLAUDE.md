@@ -54,10 +54,12 @@ Node 24 (`.nvmrc`, same as Vercel), pnpm 10 (`packageManager` in package.json).
 
 ## Privacy: this repo may be public
 - No secrets in code. Env vars go in Vercel (and `.env.local`, which is git-ignored).
-- No pricing strategy, client data or contracts in the repo. Public brand rules live in
-  `docs/brand/guidelines.md`. Business strategy is private (see Open questions in the plan).
-- `.github/*.md` and `memories/` hold old business/analytics docs waiting to move to a private
-  place. Don't treat their prices as current, and don't add to them.
+- No pricing strategy, sales scripts, client data or contracts in the repo. Public brand rules live
+  in `docs/brand/guidelines.md`.
+- Private business docs (prices, offers, giveaway playbook, WhatsApp/call templates, contracts) live in
+  Oscar's Google Drive under `Recursos para negocio / Estrategia y docs del sitio (antes en GitHub)`.
+  Read them with the Google Drive connector, and never copy them into the repo.
+- `legacy/docs/archive/` holds old analytics/dev notes. Their numbers are out of date.
 
 ## Claude helpers in this repo
 - Subagents (`.claude/agents/`): `ux-reviewer` (screenshots + UX checklist, read-only) and

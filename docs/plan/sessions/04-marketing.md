@@ -74,3 +74,10 @@ Start from these, not from the old 40+ event plan:
 `trackLeadFormCompleted`, `trackLeadFormSubmitted`, `trackLeadFormWhatsAppOpened`, `trackLeadFormError`,
 `trackCTAClick`, `trackCampaignSignup`. UTM parameters (`utm_source/medium/campaign/content/term`) are captured.
 Persona and tone notes now live in `docs/brand/guidelines.md`.
+
+## Review the old campaign docs (with Oscar)
+The old giveaway playbook and the WhatsApp/call templates are in Google Drive
+(`Recursos para negocio / Estrategia y docs del sitio (antes en GitHub)`, files starting with `ARCHIVO –`).
+They were written in April 2026 for a 2,000 MXN/month budget and their projections are unrealistic.
+Keep what matches what Oscar really does (free session as the sales meeting, fast WhatsApp reply)
+and write a current one-page playbook in the same Drive folder.

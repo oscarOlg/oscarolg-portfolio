@@ -40,3 +40,8 @@ Questions to keep asking when reviewing the business:
 - Are prices positioned well for the perceived value? Are add-ons/upsells clear?
 - Does the site communicate the promise and what makes Oscar different?
 - Does the about/services/portfolio content support the sales conversation?
+
+## Review business rules and prices (with Oscar)
+`BUSINESS_RULES` and `PACKAGES` are now in Google Drive (same folder as session 4's docs). Their prices
+disagree with the live site. Confirm the current collections and prices with Oscar, update the Drive
+docs, and then (session 2/3) put the confirmed prices in the DB/admin. Never put the sales tactics in the repo.

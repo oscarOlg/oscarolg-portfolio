@@ -143,13 +143,14 @@ Session 1 should finish before 2, 3 and the code part of 5.
 - [x] Giveaway campaigns run about every 2 months (~6/year), ad copy already "5 winning couples…".
       Rough math: ~6 × 4–5 calls ≈ 25–30 calls/year → most of 7 weddings ≈ **~1 in 4 calls books**.
 - [ ] Oscar has his own leads → conversion method for the giveaway; share it in session 4.
-- [ ] Connect Google Drive so sessions can read the existing contracts.
-- [ ] Is the repo public today? (Recruiters need it public → see "private business docs" below.)
+- [x] Google Drive is connected (sessions can read contracts and private docs).
+- [x] The repo **is public**. The business docs are now out of the current files, but they're still
+      in the git history. Oscar decides: make the repo private until phase 5, or accept it.
 - [x] Vercel plan: on **Hobby** (free), keeping costs low for now → [ADR 0007](../adr/0007-hosting-plan.md)
       (decide Pro vs Cloudflare before the photo-site launch).
-- [ ] Private business docs: pricing psychology (`BUISNESS_RULES.md`, packages, campaign docs)
-      should **not** be in a public repo. Where should they live? (Private repo, Google Drive,
-      or a Claude Project.)
+- [x] Private business docs → **Google Drive**: `Recursos para negocio / Estrategia y docs del sitio
+      (antes en GitHub)`. These are archived old versions. Sessions 4 and 6 review them with Oscar and
+      write current versions there. Old technical/analytics notes → `legacy/docs/archive/`.
 
 ## Explainers (plain-language)
 

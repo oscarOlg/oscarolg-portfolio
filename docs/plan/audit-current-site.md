@@ -46,12 +46,12 @@ but doesn't block on them. The legacy app is being replaced, so it isn't being c
 
 | Problem | Effect |
 |---|---|
-| Content in 4+ places (Sanity, `config/*.json`, `i18n/*.json`, `.github/*.md`) | Prices disagree (rules doc says 7,000/10,500/14,500; latest commit changed them). Agents read stale data. |
+| Content in 4+ places (Sanity, `config/*.json`, `i18n/*.json`, old `.github/*.md` docs) | Prices disagree (rules doc says 7,000/10,500/14,500; latest commit changed them). Agents read stale data. |
 | 13 scripts in `scripts/` for upload/seed/patch/translate | Hard to remember; the real reason Sanity felt unmanageable. |
 | Client-side language switch (`LanguageContext`, 35 client components) | English invisible to Google; heavier JS; no hreflang. |
 | EmailJS installed but unused (knip) | Contact is WhatsApp-only; leads not stored anywhere. |
 | Pixel only in browser | Lost conversions (iOS, ad blockers) → weaker ad optimization. |
-| Business strategy docs inside `.github/` | Would be public if repo goes public. |
+| Business strategy docs inside `.github/` (moved to Drive in session 1; still in git history) | The repo is public. |
 | No CI | Nothing checks changes before deploy. |
 
 ## Worth keeping (port to the new app)
@@ -63,7 +63,7 @@ but doesn't block on them. The legacy app is being replaced, so it isn't being c
 - Private investment guide page concept (`/private-investment-guide`).
 - Wedding package content (`src/config/wedding-packages.json`) — after prices are confirmed.
 - Analytics event naming from `src/lib/analytics.ts` (only the events actually used).
-- Lessons in `memories/session/*.md`.
+- Lessons in `legacy/docs/archive/memories/session/*.md`.
 
 ## UX — to be reviewed in session 2
 
