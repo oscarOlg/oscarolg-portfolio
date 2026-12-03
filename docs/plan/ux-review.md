@@ -249,3 +249,20 @@ Same content as today's private guide, sourced from DB packages. [Agendar videol
 3. Keep "desde $X" for wedding collections on the public `/bodas` page?
 4. Budget question on the giveaway form: keep or drop? (Session 4 also has an opinion.)
 5. Can you name 3–5 weddings to feature as stories (couple's OK to show names + venue)?
+
+## Later decisions (2026-12-03, Oscar + session 4)
+
+- **Concept-session giveaway** at `/landing/sesion-concepto` (new site only; the ad waits for launch).
+  It runs next to `/landing/engagement-giveaway`, which stays as is. Same short form, plus a
+  "¿Por dónde va su idea?" choice (with "No sé, ayúdenme a elegir") and an optional concept text.
+  The rules line says photos from the chosen sessions may be used in the portfolio and social media.
+  Session 4 suggested a consent checkbox; the legal wording comes from session 6.
+- **Short option lists (≤ 6) render as tappable buttons**, not dropdowns (one tap on a phone).
+- **Budget ranges** (session 4, aligned with the collections): Aún no lo sabemos · Menos de $8,000 ·
+  $8,000–$12,000 · $12,000–$18,000 · Más de $18,000.
+- **Home "Cómo trabajamos" step 3** is "Sesión previa" with no "(opcional)" (session 4). The
+  collection cards will show which collections include it.
+- **Packages** (session 4 agrees): 3 collections + up to 5 extras + "¿Necesitan algo distinto?" card
+  (civil/intimate weddings go there). "Desde $X" on the public `/bodas`; no prices on giveaways.
+  Final prices and the extras list: Oscar, entered in the admin.
+

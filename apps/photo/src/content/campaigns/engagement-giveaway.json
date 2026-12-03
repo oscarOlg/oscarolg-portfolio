@@ -82,15 +82,15 @@
           "Aún no lo sabemos",
           "Menos de $8,000 MXN",
           "$8,000 a $12,000 MXN",
-          "$12,000 a $16,000 MXN",
-          "Más de $16,000 MXN"
+          "$12,000 a $18,000 MXN",
+          "Más de $18,000 MXN"
         ],
         "en": [
           "We don't know yet",
           "Under $8,000 MXN",
           "$8,000 to $12,000 MXN",
-          "$12,000 to $16,000 MXN",
-          "Over $16,000 MXN"
+          "$12,000 to $18,000 MXN",
+          "Over $18,000 MXN"
         ]
       }
     }

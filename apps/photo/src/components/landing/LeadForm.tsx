@@ -30,7 +30,7 @@ export function LeadForm({ source, coreFields, required, fields, labels = {} }: 
 
   // After a failed submit, move focus to the first field with an error.
   useEffect(() => {
-    if (state && !state.ok) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+    if (state && !state.ok) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"], [data-invalid="true"]')?.focus();
     // TODO(session 4): fire the Pixel "Lead" event with state.eventId before leaving the page.
     if (state?.ok) window.location.assign(state.whatsappUrl);
   }, [state]);
@@ -115,6 +115,11 @@ export function LeadForm({ source, coreFields, required, fields, labels = {} }: 
 
       {fields.map((field) => {
         const name = `answers.${field.id}`;
+        if (field.kind === "select" && field.options && field.options.length <= MAX_CHOICE_BUTTONS) {
+          return (
+            <ChoiceField key={field.id} name={name} label={field.label} options={field.options} required={field.required} error={errorFor(name)} />
+          );
+        }
         return (
           <Field key={field.id} name={name} label={field.label} required={field.required} error={errorFor(name)}>
             {(p) =>
@@ -201,6 +206,44 @@ function Field({ name, label, required, error, hint, children }: FieldProps) {
         </p>
       )}
     </div>
+  );
+}
+
+/** Short lists show as tappable buttons (radios) instead of a dropdown: one tap on a phone. */
+const MAX_CHOICE_BUTTONS = 6;
+
+function ChoiceField({ name, label, options, required, error }: { name: string; label: string; options: string[]; required: boolean; error?: LeadErrorCode }) {
+  const t = useTranslations("form");
+  const id = useId();
+  return (
+    <fieldset className="space-y-2" aria-describedby={error ? `${id}-error` : undefined}>
+      <legend className="mb-2 block font-bold">
+        {label} {!required && <span className="font-normal text-muted">({t("optional")})</span>}
+      </legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map((option, i) => (
+          <label
+            key={option}
+            className="inline-flex min-h-11 cursor-pointer items-center border border-line bg-white px-4 py-2 has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-ink"
+          >
+            <input
+              type="radio"
+              name={name}
+              value={option}
+              required={required && i === 0}
+              data-invalid={error && i === 0 ? "true" : undefined}
+              className="sr-only"
+            />
+            {option}
+          </label>
+        ))}
+      </div>
+      {error && (
+        <p id={`${id}-error`} className="text-sm text-error">
+          {t(`errors.${error}`)}
+        </p>
+      )}
+    </fieldset>
   );
 }
 

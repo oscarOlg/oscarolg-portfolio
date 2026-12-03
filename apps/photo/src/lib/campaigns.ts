@@ -21,6 +21,7 @@ import {
   toCampaign,
 } from "@oscarolg/db";
 import engagementGiveaway from "@/content/campaigns/engagement-giveaway.json";
+import sesionConcepto from "@/content/campaigns/sesion-concepto.json";
 
 export type { Campaign, CampaignCopy, CoreLeadField } from "@oscarolg/db";
 export { CORE_LEAD_FIELDS };
@@ -33,7 +34,7 @@ export type CampaignRecord = Omit<NewCampaign, "id" | "startsAt" | "endsAt" | "c
   fields: CampaignFieldConfig[];
 };
 
-export const FIXTURES: CampaignRecord[] = [engagementGiveaway as unknown as CampaignRecord];
+export const FIXTURES: CampaignRecord[] = [engagementGiveaway, sesionConcepto] as unknown as CampaignRecord[];
 
 function resolveFixture(r: CampaignRecord, locale: Locale): Campaign {
   return {

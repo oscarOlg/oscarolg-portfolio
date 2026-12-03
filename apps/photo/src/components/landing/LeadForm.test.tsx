@@ -26,7 +26,9 @@ describe("LeadForm (engagement giveaway)", async () => {
     expect(screen.getByLabelText("Tu nombre")).toBeTruthy();
     expect(screen.getByLabelText(/Tu WhatsApp/).getAttribute("autocomplete")).toBe("tel");
     expect(screen.getByLabelText(/Nombre de tu pareja/).closest("div")!.textContent).toContain("(opcional)");
-    expect(screen.getByLabelText("¿Qué inversión tienen contemplada para su fotografía de boda?").tagName).toBe("SELECT");
+    // Short option lists are tappable radio buttons, grouped under their question.
+    const budget = screen.getByRole("group", { name: "¿Qué inversión tienen contemplada para su fotografía de boda?" });
+    expect(budget.querySelectorAll('input[type="radio"]').length).toBe(5);
     expect(screen.getByLabelText("Mes")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Enviar y abrir WhatsApp" })).toBeTruthy();
   });

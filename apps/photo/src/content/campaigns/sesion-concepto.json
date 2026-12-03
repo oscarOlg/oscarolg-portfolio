@@ -1,0 +1,183 @@
+{
+  "$comment": "Concept-session giveaway (Oscar, 2026-12-03). Same shape as a campaigns row (ADR 0008). Photos temporarily on the old Sanity CDN; Oscar may swap them.",
+  "slug": "sesion-concepto",
+  "type": "giveaway",
+  "active": true,
+  "startsAt": null,
+  "endsAt": null,
+  "images": {
+    "hero": {
+      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/55a9cb9332f00eae43c37356bdd85ed2fa34d54b-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Pareja riendo durante su sesión, ella vestida de blanco",
+      "altEn": "Couple laughing during their session, she is wearing white"
+    },
+    "gallery": [
+      {
+        "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/d4e7c68015a82992d4a7e055f1f8db65d39295e8-1365x2048.jpg",
+        "width": 1365,
+        "height": 2048,
+        "altEs": "Pareja tomada de la mano mostrando el anillo de compromiso",
+        "altEn": "Couple holding hands, showing the engagement ring"
+      },
+      {
+        "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/56276d4ead77c6bf1a56ba8a5a1282f2cf306581-1365x2048.jpg",
+        "width": 1365,
+        "height": 2048,
+        "altEs": "Pareja sonriendo frente a frente",
+        "altEn": "Couple smiling face to face"
+      },
+      {
+        "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/0b9a06ae684cf1533efefac01b66f74612356579-2048x1365.jpg",
+        "width": 2048,
+        "height": 1365,
+        "altEs": "Pareja besándose frente a una puerta de herrería",
+        "altEn": "Couple kissing in front of a wrought-iron door"
+      }
+    ]
+  },
+  "coreFields": [
+    "partnerName",
+    "phone",
+    "weddingDate",
+    "venue"
+  ],
+  "requiredCoreFields": [],
+  "fields": [
+    {
+      "id": "conceptType",
+      "kind": "select",
+      "required": true,
+      "label": {
+        "es": "¿Por dónde va su idea?",
+        "en": "What's your idea about?"
+      },
+      "options": {
+        "es": [
+          "Una película o serie",
+          "Una época",
+          "Un lugar especial",
+          "Un hobby que comparten",
+          "Otra idea",
+          "No sé, ayúdenme a elegir"
+        ],
+        "en": [
+          "A movie or show",
+          "A decade or era",
+          "A special place",
+          "A hobby you share",
+          "Something else",
+          "Not sure, help us choose"
+        ]
+      }
+    },
+    {
+      "id": "concept",
+      "kind": "textarea",
+      "required": false,
+      "label": {
+        "es": "¿Qué concepto les gustaría para su sesión?",
+        "en": "What concept would you love for your session?"
+      }
+    },
+    {
+      "id": "hasPhotographer",
+      "kind": "select",
+      "required": true,
+      "label": {
+        "es": "¿Ya tienen fotógrafo de boda?",
+        "en": "Do you already have a wedding photographer?"
+      },
+      "options": {
+        "es": [
+          "Todavía no",
+          "Estamos decidiendo",
+          "Sí, ya apartamos"
+        ],
+        "en": [
+          "Not yet",
+          "We're deciding",
+          "Yes, already booked"
+        ]
+      }
+    },
+    {
+      "id": "budget",
+      "kind": "select",
+      "required": true,
+      "label": {
+        "es": "¿Qué inversión tienen contemplada para su fotografía de boda?",
+        "en": "What have you set aside for wedding photography?"
+      },
+      "options": {
+        "es": [
+          "Aún no lo sabemos",
+          "Menos de $8,000 MXN",
+          "$8,000 a $12,000 MXN",
+          "$12,000 a $18,000 MXN",
+          "Más de $18,000 MXN"
+        ],
+        "en": [
+          "We don't know yet",
+          "Under $8,000 MXN",
+          "$8,000 to $12,000 MXN",
+          "$12,000 to $18,000 MXN",
+          "Over $18,000 MXN"
+        ]
+      }
+    }
+  ],
+  "copy": {
+    "es": {
+      "metaTitle": "Sesión de concepto gratis en Ciudad Juárez",
+      "metaDescription": "¿Tienen una idea para su sesión de pareja? Cuéntenmela. Elegiré los conceptos más interesantes para fotografiarlos sin costo en Ciudad Juárez.",
+      "eyebrow": "¿Recién comprometidos?",
+      "title": "Cuéntenme su idea. Yo la fotografío.",
+      "intro": "Una película, una época, un lugar especial o esa idea poco común que los define. Propónganme su concepto y elegiré los más interesantes para fotografiarlos sin costo.",
+      "prize": "Giveaway: una sesión de concepto con valor de $2,500 MXN, sin costo para ustedes.",
+      "cta": "Propongan su concepto",
+      "stepsTitle": "Así funciona",
+      "steps": [
+        "Cuéntenme su concepto y un poco de ustedes en el formulario.",
+        "Se abrirá WhatsApp con su mensaje listo; lo envían y les respondo en ese mismo chat.",
+        "Si elijo su concepto, hacemos una videollamada corta para planearlo juntos."
+      ],
+      "formTitle": "Cuéntenme su idea",
+      "formIntro": "Al enviar, se abrirá WhatsApp con su mensaje listo y ahí mismo les respondo.",
+      "aboutTitle": "Hola, soy Oscar",
+      "about": [
+        "Soy introvertido por naturaleza, así que en sus sesiones observo más de lo que dirijo. Nada de poses rígidas: solo una guía suave para que se sientan ustedes mismos.",
+        "Me emocionan las ideas con personalidad. Si su concepto tiene una historia detrás, quiero ayudarles a contarla con fotos que se sientan de película."
+      ],
+      "rules": "La sesión se realiza dentro de Ciudad Juárez. Elijo a las parejas según su concepto y mi disponibilidad de fechas. Las fotos de las sesiones elegidas podrán aparecer en mi portafolio y redes sociales."
+    },
+    "en": {
+      "metaTitle": "Free couples concept session in Juárez",
+      "metaDescription": "Engaged? Pitch me your session idea: a favorite film, an era, a place that matters. I'll pick the most creative ones and shoot them free in Juárez.",
+      "eyebrow": "Just engaged?",
+      "title": "Got an idea? I'll photograph it.",
+      "intro": "A movie you love, a favorite decade, the place you met, or that wild idea you keep talking about. Pitch me your concept, and I'll pick the most creative ones to shoot for free.",
+      "prize": "Giveaway prize: a concept session valued at $2,500 MXN, on me.",
+      "cta": "Share your idea",
+      "stepsTitle": "How it works",
+      "steps": [
+        "Tell me your concept and a little about you two in the form.",
+        "WhatsApp opens with your message ready to go; send it and I'll reply in that same chat.",
+        "If I choose your concept, we'll hop on a quick video call to plan it together."
+      ],
+      "formTitle": "Tell me your idea",
+      "formIntro": "When you hit send, WhatsApp opens with your message ready, and I'll reply right there.",
+      "aboutTitle": "Hi, I'm Oscar",
+      "about": [
+        "I'm an introvert at heart, so I'd rather observe than direct. No stiff, awkward posing, just gentle guidance so you can relax and be yourselves.",
+        "Ideas with personality are my favorite. If your concept has a story behind it, I want to help you tell it in photos that feel like a movie."
+      ],
+      "rules": "Sessions take place in Ciudad Juárez. I choose couples based on their concept and my available dates. Photos from the chosen sessions may appear in my portfolio and on social media."
+    }
+  },
+  "whatsappTemplate": {
+    "es": "¡Hola, Oscar! Queremos participar en la sesión de concepto gratis.\n\n{details}",
+    "en": "Hi Oscar! We'd love to enter the concept session giveaway.\n\n{details}"
+  }
+}
