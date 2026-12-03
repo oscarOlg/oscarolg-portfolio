@@ -66,7 +66,14 @@ Node 24 (`.nvmrc`, same as Vercel), pnpm 10 (`packageManager` in package.json).
 ## Claude helpers in this repo
 - Subagents (`.claude/agents/`): `ux-reviewer` (screenshots + UX checklist, read-only) and
   `copywriter-es` (Spanish copy in brand voice, with English variant).
-- Skills (`.claude/skills/`): `/prelaunch-check`.
+- Skills (`.claude/skills/`):
+  - `/prelaunch-check`: before merging a release or switching the domain.
+  - `vercel-react-best-practices`: when writing or reviewing React/Next.js code (performance rules).
+  - `web-design-guidelines`: when reviewing UI code for accessibility/UX (project overrides at the end of it).
+  - `turborepo`: when changing `turbo.json`, workspace scripts or CI.
+  - `neon-postgres`: when working on the database (`packages/db`, Drizzle, Neon). Read its "Project rules" first.
+- External skills are vendored copies (source commit noted at the bottom of each). Update them on purpose
+  and review the diff. Never auto-install skills from the internet.
 - Add a new agent/skill only when a task repeats. Knowledge goes in this file or in docs, not in agents.
 
 ## Cloud sessions
