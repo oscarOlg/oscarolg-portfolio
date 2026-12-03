@@ -1,0 +1,28 @@
+/**
+ * Photos chosen in the admin for a page slot ("Mostrar en: Inicio / Portafolio").
+ * DB first; if there's no DB, it fails, or the slot is still empty, the fixtures in
+ * src/content/home.json are used, so pages always have photos.
+ */
+import { DatabaseNotConfiguredError, getDb, getFeaturedPhotos, type PhotoSlot } from "@oscarolg/db";
+import home from "@/content/home.json";
+import type { Photo } from "./photos";
+
+const FIXTURES: Record<PhotoSlot, Photo[]> = {
+  "home-hero-mobile": [home.hero.mobile],
+  "home-hero-desktop": [home.hero.desktop],
+  "home-gallery": home.gallery,
+  "home-approach": [home.approach],
+  portfolio: [], // filled when the portfolio page is built
+};
+
+export async function getSlotPhotos(slot: PhotoSlot): Promise<Photo[]> {
+  try {
+    const photos = await getFeaturedPhotos(getDb(), slot);
+    if (photos.length > 0) return photos;
+  } catch (error) {
+    if (!(error instanceof DatabaseNotConfiguredError)) {
+      console.error("[photos] database read failed, using fixtures", { slot, name: (error as Error)?.name });
+    }
+  }
+  return FIXTURES[slot];
+}

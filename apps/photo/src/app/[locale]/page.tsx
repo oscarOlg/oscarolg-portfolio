@@ -8,10 +8,10 @@ import { Photo } from "@/components/Photo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Testimonial } from "@/components/Testimonial";
-import home from "@/content/home.json";
 import site from "@/content/site.json";
 import { Link } from "@/i18n/navigation";
 import { getCampaign } from "@/lib/campaigns";
+import { getSlotPhotos } from "@/lib/featured-photos";
 import { alternatesFor, SITE_URL } from "@/lib/seo";
 import { getFeaturedTestimonial } from "@/lib/testimonials";
 
@@ -36,10 +36,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Home({ params }: Props) {
   const { locale } = (await params) as { locale: Locale };
   setRequestLocale(locale);
-  const [t, testimonial, campaign] = await Promise.all([
+  const [t, testimonial, campaign, [heroMobile], [heroDesktop], gallery, [approach]] = await Promise.all([
     getTranslations("home"),
     getFeaturedTestimonial(locale),
     getCampaign(FEATURED_CAMPAIGN, locale),
+    getSlotPhotos("home-hero-mobile"),
+    getSlotPhotos("home-hero-desktop"),
+    getSlotPhotos("home-gallery"),
+    getSlotPhotos("home-approach"),
   ]);
   const steps = t.raw("steps") as { title: string; body: string }[];
 
@@ -52,7 +56,7 @@ export default async function Home({ params }: Props) {
           name: "Oscar Olg Photography",
           description: t("metaDescription"),
           url: SITE_URL,
-          image: home.hero.desktop.cloudinaryId,
+          image: heroDesktop?.cloudinaryId,
           email: site.email,
           areaServed: [
             { "@type": "City", name: "Ciudad Juárez" },
@@ -66,7 +70,7 @@ export default async function Home({ params }: Props) {
 
       <main id="contenido">
         <section className="relative flex min-h-[92svh] items-end overflow-hidden bg-ink">
-          <ArtDirectedHero mobile={home.hero.mobile} desktop={home.hero.desktop} locale={locale} />
+          {heroMobile && heroDesktop && <ArtDirectedHero mobile={heroMobile} desktop={heroDesktop} locale={locale} />}
           <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent md:bg-gradient-to-r md:from-ink/75 md:via-ink/30" aria-hidden="true" />
           <div className="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-10 text-paper md:px-8 md:pb-20">
             <div className="max-w-xl">
@@ -99,7 +103,7 @@ export default async function Home({ params }: Props) {
             </h2>
             <p className="mt-2 text-muted">{t("galleryIntro")}</p>
             <div className="mt-8 columns-2 gap-3 md:columns-3 [&>*]:mb-3">
-              {home.gallery.map((photo) => (
+              {gallery.map((photo) => (
                 <Photo key={photo.cloudinaryId} photo={photo} locale={locale} sizes="(min-width: 768px) 33vw, 50vw" className="w-full break-inside-avoid" />
               ))}
             </div>
@@ -107,7 +111,7 @@ export default async function Home({ params }: Props) {
         </section>
 
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:px-8">
-          <Photo photo={home.approach} locale={locale} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[4/5] w-full object-cover" />
+          {approach && <Photo photo={approach} locale={locale} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[4/5] w-full object-cover" />}
           <div>
             <h2 className="font-serif text-3xl md:text-4xl">{t("approachTitle")}</h2>
             {(t.raw("approach") as string[]).map((p, i) => (
