@@ -129,6 +129,10 @@ Session 1 should finish before 2, 3 and the code part of 5.
 | [0001](../adr/0001-rebuild-as-monorepo.md) | Rebuild in this repo as a pnpm/Turborepo monorepo | Accepted |
 | [0002](../adr/0002-content-and-media.md) | Drop Sanity; Postgres + Cloudinary + in-repo copy; own `/admin` | Proposed |
 | [0003](../adr/0003-dev-portfolio-location.md) | Dev portfolio = `apps/dev` on a free subdomain | Proposed |
+| [0004](../adr/0004-monorepo-layout-and-legacy-cutover.md) | Live site moves unchanged to `legacy/` (npm, outside the workspace); Vercel Root Directory → `legacy` at merge | Accepted |
+| [0005](../adr/0005-ci-pipeline.md) | GitHub Actions + Turborepo `--affected`; legacy lint/tests non-blocking | Accepted |
+| [0006](../adr/0006-claude-code-setup.md) | CLAUDE.md files for knowledge; 2 subagents + `/prelaunch-check`; Copilot agents removed | Accepted |
+| [0007](../adr/0007-hosting-plan.md) | Stay on Vercel Hobby for now; choose Pro or Cloudflare before launch | Proposed |
 
 ## Open questions (for Oscar)
 
@@ -141,8 +145,8 @@ Session 1 should finish before 2, 3 and the code part of 5.
 - [ ] Oscar has his own leads → conversion method for the giveaway; share it in session 4.
 - [ ] Connect Google Drive so sessions can read the existing contracts.
 - [ ] Is the repo public today? (Recruiters need it public → see "private business docs" below.)
-- [ ] Vercel plan: the free **Hobby** plan is meant for non-commercial use. A business site
-      should be checked against Vercel's current terms (Pro plan, or Cloudflare/Netlify free tiers).
+- [x] Vercel plan: on **Hobby** (free), keeping costs low for now → [ADR 0007](../adr/0007-hosting-plan.md)
+      (decide Pro vs Cloudflare before the photo-site launch).
 - [ ] Private business docs: pricing psychology (`BUISNESS_RULES.md`, packages, campaign docs)
       should **not** be in a public repo. Where should they live? (Private repo, Google Drive,
       or a Claude Project.)
