@@ -12,7 +12,9 @@ See `docs/plan/explainers/claude-setup.md`.
   `apps/photo`, `apps/dev`, `legacy/`. Kept short. They point to docs instead of copying them.
 - **Subagents** (`.claude/agents/`): `ux-reviewer` (read-only, screenshots, max 10 prioritized issues)
   and `copywriter-es` (Spanish copy + English variant, no invented facts).
-- **Skills** (`.claude/skills/`): `/prelaunch-check`. `/add-gallery` comes with the admin API (session 3)
+- **Skills** (`.claude/skills/`): `/prelaunch-check`. Added 2026-12-03 at Oscar's request, as reviewed and
+  trimmed copies of public skills: `vercel-react-best-practices`, `web-design-guidelines`, `turborepo`
+  and `neon-postgres`. Each lists its source commit and local changes. `/add-gallery` comes with the admin API (session 3)
   and `/monthly-report` with the leads table (session 4).
 - Brand voice: public-safe summary in `docs/brand/guidelines.md`. Pricing strategy stays out of the repo.
 - The Copilot agents are deleted. Their useful parts went to the session 4/6 briefs and the brand doc.
