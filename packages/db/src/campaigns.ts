@@ -73,6 +73,11 @@ export async function getCampaign(db: Db, slug: string, locale: Locale): Promise
   return row ? toCampaign(row, locale) : null;
 }
 
+export async function getCampaignById(db: Db, id: string): Promise<CampaignRow | null> {
+  const [row] = await db.select().from(campaigns).where(eq(campaigns.id, id)).limit(1);
+  return row ?? null;
+}
+
 export async function listCampaigns(db: Db): Promise<CampaignRow[]> {
   return db.select().from(campaigns).orderBy(asc(campaigns.slug));
 }

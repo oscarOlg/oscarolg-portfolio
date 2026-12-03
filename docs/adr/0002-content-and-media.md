@@ -1,6 +1,6 @@
 # ADR 0002 — Content & media: Postgres + Cloudinary + own admin (drop Sanity)
 
-- **Status:** Proposed — confirm in session 3
+- **Status:** Accepted (session 3, 2026-12-03). Free-tier limits below; admin auth in ADR 0009.
 
 ## Context
 Sanity was hard to manage mostly because of the upload/seed scripts and an unclear schema, not
