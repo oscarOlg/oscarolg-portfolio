@@ -1,0 +1,9 @@
+/*
+ * Shared design tokens (Tailwind v4 @theme). Placeholder values — session 2 sets the real brand.
+ * Apps import this after `@import "tailwindcss";` and add `@source` for this package.
+ */
+@theme {
+  --color-paper: #f9f8f6;
+  --color-ink: #2c2c2c;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+}
