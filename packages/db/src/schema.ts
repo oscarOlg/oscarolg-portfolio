@@ -10,6 +10,7 @@ import {
   jsonb,
   pgEnum,
   pgTable,
+  primaryKey,
   smallint,
   text,
   timestamp,
@@ -200,11 +201,29 @@ export const photos = pgTable(
     altEs: text("alt_es").notNull().default(""),
     altEn: text("alt_en").notNull().default(""),
     position: integer("position").notNull().default(0),
-    /** Where else the photo appears, e.g. ["home"]. */
-    featuredOn: text("featured_on").array().notNull().default(sql`'{}'::text[]`),
     ...timestamps,
   },
   (t) => [index("photos_gallery_position_idx").on(t.galleryId, t.position)],
+);
+
+/** Named places on the site where a hand-picked set of photos appears (ADR 0008). */
+export const PHOTO_SLOTS = ["home-hero-mobile", "home-hero-desktop", "home-gallery", "home-approach", "portfolio"] as const;
+export type PhotoSlot = (typeof PHOTO_SLOTS)[number];
+
+/**
+ * Which photos appear in which slot, in which order. A separate table (not a column on photos)
+ * because the order is per slot: the home gallery mixes photos from different galleries.
+ */
+export const photoPlacements = pgTable(
+  "photo_placements",
+  {
+    photoId: uuid("photo_id")
+      .notNull()
+      .references(() => photos.id, { onDelete: "cascade" }),
+    slot: text("slot").$type<PhotoSlot>().notNull(),
+    position: integer("position").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.slot, t.photoId] }), index("photo_placements_slot_position_idx").on(t.slot, t.position)],
 );
 
 export const testimonials = pgTable("testimonials", {
