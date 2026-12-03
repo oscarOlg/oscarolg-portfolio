@@ -16,6 +16,22 @@ Budget is 250–500 MXN/month. Don't design a big-budget ads system. Priority or
 4. Instagram/Reels content plan.
 5. Small, focused Meta campaigns (click-to-WhatsApp) with a clear test per month.
 
+## Giveaway baseline (per 1-week campaign, Oscar's estimate)
+| Step | Count | Drop |
+|---|---|---|
+| Entries | 5–10 | — |
+| Offered a session ("winners") | almost all | ~0% |
+| Reply to congratulations + book video call | 4–5 | **~30–50% lost here** |
+| Free session → wedding booked | ? | to measure |
+
+Ideas to test:
+- **Biggest leak = the congratulations reply.** Reply within minutes, send a voice note,
+  give a claim deadline (e.g. 48 h), include a booking link for the video call, follow up on day 1 and 3.
+- **Honest framing:** if almost everyone gets a session, consider presenting it as
+  "X free sessions this month" instead of a giveaway — likely more trust, and it may avoid the
+  rules for sorteos (confirm in session 6).
+- Track each step in `/admin` leads (session 3) instead of memory.
+
 ## Inputs Oscar provides
 - Meta Ads Manager export (CSV) — last 90 days: campaign, ad set, ad, spend, results, cost per result.
 - Rough funnel: WhatsApp conversations/month → quotes sent → bookings.

@@ -127,7 +127,9 @@ Session 1 should finish before 2, 3 and the code part of 5.
 
 - [x] Live domain: www.oscarolgphoto.com
 - [x] Bookings come mostly from the giveaway landing page; average ~10,000 MXN.
-- [ ] Giveaway numbers: entries per campaign, free sessions given, sessions → bookings.
+- [x] Giveaway numbers (per 1-week campaign): 5–10 entries → almost all "win" → 4–5 reply and
+      book the video call → free session → some book a wedding.
+- [ ] How many giveaway campaigns ran in 2026, and how many of the 7 weddings came from them?
 - [ ] Connect Google Drive so sessions can read the existing contracts.
 - [ ] Is the repo public today? (Recruiters need it public → see "private business docs" below.)
 - [ ] Vercel plan: the free **Hobby** plan is meant for non-commercial use. A business site
