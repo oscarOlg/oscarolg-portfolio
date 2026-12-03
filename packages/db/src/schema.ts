@@ -41,7 +41,8 @@ export type PhotoRef = {
 // Campaigns + leads: the giveaway funnel (top priority)
 // ---------------------------------------------------------------------------------------------
 
-export const CORE_LEAD_FIELDS = ["phone", "partnerName", "weddingDate", "venue", "message"] as const;
+/** Built-in form fields (same list as `CORE_FIELDS` in apps/photo). `name` is always shown and required. */
+export const CORE_LEAD_FIELDS = ["name", "partnerName", "phone", "weddingDate", "venue", "message"] as const;
 export type CoreLeadField = (typeof CORE_LEAD_FIELDS)[number];
 
 export const CAMPAIGN_FIELD_KINDS = ["text", "textarea", "date", "month", "tel", "select"] as const;
@@ -56,11 +57,21 @@ export type CampaignFieldConfig = {
   options?: Localized<string[]>;
 };
 
+/** Landing-page text for one language. Shape owned by the photo site (session 2, ADR 0008). */
 export type CampaignCopy = {
+  metaTitle: string;
+  metaDescription: string;
   eyebrow?: string;
   title: string;
   intro: string;
+  prize?: string;
+  cta: string;
+  stepsTitle: string;
   steps: string[];
+  formTitle: string;
+  formIntro: string;
+  aboutTitle: string;
+  about: string[];
   rules?: string;
 };
 
@@ -75,6 +86,8 @@ export const campaigns = pgTable("campaigns", {
   copy: jsonb("copy").$type<Localized<CampaignCopy>>().notNull(),
   images: jsonb("images").$type<{ hero: PhotoRef | null; gallery: PhotoRef[] }>().notNull().default({ hero: null, gallery: [] }),
   fields: jsonb("fields").$type<CampaignFieldConfig[]>().notNull().default([]),
+  /** Core fields the form shows, in order (a portrait mini-session hides weddingDate). */
+  coreFields: text("core_fields").array().$type<CoreLeadField[]>().notNull().default(sql`'{}'::text[]`),
   requiredCoreFields: text("required_core_fields").array().$type<CoreLeadField[]>().notNull().default(sql`'{}'::text[]`),
   whatsappTemplate: jsonb("whatsapp_template").$type<Localized>().notNull(),
   ...timestamps,

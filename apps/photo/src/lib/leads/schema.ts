@@ -16,7 +16,10 @@ export type LeadResult =
 /** The campaign parts validation needs. A full `Campaign` fits. */
 export type LeadFormConfig = Pick<Campaign, "fields" | "required">;
 
-export const LIMITS = { name: 120, venue: 200, message: 3000, answer: 1000, utm: 200 } as const;
+export const LIMITS = { name: 120, venue: 200, message: 3000, answer: 1000, utm: 300 } as const;
+
+/** Attribution fields the form copies from the landing URL into hidden inputs. */
+export const UTM_FIELDS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid"] as const;
 
 const optionalText = (max: number) =>
   z
@@ -61,7 +64,7 @@ const baseSchema = z.object({
   utm_campaign: optionalText(LIMITS.utm).catch(undefined),
   utm_term: optionalText(LIMITS.utm).catch(undefined),
   utm_content: optionalText(LIMITS.utm).catch(undefined),
-  fbclid: optionalText(500).catch(undefined),
+  fbclid: optionalText(LIMITS.utm).catch(undefined),
   website: z.string().optional(),
 });
 

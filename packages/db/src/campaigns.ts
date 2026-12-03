@@ -23,6 +23,7 @@ export type Campaign = {
   copy: CampaignCopy;
   images: { hero: PhotoRef | null; gallery: PhotoRef[] };
   fields: { id: string; kind: CampaignFieldKind; label: string; required: boolean; options?: string[] }[];
+  coreFields: CoreLeadField[];
   required: CoreLeadField[];
   whatsappTemplate: string;
 };
@@ -49,6 +50,7 @@ export function toCampaign(row: CampaignRow, locale: Locale): Campaign {
       required: f.required,
       ...(f.options ? { options: pick(f.options, locale) } : {}),
     })),
+    coreFields: row.coreFields,
     required: row.requiredCoreFields,
     whatsappTemplate: pick(row.whatsappTemplate, locale),
   };

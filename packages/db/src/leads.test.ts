@@ -23,6 +23,11 @@ const lead = (overrides: Partial<Parameters<typeof insertLead>[1]> = {}) => ({
   ...overrides,
 });
 
+const copy = (title: string) => ({
+  metaTitle: title, metaDescription: "", title, intro: "", cta: "", stepsTitle: "", steps: [],
+  formTitle: "", formIntro: "", aboutTitle: "", about: [],
+});
+
 let db: Db;
 let close: () => Promise<void>;
 
@@ -39,10 +44,8 @@ describe("campaigns", () => {
       slug: "prueba-giveaway",
       type: "giveaway",
       active: true,
-      copy: {
-        es: { title: "Sesión gratis", intro: "Cuéntanos su historia", steps: ["Llena", "Gana"] },
-        en: { title: "Free session", intro: "Tell us your story", steps: ["Fill", "Win"] },
-      },
+      copy: { es: copy("Sesión gratis"), en: copy("Free session") },
+      coreFields: ["partnerName", "phone", "weddingDate", "message"],
       fields: [
         { id: "hasPhotographer", kind: "select", label: { es: "¿Ya tienen fotógrafo?" }, required: true, options: { es: ["Sí", "No"], en: ["Yes", "No"] } },
       ],
@@ -57,6 +60,7 @@ describe("campaigns", () => {
     expect(en?.fields[0]).toEqual({ id: "hasPhotographer", kind: "select", label: "¿Ya tienen fotógrafo?", required: true, options: ["Yes", "No"] });
     expect(en?.whatsappTemplate).toBe("Hola Oscar, somos {couple}"); // no English yet → Spanish
     expect(es?.required).toEqual(["phone"]);
+    expect(es?.coreFields).toEqual(["partnerName", "phone", "weddingDate", "message"]);
     expect(es?.images).toEqual({ hero: null, gallery: [] });
     expect(await getCampaign(db, "no-existe", "es")).toBeNull();
   });
