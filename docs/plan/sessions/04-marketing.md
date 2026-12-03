@@ -1,0 +1,40 @@
+# Session 4 — Marketing, tracking & SEO
+
+**Start with:** "Read `docs/plan/README.md` and `docs/plan/sessions/04-marketing.md`. Here are my last 90 days of Meta Ads data: …"
+
+## Goal
+Know exactly which ads and channels produce **booked weddings**, and open a paid portrait
+channel. Mostly strategy and content; code parts are coordinated with sessions 2–3.
+
+## Inputs Oscar provides
+- Meta Ads Manager export (CSV) — last 90 days: campaign, ad set, ad, spend, results, cost per result.
+- Rough funnel: WhatsApp conversations/month → quotes sent → bookings.
+- Screenshots of the Instagram grid and top posts (Instagram can't be read by Claude directly).
+- Current prices (final) for weddings and any portrait offer.
+
+## Track A — Wedding funnel (now)
+- Analyze ad data; recommend campaign structure, audiences, creative angles (bride/groom personas).
+- Weekly WhatsApp routine: label each chat (new/quoted/booked/lost) → monthly cost per booking.
+- Ad copy & Reels hooks in Spanish (brand voice), plus English variants for El Paso.
+
+## Track B — Portraits (now)
+- Diagnose why portrait ads didn't convert; design 2–3 fixed-price offers
+  (XV años, graduaciones May–June, parejas/San Valentín, familia/Navidad).
+- Offer pages (built in session 2) + separate Meta campaign + seasonal calendar.
+- Turn collaborations into portfolio content and referrals.
+
+## Track C — Tracking (with sessions 2–3)
+- See [explainers/ad-tracking-capi.md](../explainers/ad-tracking-capi.md).
+- Define the event plan: `ViewContent`, `Lead`, `Contact` (WhatsApp click), later `Schedule`/`Purchase` when booked.
+- Implement Pixel + Conversions API with deduplication; verify in Meta Events Manager.
+
+## Track D — Local SEO (start now, it's free)
+- See [explainers/local-seo.md](../explainers/local-seo.md).
+- Google Business Profile setup/optimization, review-collection routine, directory listings,
+  keyword plan (es + en), one "real wedding" story per month.
+
+## Possible tools
+- Meta Ads / Search Console MCP servers exist only as community projects — evaluate security
+  before connecting an ad account; CSV exports are enough to start.
+- A monthly scheduled Claude session can produce a report from the exports you drop in the repo
+  (private folder) or share in chat.
