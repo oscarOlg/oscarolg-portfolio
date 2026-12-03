@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "admin:hash-password": "node scripts/hash-password.ts"
+    "admin:hash-password": "node scripts/hash-password.ts",
+    "db:seed-campaigns": "tsx --tsconfig tsconfig.json scripts/seed-campaigns.ts"
   },
   "dependencies": {
     "@fontsource/lato": "5.3.0",
@@ -35,6 +36,7 @@
     "eslint": "^9",
     "jsdom": "^29.0.0",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.0",
     "vitest": "^4.1.0"
   }

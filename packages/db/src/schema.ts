@@ -60,12 +60,15 @@ export type CampaignFieldConfig = {
 /** Landing-page text for one language. Shape owned by the photo site (session 2, ADR 0008). */
 export type CampaignCopy = {
   metaTitle: string;
-  metaDescription: string;
+  /** Default: the intro. */
+  metaDescription?: string;
   eyebrow?: string;
   title: string;
   intro: string;
+  /** Short line under the intro, e.g. what they win. */
   prize?: string;
-  cta: string;
+  /** Button text. Default: "Quiero participar". */
+  cta?: string;
   stepsTitle: string;
   steps: string[];
   formTitle: string;
