@@ -1,0 +1,132 @@
+{
+  "$comment": "Fixture in the shape of a campaigns row (ADR 0008, @oscarolg/db). Seed for the DB; photos temporarily point at the old Sanity CDN.",
+  "slug": "engagement-giveaway",
+  "type": "giveaway",
+  "active": true,
+  "startsAt": null,
+  "endsAt": null,
+  "images": {
+    "hero": {
+      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/518a8b993447f163894663d0fc254b811ffa3cd3-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Pareja de novios besándose al atardecer en el jardín",
+      "altEn": "Bride and groom kissing in a garden at sunset"
+    },
+    "gallery": [
+      {
+        "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/ab4f08042c7935ea7659431a58595e2ac4390c1d-2048x1365.jpg",
+        "width": 2048,
+        "height": 1365,
+        "altEs": "Novios sonriendo dentro del auto, en blanco y negro",
+        "altEn": "Bride and groom smiling in the car, black and white"
+      },
+      {
+        "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/c3a2451dd84da24fcbff44db7cfbce82579ce12e-6240x4160.jpg",
+        "width": 6240,
+        "height": 4160,
+        "altEs": "Novios caminando de la mano en el jardín",
+        "altEn": "Bride and groom walking hand in hand in the garden"
+      },
+      {
+        "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/55a9cb9332f00eae43c37356bdd85ed2fa34d54b-2048x1365.jpg",
+        "width": 2048,
+        "height": 1365,
+        "altEs": "Pareja riendo durante su sesión, ella vestida de blanco",
+        "altEn": "Couple laughing during their session, she is wearing white"
+      }
+    ]
+  },
+  "coreFields": [
+    "partnerName",
+    "phone",
+    "weddingDate",
+    "venue",
+    "message"
+  ],
+  "requiredCoreFields": [
+    "message"
+  ],
+  "fields": [
+    {
+      "id": "hasPhotographer",
+      "kind": "select",
+      "required": true,
+      "label": {
+        "es": "¿Ya tienen fotógrafo de boda?",
+        "en": "Do you already have a wedding photographer?"
+      },
+      "options": {
+        "es": [
+          "Todavía no",
+          "Estamos decidiendo",
+          "Sí, ya apartamos"
+        ],
+        "en": [
+          "Not yet",
+          "We're deciding",
+          "Yes, already booked"
+        ]
+      }
+    },
+    {
+      "id": "budget",
+      "kind": "select",
+      "required": true,
+      "label": {
+        "es": "¿Qué inversión tienen contemplada para su fotografía de boda?",
+        "en": "What have you set aside for wedding photography?"
+      },
+      "options": {
+        "es": [
+          "Aún no lo sabemos",
+          "Menos de $10,000 MXN",
+          "$10,000 a $15,000 MXN",
+          "$15,000 a $20,000 MXN",
+          "Más de $20,000 MXN"
+        ],
+        "en": [
+          "We don't know yet",
+          "Under $10,000 MXN",
+          "$10,000 to $15,000 MXN",
+          "$15,000 to $20,000 MXN",
+          "Over $20,000 MXN"
+        ]
+      }
+    }
+  ],
+  "copy": {
+    "es": {
+      "metaDescription": "¿Recién comprometidos? Participen para ganar una sesión de compromiso con Oscar Olg, fotógrafo de bodas en Ciudad Juárez y El Paso.",
+      "eyebrow": "¿Recién comprometidos?",
+      "title": "Ganen una sesión de compromiso",
+      "intro": "Estoy eligiendo a un grupo pequeño de parejas que buscan fotógrafo de boda para regalarles una sesión de compromiso. Es la mejor forma de conocernos antes del gran día.",
+      "prize": "Sesión de compromiso de regalo, valorada en $3,000 MXN",
+      "cta": "Quiero participar",
+      "steps": [
+        "Cuéntenme su historia en el formulario.",
+        "Les respondo por WhatsApp. Si son seleccionados, agendamos una videollamada breve.",
+        "Hacemos su sesión en la locación que ustedes elijan."
+      ],
+      "rules": "Para parejas que se casan en Ciudad Juárez, El Paso o alrededores. Elijo a las parejas según su historia y mi disponibilidad de fechas."
+    },
+    "en": {
+      "metaDescription": "Just engaged? Enter to win an engagement session with Oscar Olg, wedding photographer in Ciudad Juárez and El Paso.",
+      "eyebrow": "Just engaged?",
+      "title": "Win an engagement session",
+      "intro": "I'm choosing a small group of couples who are looking for their wedding photographer and gifting them an engagement session. It's the best way to get to know each other before the big day.",
+      "prize": "Free engagement session, a $3,000 MXN value",
+      "cta": "Enter the giveaway",
+      "steps": [
+        "Tell me your story in the form.",
+        "I'll reply on WhatsApp. If you're selected, we'll set up a short video call.",
+        "We do your session at a location you choose."
+      ],
+      "rules": "For couples getting married in Ciudad Juárez, El Paso or nearby. I choose couples based on their story and my date availability."
+    }
+  },
+  "whatsappTemplate": {
+    "es": "¡Hola, Oscar! Queremos participar en el giveaway de sesión de compromiso.\n\n{details}",
+    "en": "Hi Oscar! We'd like to enter the engagement session giveaway.\n\n{details}"
+  }
+}

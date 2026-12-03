@@ -1,0 +1,64 @@
+{
+  "site": {
+    "name": "Oscar Olg Photography",
+    "tagline": "Fotografía de bodas en Ciudad Juárez y El Paso",
+    "skipToContent": "Saltar al contenido",
+    "switchLanguage": "English",
+    "switchLanguageLabel": "Ver esta página en inglés",
+    "privacy": "Aviso de privacidad",
+    "rights": "Todos los derechos reservados."
+  },
+  "home": {
+    "title": "Nuevo sitio en construcción",
+    "body": "Mientras tanto, pueden participar en el giveaway de sesión de compromiso.",
+    "cta": "Ver el giveaway"
+  },
+  "privacy": {
+    "title": "Aviso de privacidad",
+    "pending": "Estamos preparando este aviso. Sus datos solo se usan para responderles por WhatsApp sobre su boda o sesión, y nunca se venden ni se comparten."
+  },
+  "landing": {
+    "galleryTitle": "Algunos momentos reales",
+    "testimonialTitle": "Lo que dicen las parejas",
+    "stepsTitle": "Cómo participar",
+    "formTitle": "Cuéntenme de ustedes",
+    "formIntro": "Al enviar, se abrirá WhatsApp con su mensaje listo. Les respondo en el mismo chat.",
+    "cta": "Quiero participar",
+    "aboutTitle": "Hola, soy Oscar",
+    "about": [
+      "Soy fotógrafo de bodas en Ciudad Juárez. Por naturaleza soy introvertido: prefiero observar y crear un espacio tranquilo a interrumpir cada momento para pedirles que posen.",
+      "Les doy una guía suave para que se vean naturales y se sientan cómodos frente a la cámara, aunque sea su primera sesión."
+    ]
+  },
+  "form": {
+    "optional": "opcional",
+    "name": "Tu nombre",
+    "partnerName": "Nombre de tu pareja",
+    "phone": "Tu WhatsApp",
+    "phoneHint": "Por si el mensaje no llega.",
+    "weddingDate": "¿Cuándo es la boda?",
+    "weddingMonth": "Mes",
+    "weddingYear": "Año",
+    "venue": "¿Dónde será?",
+    "venuePlaceholder": "Ciudad o lugar, ej. Ciudad Juárez…",
+    "message": "Cuéntenme su historia",
+    "messagePlaceholder": "Cómo se conocieron, qué los hace únicos y qué lugar les gustaría para sus fotos…",
+    "select": "Elijan una opción",
+    "submit": "Enviar y abrir WhatsApp",
+    "submitting": "Enviando…",
+    "privacyNote": "Al enviar aceptan nuestro <link>aviso de privacidad</link>.",
+    "errorSummary": "Revisen los campos marcados.",
+    "successTitle": "¡Gracias! Ya casi está.",
+    "successBody": "Se está abriendo WhatsApp con su mensaje. Solo presionen enviar.",
+    "successButton": "Abrir WhatsApp",
+    "errors": {
+      "required": "Este dato es necesario.",
+      "invalid": "Revisen este dato.",
+      "invalid_date": "Elijan el mes y el año.",
+      "too_long": "Es demasiado largo. Intenten resumirlo.",
+      "invalid_phone": "Escriban el número con lada, ej. 656 123 4567.",
+      "rate_limited": "Recibimos varios envíos seguidos. Esperen unos minutos y vuelvan a intentarlo.",
+      "server": "Algo falló de nuestro lado. Escríbanme directo por WhatsApp, por favor."
+    }
+  }
+}

@@ -1,3 +1,27 @@
 @import "tailwindcss";
 @import "@oscarolg/ui/styles.css";
 @source "../../../../packages/ui/src";
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Form anchors land below nothing sticky, but keep some air above. */
+  [id] {
+    scroll-margin-top: 1rem;
+  }
+}
