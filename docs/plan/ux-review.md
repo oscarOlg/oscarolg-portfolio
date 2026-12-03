@@ -4,7 +4,8 @@ Session 2, step 1. Reviewed www.oscarolgphoto.com on 2026-12-03 with Playwright 
 390×844, and desktop at 1440×900), the `web-design-guidelines` rules and the legacy source code.
 Screenshots aren't committed. Re-run the crawl from a session if you need them.
 
-> Status: **waiting for Oscar's OK** before any code in `apps/photo`.
+> Status: Oscar answered the open questions on 2026-12-03 (see "Decisions" at the end). Two items are
+> still open: the package format and the portfolio format.
 
 ## TL;DR
 
@@ -88,9 +89,9 @@ the same URL with no redirect for ad traffic. (Needs Oscar's OK, since the plan 
 ```
 /                         Inicio                          /en                     Home
 /bodas                    Bodas                           /en/weddings
-/retratos                 Retratos (fixed-price sessions) /en/portraits
-/historias                Historias reales (grid)         /en/stories
-/historias/[slug]         One wedding (venue, story)      /en/stories/[slug]
+/retratos                 Retratos (LATER, see Decisions) /en/portraits
+/portafolio               Weddings grid                   /en/portfolio
+/portafolio/[slug]        One wedding (venue, optional story) /en/portfolio/[slug]
 /sobre-mi                 Sobre mí                        /en/about
 /contacto                 Contacto (short form)           /en/contact
 /landing/[slug]           Campaign template (no nav)      /en/landing/[slug]
@@ -105,8 +106,8 @@ the same URL with no redirect for ad traffic. (Needs Oscar's OK, since the plan 
 |---|---|
 | `/landing/engagement-giveaway` | **same URL**, same content system |
 | `/services` | `/bodas` |
-| `/portfolio`, `/portfolio/weddings` | `/historias` |
-| `/portfolio/portraits` | `/retratos` |
+| `/portfolio`, `/portfolio/weddings` | `/portafolio` |
+| `/portfolio/portraits` | `/portafolio` (→ `/retratos` once it exists) |
 | `/about` | `/sobre-mi` |
 | `/contact` | `/contacto` |
 | `/private-investment-guide` | `/guia` |
@@ -217,7 +218,36 @@ Same content as today's private guide, sourced from DB packages. [Agendar videol
 - No client JS on pages without interaction. Client components only for the form, lightbox, menu.
 - Respect `prefers-reduced-motion`. No autoplay carousels.
 
-## Open questions for Oscar
+## Decisions (Oscar, 2026-12-03)
+
+1. **URLs:** Spanish at the root (`/bodas`), English under `/en/...` (next-intl `localePrefix: "as-needed"`).
+   The giveaway URL stays exactly the same.
+2. **Portraits: later.** v1 ships without `/retratos`. Oscar will define the offer with session 4 first.
+   Until then `/portfolio/portraits` redirects to the portfolio. Portrait mini-sessions can launch earlier
+   as a campaign (`/landing/[slug]`, type `mini-session`), because that needs config, not code.
+3. **Packages: open.** Oscar is considering "arma tu paquete" (build your own) instead of several
+   collections or a "desde $X" price. The proposal below is to check with session 4:
+   - **Public `/bodas`:** one starting price ("Cobertura desde $X") plus 2–3 sample combinations,
+     with "La más elegida" highlighted. No full builder here. Too many choices on a first visit lowers
+     inquiries, and a starting price still filters out bad fits.
+   - **Private `/guia`:** the builder. Start from the recommended combination (hours + engagement
+     session + album), then add or remove extras. The total updates live, and "Enviar mi propuesta por
+     WhatsApp" sends the chosen combination. Prices come from the admin (`packages` and add-ons in
+     the DB), not the repo.
+   - **Giveaway page:** no package card. Price talk happens in the free session.
+4. **Budget field on the giveaway: keep it.** This is a deliberate exception to the "never ask budget"
+   rule, for qualifying giveaway entries only. Wording follows the brand vocabulary ("¿Qué inversión
+   tienen contemplada para su fotografía de boda?"), and the answer is a select with ranges (set in
+   the campaign config) instead of free text.
+5. **Wedding stories: open.** The proposal below:
+   - `/portafolio` is a grid of **weddings, not loose photos**. Each card shows a cover photo, the
+     venue and the city ("Boda en Hacienda X, Ciudad Juárez"). Couple names only with their OK.
+   - Every wedding gallery gets its own page automatically (`/portafolio/[slug]`). The story text is
+     an optional 2–3 lines. It's the same admin upload as any gallery, so there's no extra work per wedding.
+   - That keeps the SEO benefit of venue pages without having to write full stories.
+   - Launch with the 3–6 strongest weddings.
+
+## Open questions (original, answered above)
 
 1. OK with Spanish at the root (`/bodas`) and English at `/en/...`? (Keeps the giveaway URL with no redirect.)
 2. Portrait sessions: which types and prices do you want to sell first? (Prices go in the admin, not the repo.)
