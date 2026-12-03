@@ -32,7 +32,10 @@ export async function submitLead(_prev: LeadResult | null, formData: FormData): 
   const lead = result.data;
 
   const template = campaign?.whatsappTemplate || DEFAULT_TEMPLATES[locale];
-  const whatsappUrl = buildWhatsAppUrl(whatsappNumber, buildWhatsAppMessage(template, lead, locale, campaign?.fields));
+  const whatsappUrl = buildWhatsAppUrl(
+    whatsappNumber,
+    buildWhatsAppMessage(template, lead, locale, campaign?.fields, campaign ? "story" : "priorities"),
+  );
 
   // Honeypot: real people never see the "website" field. Pretend it worked, save nothing.
   if (lead.website) return { ok: true, leadId: null, whatsappUrl, eventId };
