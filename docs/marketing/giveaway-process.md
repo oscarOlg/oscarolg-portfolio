@@ -23,7 +23,7 @@ Written from Oscar's current method (2026-12-04), with the improvements from
 | 8 | **Perdido** | Said no / no reply after last follow-up | Note the reason | — |
 
 Reasons for *Perdido* (pick one, they feed the monthly review): `sin respuesta` · `ya tenían fotógrafo` ·
-`presupuesto` · `fecha ocupada` · `boda lejana (>18 meses)` · `solo querían la sesión` · `otro`.
+`presupuesto` · `fecha ocupada` · `boda lejana (>18 meses)` · `solo querían la sesión` · `eligieron foto+video` · `otro`.
 
 **WhatsApp Business setup (free, 15 minutes):**
 - Labels = the 8 statuses above (one colour each).
