@@ -29,6 +29,9 @@ export async function SiteHeader({ locale, languageHref, overlay = false }: { lo
           Oscar Olg
         </Link>
         <nav aria-label={t("menu")} className="flex items-center gap-2">
+          <Link href="/bodas" className={link}>
+            {t("weddings")}
+          </Link>
           <Link href="/contacto" className={link}>
             {t("contact")}
           </Link>

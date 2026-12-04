@@ -119,6 +119,9 @@ export default async function Home({ params }: Props) {
                 {p}
               </p>
             ))}
+            <Link href="/bodas" className={buttonClasses("secondary", "mt-8")}>
+              {t("approachCta")}
+            </Link>
           </div>
         </section>
 

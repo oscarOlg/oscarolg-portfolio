@@ -51,7 +51,8 @@
   "nav": {
     "contact": "Contact",
     "home": "Home",
-    "menu": "Menu"
+    "menu": "Menu",
+    "weddings": "Weddings"
   },
   "home": {
     "metaTitle": "Wedding photographer in El Paso and Ciudad Juárez",
@@ -88,7 +89,8 @@
       }
     ],
     "closingTitle": "Let's talk about your wedding",
-    "closingBody": "Tell me your date and venue, and I'll confirm my availability."
+    "closingBody": "Tell me your date and venue, and I'll confirm my availability.",
+    "approachCta": "See the collections"
   },
   "contact": {
     "metaTitle": "Contact",
@@ -103,5 +105,65 @@
   "footer": {
     "followUs": "Follow along",
     "location": "El Paso, Texas · Ciudad Juárez, Chihuahua"
+  },
+  "weddings": {
+    "metaTitle": "Wedding photography in El Paso and Ciudad Juárez",
+    "metaDescription": "Wedding photography collections in El Paso and Ciudad Juárez: documentary, editorial coverage with no stiff posing. Check availability.",
+    "title": "Wedding photography in El Paso and Ciudad Juárez",
+    "intro": "You enjoy your wedding. I make sure every moment ends up in natural, elegant photos that feel like a film.",
+    "cta": "Check my availability",
+    "expectTitle": "What to expect",
+    "expect": [
+      {
+        "title": "No stiff posing",
+        "body": "Gentle direction for portraits. The rest of the day, real moments."
+      },
+      {
+        "title": "Documentary coverage",
+        "body": "I capture what happens without interrupting: emotions, details and your people."
+      },
+      {
+        "title": "A clear process",
+        "body": "You know from the start what your collection includes and how you'll get your photos. No surprises."
+      }
+    ],
+    "collectionsTitle": "Collections",
+    "collectionsIntro": "Pick the collection that fits your wedding best and add any extras you like.",
+    "from": "From",
+    "priceOnRequest": "Pricing on request",
+    "hours": "{hours} hours of coverage",
+    "popular": "Most chosen",
+    "engagementIncluded": "Engagement session included",
+    "engagementExtra": "Engagement session available as an extra",
+    "customTitle": "Need something different?",
+    "customBody": "I also photograph civil and intimate weddings. Tell me your idea and we'll build a collection that fits.",
+    "customCta": "Message me on WhatsApp",
+    "extrasTitle": "Extras",
+    "extrasIntro": "Add them to any collection.",
+    "faqTitle": "Questions couples ask",
+    "faq": [
+      {
+        "q": "How do we book our date?",
+        "a": "Send me your date and venue. I'll confirm availability, we'll have a quick video call, and I'll send you a clear proposal with pricing and next steps."
+      },
+      {
+        "q": "Will we have to pose all day?",
+        "a": "No. I give gentle direction for portraits, and for the rest of the day I document what happens naturally, so you can be with your guests."
+      },
+      {
+        "q": "Do you photograph weddings in El Paso?",
+        "a": "Yes. I photograph weddings in El Paso and Ciudad Juárez. If your wedding is somewhere else, message me and we'll see."
+      },
+      {
+        "q": "How do we get our photos?",
+        "a": "In a private, high-resolution digital gallery, ready to download and share with your family."
+      },
+      {
+        "q": "Can we customize a collection?",
+        "a": "Yes. You can add extras to any collection, or if you need something different, message me and we'll build it together."
+      }
+    ],
+    "closingTitle": "Ready to book your date?",
+    "closingBody": "Tell me your date and venue, and I'll confirm my availability."
   }
 }

@@ -51,7 +51,8 @@
   "nav": {
     "contact": "Contacto",
     "home": "Inicio",
-    "menu": "Menú"
+    "menu": "Menú",
+    "weddings": "Bodas"
   },
   "home": {
     "metaTitle": "Fotógrafo de bodas en Ciudad Juárez y El Paso",
@@ -88,7 +89,8 @@
       }
     ],
     "closingTitle": "Hablemos de su boda",
-    "closingBody": "Cuéntenme la fecha y el lugar, y les confirmo mi disponibilidad."
+    "closingBody": "Cuéntenme la fecha y el lugar, y les confirmo mi disponibilidad.",
+    "approachCta": "Conozcan las colecciones"
   },
   "contact": {
     "metaTitle": "Contacto",
@@ -103,5 +105,65 @@
   "footer": {
     "followUs": "Síganos",
     "location": "Ciudad Juárez, Chihuahua · El Paso, Texas"
+  },
+  "weddings": {
+    "metaTitle": "Fotografía de bodas en Ciudad Juárez y El Paso",
+    "metaDescription": "Colecciones de fotografía de bodas en Ciudad Juárez y El Paso: cobertura documental y editorial, sin poses rígidas. Consulten disponibilidad.",
+    "title": "Fotografía de bodas en Ciudad Juárez y El Paso",
+    "intro": "Ustedes disfrutan su boda. Yo me encargo de que cada momento quede en fotos naturales, elegantes y con estilo de película.",
+    "cta": "Consultar disponibilidad",
+    "expectTitle": "Lo que pueden esperar",
+    "expect": [
+      {
+        "title": "Cero poses rígidas",
+        "body": "Una guía suave para los retratos. El resto del día, momentos reales."
+      },
+      {
+        "title": "Cobertura documental",
+        "body": "Capturo lo que pasa sin interrumpir: emociones, detalles y a su gente."
+      },
+      {
+        "title": "Un proceso claro",
+        "body": "Saben desde el inicio qué incluye su colección y cómo reciben sus fotos. Sin sorpresas."
+      }
+    ],
+    "collectionsTitle": "Colecciones",
+    "collectionsIntro": "Elijan la colección que más se parezca a su boda y agreguen los extras que quieran.",
+    "from": "Desde",
+    "priceOnRequest": "Inversión a consultar",
+    "hours": "{hours} horas de cobertura",
+    "popular": "La más elegida",
+    "engagementIncluded": "Sesión de compromiso incluida",
+    "engagementExtra": "Sesión de compromiso disponible como extra",
+    "customTitle": "¿Necesitan algo distinto?",
+    "customBody": "También fotografío bodas civiles e íntimas. Cuéntenme su idea y armamos una colección a su medida.",
+    "customCta": "Hablemos por WhatsApp",
+    "extrasTitle": "Extras",
+    "extrasIntro": "Pueden agregarlos a cualquier colección.",
+    "faqTitle": "Preguntas frecuentes",
+    "faq": [
+      {
+        "q": "¿Cómo apartamos nuestra fecha?",
+        "a": "Escríbanme con su fecha y lugar. Les confirmo disponibilidad, platicamos por videollamada y les envío una propuesta clara con la inversión y los siguientes pasos."
+      },
+      {
+        "q": "¿Tenemos que posar todo el día?",
+        "a": "No. Les doy una guía suave para los retratos y el resto del día documento lo que pasa de forma natural, para que estén con sus invitados."
+      },
+      {
+        "q": "¿Trabajas en El Paso?",
+        "a": "Sí. Fotografío bodas en Ciudad Juárez y El Paso. Si su boda es en otra ciudad, escríbanme y lo vemos."
+      },
+      {
+        "q": "¿Cómo recibimos nuestras fotos?",
+        "a": "En una galería digital privada en alta resolución, lista para descargar y compartir con su familia."
+      },
+      {
+        "q": "¿Podemos armar una colección a nuestra medida?",
+        "a": "Sí. Pueden agregar extras a cualquier colección o, si necesitan algo distinto, escríbanme y la armamos juntos."
+      }
+    ],
+    "closingTitle": "¿Listos para apartar su fecha?",
+    "closingBody": "Cuéntenme la fecha y el lugar, y les confirmo mi disponibilidad."
   }
 }
