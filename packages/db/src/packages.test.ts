@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Db } from "./client";
-import { insertMissingPackages, listPackages, listVisiblePackages } from "./packages";
+import { createPackage, getPackage, insertMissingPackages, listPackages, listVisiblePackages, movePackage, updatePackage } from "./packages";
 import { createTestDb } from "./testing";
 
 let db: Db;
@@ -28,5 +28,24 @@ describe("packages", () => {
 
     expect(await insertMissingPackages(db, [{ service: "wedding", kind: "collection", slug: "a", nameEs: "Cambiado" }])).toEqual([]);
     expect((await listVisiblePackages(db, "wedding"))[0]?.nameEs).toBe("A");
+  });
+
+  it("edits, creates and reorders packages", async () => {
+    const created = await createPackage(db, { service: "wedding", kind: "extra", slug: "nuevo", nameEs: "Nuevo" });
+    expect(created).toMatchObject({ visible: false, position: 1 }); // after extra "x" (position 0)
+
+    await updatePackage(db, created.id, { priceMxn: 123, featuresEs: ["uno", "dos"], visible: true });
+    expect(await getPackage(db, created.id)).toMatchObject({ priceMxn: 123, featuresEs: ["uno", "dos"], visible: true });
+
+    const extras = async () => (await listPackages(db, "wedding")).filter((p) => p.kind === "extra").map((p) => p.slug);
+    expect(await extras()).toEqual(["x", "nuevo"]);
+    await movePackage(db, created.id, "up");
+    expect(await extras()).toEqual(["nuevo", "x"]);
+    await movePackage(db, created.id, "up"); // already first: no change
+    expect(await extras()).toEqual(["nuevo", "x"]);
+    await movePackage(db, created.id, "down");
+    expect(await extras()).toEqual(["x", "nuevo"]);
+    // Collections are a separate list: untouched.
+    expect((await listVisiblePackages(db, "wedding")).filter((p) => p.kind === "collection").map((p) => p.slug)).toEqual(["a", "b"]);
   });
 });

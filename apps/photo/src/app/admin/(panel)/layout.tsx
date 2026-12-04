@@ -12,6 +12,9 @@ export default async function PanelLayout({ children }: { children: ReactNode })
           <Link href="/admin/leads" className="flex min-h-12 items-center px-2 font-medium">
             Leads
           </Link>
+          <Link href="/admin/paquetes" className="flex min-h-12 items-center px-2 font-medium">
+            Paquetes
+          </Link>
           <form action={logout} className="ml-auto">
             <button type="submit" className="min-h-12 px-2 text-sm text-neutral-600">
               Salir
