@@ -16,7 +16,8 @@ full-stack experience.
 
 ## Decision (proposed)
 Option 3. Page copy stays in repo files; galleries, testimonials, packages and leads live in
-Postgres (Neon) managed through `/admin`; images in Cloudinary. Pixieset stays for client delivery.
+Postgres (Neon) managed through `/admin`; images in Cloudinary. Pixieset stays for client delivery
+for now; ADR 0010 replaces it later with our own galleries on Cloudflare R2.
 
 ## Consequences
 - + One workflow, no scripts; Claude can use the admin API; leads stored.

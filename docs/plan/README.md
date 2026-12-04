@@ -84,7 +84,7 @@ oscarolg-portfolio/              (pnpm + Turborepo monorepo, public repo)
 | Dynamic content | DB via `/admin` (galleries, prices, testimonials, leads) | Edit from phone/iPad without code |
 | i18n | `/es` and `/en` routes (next-intl) + hreflang | Bilingual SEO for Juárez **and** El Paso |
 | Lead capture | Server Action → DB → Meta Conversions API → WhatsApp | Every lead is stored and measured |
-| Client galleries | **Keep Pixieset** | Don't rebuild a solved problem |
+| Client galleries | Pixieset now → own galleries on Cloudflare R2 (phase 2, [ADR 0010](../adr/0010-client-galleries.md)) | Cancel Pixieset after 2–3 pilot deliveries |
 
 ### The new photo workflow (replaces all upload scripts)
 
@@ -139,6 +139,7 @@ Session 1 should finish before 2, 3 and the code part of 5.
 | [0007](../adr/0007-hosting-plan.md) | Stay on Vercel Hobby for now; choose Pro or Cloudflare before launch | Proposed |
 | [0008](../adr/0008-photo-site-contracts.md) | Photo site ↔ backend contracts: Cloudinary `next/image` loader, one `submitLead` Server Action, campaign config shape | Accepted |
 | [0009](../adr/0009-admin-auth.md) | Admin login: one scrypt-hashed password + signed cookie, no auth library | Accepted |
+| [0010](../adr/0010-client-galleries.md) | Client galleries: replace Pixieset with own galleries on Cloudflare R2 (session 3, phase 2) | Accepted |
 
 ## Open questions (for Oscar)
 
