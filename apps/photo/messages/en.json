@@ -52,7 +52,8 @@
     "contact": "Contact",
     "home": "Home",
     "menu": "Menu",
-    "weddings": "Weddings"
+    "weddings": "Weddings",
+    "portfolio": "Portfolio"
   },
   "home": {
     "metaTitle": "Wedding photographer in El Paso and Ciudad Juárez",
@@ -147,6 +148,10 @@
         "a": "Send me your date and venue. I'll confirm availability, we'll have a quick video call, and I'll send you a clear proposal with pricing and next steps."
       },
       {
+        "q": "How much is the deposit to book our date?",
+        "a": "20% of your collection's total."
+      },
+      {
         "q": "Will we have to pose all day?",
         "a": "No. I give gentle direction for portraits, and for the rest of the day I document what happens naturally, so you can be with your guests."
       },
@@ -165,5 +170,20 @@
     ],
     "closingTitle": "Ready to book your date?",
     "closingBody": "Tell me your date and venue, and I'll confirm my availability."
+  },
+  "portfolio": {
+    "metaTitle": "Wedding portfolio",
+    "metaDescription": "Documentary, editorial wedding photography in El Paso and Ciudad Juárez: real moments, no stiff posing.",
+    "title": "Portfolio",
+    "intro": "A selection of real moments: getting ready, the ceremony, portraits and the party.",
+    "open": "View photo {n} of {total}: {alt}",
+    "close": "Close",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "counter": "{n} of {total}",
+    "closingTitle": "Would you love photos like these of your wedding?",
+    "closingBody": "Tell me your date and venue, and I'll confirm my availability.",
+    "cta": "Check my availability",
+    "collections": "See collections"
   }
 }

@@ -14,6 +14,7 @@ export const routing = defineRouting({
     "/": "/",
     "/bodas": { es: "/bodas", en: "/weddings" },
     "/contacto": { es: "/contacto", en: "/contact" },
+    "/portafolio": { es: "/portafolio", en: "/portfolio" },
     "/landing/[slug]": "/landing/[slug]",
     "/aviso-de-privacidad": { es: "/aviso-de-privacidad", en: "/privacy" },
   },

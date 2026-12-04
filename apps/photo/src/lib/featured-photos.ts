@@ -5,6 +5,7 @@
  */
 import { DatabaseNotConfiguredError, getDb, getFeaturedPhotos, type PhotoSlot } from "@oscarolg/db";
 import home from "@/content/home.json";
+import portfolio from "@/content/portfolio.json";
 import offer from "@/content/wedding-offer.json";
 import type { Photo } from "./photos";
 
@@ -13,7 +14,7 @@ const FIXTURES: Record<PhotoSlot, Photo[]> = {
   "home-hero-desktop": [home.hero.desktop],
   "home-gallery": home.gallery,
   "home-approach": [home.approach],
-  portfolio: [], // filled when the portfolio page is built
+  portfolio: portfolio.photos,
   "weddings-hero-mobile": [offer.hero.mobile],
   "weddings-hero-desktop": [offer.hero.desktop],
   "weddings-strip": offer.strip,

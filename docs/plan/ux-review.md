@@ -109,7 +109,7 @@ the same URL with no redirect for ad traffic. (Needs Oscar's OK, since the plan 
 | `/portfolio/portraits` | `/portafolio` (→ `/retratos` once it exists) |
 | `/about` | `/sobre-mi` |
 | `/contact` | `/contacto` |
-| `/private-investment-guide` | `/guia` |
+| `/private-investment-guide` | `/bodas` |
 | `/studio` | `/` |
 
 ## Wireframes (mobile, top to bottom)
@@ -265,4 +265,15 @@ Same content as today's private guide, sourced from DB packages. [Agendar videol
 - **Packages** (session 4 agrees): 3 collections + up to 5 extras + "¿Necesitan algo distinto?" card
   (civil/intimate weddings go there). "Desde $X" on the public `/bodas`; no prices on giveaways.
   Final prices and the extras list: Oscar, entered in the admin.
+
+## Decisions (Oscar, 2026-12-04)
+
+- **No private investment guide.** Oscar shares the public investment page, so `/bodas` is that page.
+  `/guia` is dropped, and at launch `/private-investment-guide` redirects to `/bodas`. Any "arma su
+  propuesta" picker would live on `/bodas`, after the pricing talk with session 4.
+- **Deposit:** 20% of the collection total. It's in the `/bodas` FAQ.
+- **Portfolio built:** `/portafolio` (`/en/portfolio`), 30 curated photos (slot `portfolio`, editable in
+  /admin) with a lightbox. The old `/portfolio` already redirects to `/portafolio` through next-intl pathnames.
+- **Phone header:** links go in a "Menú" (`<details>`, no JS). Desktop shows them inline.
+- **Locations page** (`/locaciones`) proposed by session 4: waiting for Oscar to fit it into the build order.
 

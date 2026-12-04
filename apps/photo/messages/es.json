@@ -52,7 +52,8 @@
     "contact": "Contacto",
     "home": "Inicio",
     "menu": "Menú",
-    "weddings": "Bodas"
+    "weddings": "Bodas",
+    "portfolio": "Portafolio"
   },
   "home": {
     "metaTitle": "Fotógrafo de bodas en Ciudad Juárez y El Paso",
@@ -147,6 +148,10 @@
         "a": "Escríbanme con su fecha y lugar. Les confirmo disponibilidad, platicamos por videollamada y les envío una propuesta clara con la inversión y los siguientes pasos."
       },
       {
+        "q": "¿Cuánto es el anticipo para apartar la fecha?",
+        "a": "El 20% del total de su colección."
+      },
+      {
         "q": "¿Tenemos que posar todo el día?",
         "a": "No. Les doy una guía suave para los retratos y el resto del día documento lo que pasa de forma natural, para que estén con sus invitados."
       },
@@ -165,5 +170,20 @@
     ],
     "closingTitle": "¿Listos para apartar su fecha?",
     "closingBody": "Cuéntenme la fecha y el lugar, y les confirmo mi disponibilidad."
+  },
+  "portfolio": {
+    "metaTitle": "Portafolio de bodas",
+    "metaDescription": "Fotografía de bodas documental y editorial en Ciudad Juárez y El Paso: momentos reales, sin poses rígidas.",
+    "title": "Portafolio",
+    "intro": "Una selección de momentos reales: preparativos, ceremonia, retratos y fiesta.",
+    "open": "Ver foto {n} de {total}: {alt}",
+    "close": "Cerrar",
+    "prev": "Foto anterior",
+    "next": "Foto siguiente",
+    "counter": "{n} de {total}",
+    "closingTitle": "¿Les gustaría fotos así de su boda?",
+    "closingBody": "Cuéntenme la fecha y el lugar, y les confirmo mi disponibilidad.",
+    "cta": "Consultar disponibilidad",
+    "collections": "Ver colecciones"
   }
 }

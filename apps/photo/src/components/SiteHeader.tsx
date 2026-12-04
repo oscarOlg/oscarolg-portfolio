@@ -15,6 +15,11 @@ export async function SiteHeader({ locale, languageHref, overlay = false }: { lo
   const site = await getTranslations("site");
   const other: Locale = locale === "es" ? "en" : "es";
   const link = "inline-flex min-h-11 items-center px-2 text-sm font-bold underline-offset-4 hover:underline";
+  const links = [
+    { href: "/portafolio", label: t("portfolio") },
+    { href: "/bodas", label: t("weddings") },
+    { href: "/contacto", label: t("contact") },
+  ] as const;
 
   return (
     <header
@@ -28,17 +33,33 @@ export async function SiteHeader({ locale, languageHref, overlay = false }: { lo
         <Link href="/" className="inline-flex min-h-11 items-center font-serif text-lg uppercase tracking-[0.15em]" translate="no">
           Oscar Olg
         </Link>
-        <nav aria-label={t("menu")} className="flex items-center gap-2">
-          <Link href="/bodas" className={link}>
-            {t("weddings")}
-          </Link>
-          <Link href="/contacto" className={link}>
-            {t("contact")}
-          </Link>
+        <div className="flex items-center gap-1">
+          {/* Desktop: links inline. */}
+          <nav aria-label={t("menu")} className="hidden items-center gap-2 md:flex">
+            {links.map((l) => (
+              <Link key={l.href} href={l.href} className={link}>
+                {l.label}
+              </Link>
+            ))}
+          </nav>
           <Link href={languageHref} locale={other} lang={other} hrefLang={other} title={site("switchLanguageLabel")} className={link}>
             {site("switchLanguage")}
           </Link>
-        </nav>
+          {/* Phones: a <details> menu, works without JavaScript. */}
+          <details className="group relative md:hidden">
+            <summary className={`${link} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>{t("menu")}</summary>
+            <nav
+              aria-label={t("menu")}
+              className="absolute right-0 top-full z-40 mt-2 flex min-w-48 flex-col border border-line bg-paper p-2 text-ink shadow-lg"
+            >
+              {links.map((l) => (
+                <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center px-3 font-bold hover:bg-sand">
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+          </details>
+        </div>
       </div>
     </header>
   );
