@@ -85,7 +85,8 @@ What makes it work (otherwise it's a thin list that won't rank):
 → Sent to session 2 as a proposal; Oscar decides when it goes into the build order.
 
 ## What I need from Oscar
-- Deposit amount or % and where contracts are signed (to complete template A8 and the guide).
+- ~~Deposit~~: 20 % on all packages. Still needed: where contracts are signed.
+- Oscar used to offer 10 % off for booking early; decide between that and a gift (see §5).
 - The booking-window gift (album for parents, extra hour, or something else).
 - Numbers from the last 1–2 campaigns if you remember them (sessions done → weddings booked).
 - A photo of your own at each location you already have one for (for `/locaciones`).

@@ -91,7 +91,7 @@ mando la guía de bodas, como platicamos."
   and couples come back).
 
 ### Step 10 — Booked (→ Apartado)
-- Deposit by transfer or cash. Send **A8**, the contract draft, and set the signing date.
+- Deposit: **20 % of the package** (all packages), by transfer or cash. Send **A8**, the contract draft, and set the signing date.
 - After signing: ask for 1 referral ("¿alguna pareja amiga que también se case?") and add the
   wedding date to the calendar.
 
@@ -178,4 +178,4 @@ Fuera de la ciudad), or once it exists: the link to the locations page.
 > ¡Recibido! 🎉 Queda apartada su fecha, **[fecha de la boda]**. Les mando el borrador del contrato
 > para que lo revisen con calma, y nos vemos el [día] para firmarlo. ¡Qué emoción ser parte de su boda!
 
-`[NEED]`: deposit amount / % and the contract signing location, to complete A8 and the guide.
+Deposit = 20 % on all packages (Oscar, 2026-12-04). `[NEED]`: where contracts are signed.
