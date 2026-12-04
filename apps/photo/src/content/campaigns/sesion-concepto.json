@@ -126,6 +126,27 @@
           "Over $18,000 MXN"
         ]
       }
+    },
+    {
+      "id": "videoInterest",
+      "kind": "select",
+      "required": false,
+      "label": {
+        "es": "¿Les interesaría un video corto con sus mejores momentos de la boda?",
+        "en": "Would you like a short video of the best moments of your wedding?"
+      },
+      "options": {
+        "es": [
+          "Sí, nos encantaría",
+          "Tal vez",
+          "No por ahora"
+        ],
+        "en": [
+          "Yes, we'd love that",
+          "Maybe",
+          "Not for now"
+        ]
+      }
     }
   ],
   "copy": {
