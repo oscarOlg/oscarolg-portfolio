@@ -1,8 +1,10 @@
-// Copies the campaign JSON fixtures (src/content/campaigns) into the database.
+// Copies the JSON fixtures into an empty database: campaigns (src/content/campaigns) and the
+// wedding collections/extras (src/content/wedding-offer.json, WITHOUT prices: set them in /admin).
 // Existing slugs are left alone, so it never overwrites edits made in /admin.
-// Run: DATABASE_URL=… pnpm --filter photo db:seed-campaigns
-import { campaigns, getDb } from "@oscarolg/db";
+// Run: DATABASE_URL=… pnpm --filter photo db:seed
+import { campaigns, getDb, insertMissingPackages } from "@oscarolg/db";
 import { FIXTURES } from "../src/lib/campaigns";
+import { weddingOfferSeedRows } from "../src/lib/wedding-offer";
 
 const db = getDb();
 for (const f of FIXTURES) {
@@ -17,4 +19,6 @@ for (const f of FIXTURES) {
     .returning({ slug: campaigns.slug });
   console.log(inserted.length ? `added ${f.slug}` : `skipped ${f.slug} (already in the database)`);
 }
+const added = await insertMissingPackages(db, weddingOfferSeedRows());
+console.log(`wedding packages added: ${added.length ? added.join(", ") : "none (already in the database)"}`);
 process.exit(0);

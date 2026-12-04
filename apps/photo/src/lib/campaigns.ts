@@ -4,7 +4,7 @@
  * Source of truth: the `campaigns` table (edited in /admin). The JSON files in
  * src/content/campaigns are the fallback when the database has no row for that slug or isn't
  * reachable (local dev without DATABASE_URL, CI builds, an outage), so the giveaway page and its
- * form keep working either way. `pnpm --filter photo db:seed-campaigns` copies them into the DB.
+ * form keep working either way. `pnpm --filter photo db:seed` copies them into the DB.
  */
 import {
   type Campaign,

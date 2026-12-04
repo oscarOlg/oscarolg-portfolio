@@ -11,6 +11,7 @@ import {
   pgEnum,
   pgTable,
   primaryKey,
+  unique,
   smallint,
   text,
   timestamp,
@@ -207,7 +208,16 @@ export const photos = pgTable(
 );
 
 /** Named places on the site where a hand-picked set of photos appears (ADR 0008). */
-export const PHOTO_SLOTS = ["home-hero-mobile", "home-hero-desktop", "home-gallery", "home-approach", "portfolio"] as const;
+export const PHOTO_SLOTS = [
+  "home-hero-mobile",
+  "home-hero-desktop",
+  "home-gallery",
+  "home-approach",
+  "portfolio",
+  "weddings-hero-mobile",
+  "weddings-hero-desktop",
+  "weddings-strip",
+] as const;
 export type PhotoSlot = (typeof PHOTO_SLOTS)[number];
 
 /**
@@ -238,19 +248,41 @@ export const testimonials = pgTable("testimonials", {
   ...timestamps,
 });
 
-export const packages = pgTable("packages", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  service: text("service").notNull(),
-  nameEs: text("name_es").notNull(),
-  nameEn: text("name_en"),
-  /** Whole pesos. Real prices live only in the production DB, never in the repo. */
-  priceMxn: integer("price_mxn"),
-  featuresEs: text("features_es").array().notNull().default(sql`'{}'::text[]`),
-  featuresEn: text("features_en").array().notNull().default(sql`'{}'::text[]`),
-  visible: boolean("visible").notNull().default(false),
-  position: integer("position").notNull().default(0),
-  ...timestamps,
-});
+export const PACKAGE_KINDS = ["collection", "extra"] as const;
+export type PackageKind = (typeof PACKAGE_KINDS)[number];
+
+/** What a couple can book: collections (Esencial, Clásica…) and extras (hora extra, photobook…). */
+export const packages = pgTable(
+  "packages",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    /** "wedding" today; "portrait" etc. later. */
+    service: text("service").notNull(),
+    kind: text("kind").$type<PackageKind>().notNull(),
+    slug: text("slug").notNull(),
+    nameEs: text("name_es").notNull(),
+    nameEn: text("name_en"),
+    /** Collections: one short line under the name. */
+    taglineEs: text("tagline_es"),
+    taglineEn: text("tagline_en"),
+    /** Extras: one short line of explanation. */
+    noteEs: text("note_es"),
+    noteEn: text("note_en"),
+    /** Hours of coverage (collections). */
+    hours: smallint("hours"),
+    /** Whole pesos. Null shows "Inversión a consultar". Real prices live only in the production DB. */
+    priceMxn: integer("price_mxn"),
+    /** The "La más elegida" card. */
+    highlighted: boolean("highlighted").notNull().default(false),
+    engagementIncluded: boolean("engagement_included").notNull().default(false),
+    featuresEs: text("features_es").array().notNull().default(sql`'{}'::text[]`),
+    featuresEn: text("features_en").array().notNull().default(sql`'{}'::text[]`),
+    visible: boolean("visible").notNull().default(false),
+    position: integer("position").notNull().default(0),
+    ...timestamps,
+  },
+  (t) => [unique("packages_service_slug_unique").on(t.service, t.slug)],
+);
 
 export type CampaignRow = typeof campaigns.$inferSelect;
 export type NewCampaign = typeof campaigns.$inferInsert;
@@ -258,3 +290,5 @@ export type Lead = typeof leads.$inferSelect;
 export type NewLead = typeof leads.$inferInsert;
 export type Gallery = typeof galleries.$inferSelect;
 export type Photo = typeof photos.$inferSelect;
+export type Package = typeof packages.$inferSelect;
+export type NewPackage = typeof packages.$inferInsert;

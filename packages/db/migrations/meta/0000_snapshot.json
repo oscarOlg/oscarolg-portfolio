@@ -1,5 +1,5 @@
 {
-  "id": "8536afbb-0d0e-4866-b331-c3d8a41dc60c",
+  "id": "50b09f75-2172-4dfc-b2e5-c295bbda37f1",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -536,6 +536,18 @@
           "primaryKey": false,
           "notNull": true
         },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
         "name_es": {
           "name": "name_es",
           "type": "text",
@@ -548,11 +560,55 @@
           "primaryKey": false,
           "notNull": false
         },
+        "tagline_es": {
+          "name": "tagline_es",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tagline_en": {
+          "name": "tagline_en",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "note_es": {
+          "name": "note_es",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "note_en": {
+          "name": "note_en",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "hours": {
+          "name": "hours",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
         "price_mxn": {
           "name": "price_mxn",
           "type": "integer",
           "primaryKey": false,
           "notNull": false
+        },
+        "highlighted": {
+          "name": "highlighted",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "engagement_included": {
+          "name": "engagement_included",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
         },
         "features_es": {
           "name": "features_es",
@@ -600,7 +656,16 @@
       "indexes": {},
       "foreignKeys": {},
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
+      "uniqueConstraints": {
+        "packages_service_slug_unique": {
+          "name": "packages_service_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "service",
+            "slug"
+          ]
+        }
+      },
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false

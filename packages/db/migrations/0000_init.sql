@@ -71,15 +71,25 @@ CREATE TABLE "leads" (
 CREATE TABLE "packages" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"service" text NOT NULL,
+	"kind" text NOT NULL,
+	"slug" text NOT NULL,
 	"name_es" text NOT NULL,
 	"name_en" text,
+	"tagline_es" text,
+	"tagline_en" text,
+	"note_es" text,
+	"note_en" text,
+	"hours" smallint,
 	"price_mxn" integer,
+	"highlighted" boolean DEFAULT false NOT NULL,
+	"engagement_included" boolean DEFAULT false NOT NULL,
 	"features_es" text[] DEFAULT '{}'::text[] NOT NULL,
 	"features_en" text[] DEFAULT '{}'::text[] NOT NULL,
 	"visible" boolean DEFAULT false NOT NULL,
 	"position" integer DEFAULT 0 NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
-	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
+	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
+	CONSTRAINT "packages_service_slug_unique" UNIQUE("service","slug")
 );
 --> statement-breakpoint
 CREATE TABLE "photo_placements" (

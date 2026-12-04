@@ -5,6 +5,7 @@
  */
 import { DatabaseNotConfiguredError, getDb, getFeaturedPhotos, type PhotoSlot } from "@oscarolg/db";
 import home from "@/content/home.json";
+import offer from "@/content/wedding-offer.json";
 import type { Photo } from "./photos";
 
 const FIXTURES: Record<PhotoSlot, Photo[]> = {
@@ -13,6 +14,9 @@ const FIXTURES: Record<PhotoSlot, Photo[]> = {
   "home-gallery": home.gallery,
   "home-approach": [home.approach],
   portfolio: [], // filled when the portfolio page is built
+  "weddings-hero-mobile": [offer.hero.mobile],
+  "weddings-hero-desktop": [offer.hero.desktop],
+  "weddings-strip": offer.strip,
 };
 
 export async function getSlotPhotos(slot: PhotoSlot): Promise<Photo[]> {
