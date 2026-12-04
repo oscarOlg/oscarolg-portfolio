@@ -95,6 +95,7 @@ the same URL with no redirect for ad traffic. (Needs Oscar's OK, since the plan 
 /contacto                 Contacto (short form)           /en/contact
 /landing/[slug]           Campaign template (no nav)      /en/landing/[slug]
 /guia                     Private investment guide (noindex, link sent by WhatsApp)
+/photo-booth              Photo booth service page (LATER; offer from session 6) /en/photo-booth
 /aviso-de-privacidad      Privacy notice (forms collect personal data; session 6)
 /admin                    Private (session 3)
 ```
@@ -276,4 +277,22 @@ Same content as today's private guide, sourced from DB packages. [Agendar videol
   /admin) with a lightbox. The old `/portfolio` already redirects to `/portafolio` through next-intl pathnames.
 - **Phone header:** links go in a "Menú" (`<details>`, no JS). Desktop shows them inline.
 - **Locations page** (`/locaciones`) proposed by session 4: waiting for Oscar to fit it into the build order.
+
+## New services (planning session, 2026-12-04)
+
+Offers and prices are still being defined by session 6. How the site absorbs them:
+
+- **Highlight film** (photo + video, 1–3 min): part of the top collection or an extra. No new
+  structure needed: it's a feature line on a collection or an extra row in the `packages` table,
+  edited in `/admin/paquetes`. If it gets its own sample video, `/bodas` gets a short "Película de
+  sus mejores momentos" section with a muted, click-to-play video (no autoplay, poster image).
+- **Photo booth** (1–2 h at receptions): as a wedding extra (same as above), and as a standalone
+  service (XV años, graduaciones, empresas, posadas), with its own page `/photo-booth`
+  (`/en/photo-booth`). Its campaigns use the existing `/landing/[slug]` template (a new campaign
+  entry, no new code). Build the page when session 6 has the offer.
+- **Giveaway question** "¿Les interesa video de sus mejores momentos?": the giveaway forms are
+  config (`fields` in each campaign), so adding it is a data change. A yes/no question with 2 options
+  renders as tappable buttons.
+- **Client galleries** (session 3, phase 2, to replace Pixieset later): reuse `@oscarolg/ui` tokens and
+  the lightbox pattern from `/portafolio` for a private, `noindex` gallery view.
 
