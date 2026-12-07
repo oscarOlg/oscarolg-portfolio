@@ -53,7 +53,9 @@
     "home": "Inicio",
     "menu": "Menú",
     "weddings": "Bodas",
-    "portfolio": "Portafolio"
+    "portfolio": "Portafolio",
+    "locations": "Locaciones",
+    "about": "Sobre mí"
   },
   "home": {
     "metaTitle": "Fotógrafo de bodas en Ciudad Juárez y El Paso",
@@ -62,7 +64,6 @@
     "titleB": "Recuérdenla con estilo.",
     "subtitle": "Fotografía de bodas en Ciudad Juárez y El Paso. Momentos reales, sin poses rígidas, mientras ustedes disfrutan su día.",
     "cta": "Consultar disponibilidad",
-    "whatsapp": "Hablemos por WhatsApp",
     "galleryTitle": "Momentos reales",
     "galleryIntro": "Bodas contadas tal como se vivieron.",
     "approachTitle": "Disfruten su boda. Yo me encargo de las fotos.",
@@ -91,17 +92,22 @@
     ],
     "closingTitle": "Hablemos de su boda",
     "closingBody": "Cuéntenme la fecha y el lugar, y les confirmo mi disponibilidad.",
-    "approachCta": "Conozcan las colecciones"
+    "approachCta": "Conozcan las colecciones",
+    "portfolioLink": "Ver portafolio"
   },
   "contact": {
     "metaTitle": "Contacto",
-    "metaDescription": "Consulten disponibilidad para su boda en Ciudad Juárez o El Paso. Se abre WhatsApp con su mensaje listo.",
+    "metaDescription": "Consulten disponibilidad para su boda en Ciudad Juárez por WhatsApp. Respondo personalmente.",
     "title": "Consulten disponibilidad para su boda",
-    "intro": "Compártanme los datos de su boda y se abrirá WhatsApp con su mensaje listo. Les respondo en el mismo chat.",
-    "message": "¿Qué es lo más importante para ustedes en sus fotos?",
-    "messagePlaceholder": "Por ejemplo: fotos naturales, sin poses forzadas, que capten a la familia…",
-    "direct": "¿Prefieren escribir directo?",
-    "directCta": "Abrir WhatsApp"
+    "intro": "Escríbanme por WhatsApp con la fecha y el lugar de su boda. Les respondo personalmente en el mismo chat.",
+    "cta": "Consultar disponibilidad",
+    "nextTitle": "Qué sigue",
+    "next": [
+      "Les confirmo si tengo su fecha disponible.",
+      "Platicamos en una videollamada breve sobre su día y lo que más les importa.",
+      "Les envío una propuesta clara con la inversión y los siguientes pasos."
+    ],
+    "elsewhere": "También me encuentran en Instagram y Facebook."
   },
   "footer": {
     "followUs": "Síganos",
@@ -138,7 +144,6 @@
     "engagementExtra": "Sesión de compromiso disponible como extra",
     "customTitle": "¿Necesitan algo distinto?",
     "customBody": "También fotografío bodas civiles e íntimas. Cuéntenme su idea y armamos una colección a su medida.",
-    "customCta": "Hablemos por WhatsApp",
     "extrasTitle": "Extras",
     "extrasIntro": "Pueden agregarlos a cualquier colección.",
     "faqTitle": "Preguntas frecuentes",
@@ -185,5 +190,59 @@
     "closingBody": "Cuéntenme la fecha y el lugar, y les confirmo mi disponibilidad.",
     "cta": "Consultar disponibilidad",
     "collections": "Ver colecciones"
+  },
+  "locations": {
+    "metaTitle": "Lugares para sesión de fotos en Ciudad Juárez",
+    "metaDescription": "Los lugares donde más me gusta fotografiar en Ciudad Juárez: parques, arquitectura, cafés, quintas y las dunas de Samalayuca. Marquen sus favoritos.",
+    "title": "Lugares para sesión de fotos en Ciudad Juárez",
+    "intro": "Los lugares donde más me gusta fotografiar. Marquen con ♡ sus favoritos y mándenmelos por WhatsApp.",
+    "jump": "Ir a la categoría",
+    "directions": "Cómo llegar",
+    "free": "Gratis",
+    "paid": "Con costo o permiso",
+    "bestTime": {
+      "morning": "Mejor en la mañana",
+      "midday": "Cualquier hora del día",
+      "sunset": "Mejor al atardecer",
+      "any": "Cualquier hora"
+    },
+    "fav": "Agregar {name} a favoritas",
+    "unfav": "Quitar {name} de favoritas",
+    "favCount": "{count, plural, one {# favorita} other {# favoritas}}",
+    "favSend": "Enviar por WhatsApp",
+    "favIntro": "¡Hola, Oscar! Estas son las locaciones que nos gustan:",
+    "costNote": "“Con costo o permiso” quiere decir que el lugar puede cobrar entrada o pedir permiso para fotos. Lo confirmamos juntos antes de la sesión.",
+    "ctaTitle": "¿Ya tienen su lugar favorito?",
+    "ctaBody": "Cuéntenme qué tipo de sesión les gustaría y lo planeamos juntos.",
+    "cta": "Consultar disponibilidad"
+  },
+  "about": {
+    "metaTitle": "Sobre mí",
+    "metaDescription": "Soy Oscar, fotógrafo de bodas en Ciudad Juárez. Introvertido, observador y obsesionado con los detalles.",
+    "title": "Hola, soy Oscar.",
+    "subtitle": "Fotógrafo de bodas en Ciudad Juárez. Introvertido, observador y obsesionado con los detalles.",
+    "story": [
+      "Estudié Ingeniería en Mecatrónica y trabajé como desarrollador web. Siempre me gustó la fotografía, pero en 2021 decidí dedicarme a ella en serio. De la ingeniería me quedó la atención al detalle con la que hoy cuido cada imagen.",
+      "Por naturaleza soy introvertido. La cámara fue la forma de salir de mi zona de confort, acercarme a las personas y conocer sus historias.",
+      "Por eso no intervengo cada segundo ni fuerzo poses. Prefiero observar y crear un espacio tranquilo para que ustedes vivan su día con libertad, mientras yo documento lo esencial.",
+      "Creo en una fotografía natural, elegante y profundamente humana: que cuando vuelvan a ver sus fotos, revivan exactamente lo que sintieron."
+    ],
+    "howTitle": "Cómo trabajo",
+    "how": [
+      {
+        "title": "Observo más de lo que dirijo",
+        "body": "Documento lo que pasa sin interrumpir. Sus invitados y sus emociones son la historia."
+      },
+      {
+        "title": "Una guía suave en los retratos",
+        "body": "Les doy indicaciones sencillas para que se vean naturales, aunque nunca hayan posado para una cámara."
+      },
+      {
+        "title": "Claridad desde el inicio",
+        "body": "Saben qué incluye su colección, cómo será el día y cómo reciben sus fotos. Sin sorpresas."
+      }
+    ],
+    "closingTitle": "Me encantaría conocer su historia",
+    "cta": "Consultar disponibilidad"
   }
 }

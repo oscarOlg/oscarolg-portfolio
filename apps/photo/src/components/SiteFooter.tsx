@@ -11,7 +11,7 @@ export async function SiteFooter() {
   const link = "inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline";
 
   return (
-    <footer className="border-t border-line bg-sand px-4 pt-10 pb-8 text-muted md:px-8">
+    <footer data-hide-floating-cta="" className="border-t border-line bg-sand px-4 pt-10 pb-8 text-muted md:px-8">
       <div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-3">
         <div>
           <p className="font-serif text-lg uppercase tracking-[0.15em] text-ink" translate="no">
@@ -29,6 +29,16 @@ export async function SiteFooter() {
           <li>
             <Link href="/bodas" className={link}>
               {nav("weddings")}
+            </Link>
+          </li>
+          <li>
+            <Link href="/locaciones" className={link}>
+              {nav("locations")}
+            </Link>
+          </li>
+          <li>
+            <Link href="/sobre-mi" className={link}>
+              {nav("about")}
             </Link>
           </li>
           <li>

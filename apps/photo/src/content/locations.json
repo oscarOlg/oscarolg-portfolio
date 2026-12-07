@@ -1,0 +1,344 @@
+{
+  "$comment": "Oscar's list of photo locations (2026-12-07). Phase 1 fixture; phase 2 = locations table + /admin editor (session 3). cost is a flag only, never amounts. photo: one of Oscar's photos taken there (Cloudinary), null until mapped.",
+  "categories": [
+    {
+      "id": "naturaleza",
+      "name": {
+        "es": "Naturaleza y áreas verdes",
+        "en": "Nature and green spaces"
+      },
+      "description": {
+        "es": "Ideal para un estilo romántico, relajado y natural.",
+        "en": "Great for a romantic, relaxed, natural look."
+      },
+      "short": {
+        "es": "Naturaleza",
+        "en": "Nature"
+      }
+    },
+    {
+      "id": "arquitectura",
+      "name": {
+        "es": "Arquitectura, plazas y ciudad",
+        "en": "Architecture, plazas and the city"
+      },
+      "description": {
+        "es": "Perfecto para un look más moderno, elegante o editorial.",
+        "en": "Perfect for a more modern, elegant or editorial look."
+      },
+      "short": {
+        "es": "Arquitectura",
+        "en": "Architecture"
+      }
+    },
+    {
+      "id": "cafes",
+      "name": {
+        "es": "Cafés y restaurantes",
+        "en": "Cafés and restaurants"
+      },
+      "description": {
+        "es": "Ideal para sesiones casuales, íntimas o tipo “cita romántica”.",
+        "en": "Great for casual, intimate or “date night” sessions."
+      },
+      "short": {
+        "es": "Cafés",
+        "en": "Cafés"
+      }
+    },
+    {
+      "id": "quintas",
+      "name": {
+        "es": "Quintas, museos y espacios exclusivos",
+        "en": "Private venues, museums and exclusive spaces"
+      },
+      "description": {
+        "es": "Locaciones privadas con muchísima privacidad y escenarios hermosos.",
+        "en": "Private locations with plenty of privacy and beautiful settings."
+      },
+      "short": {
+        "es": "Quintas",
+        "en": "Private venues"
+      }
+    },
+    {
+      "id": "fuera-de-la-ciudad",
+      "name": {
+        "es": "Sesiones épicas, fuera de la ciudad",
+        "en": "Epic sessions, outside the city"
+      },
+      "description": {
+        "es": "Para cuando quieren algo espectacular.",
+        "en": "For when you want something spectacular."
+      },
+      "short": {
+        "es": "Samalayuca",
+        "en": "Samalayuca"
+      }
+    }
+  ],
+  "locations": [
+    {
+      "slug": "parque-central",
+      "name": "Parque Central",
+      "category": "naturaleza",
+      "mapsUrl": "https://maps.app.goo.gl/ekT3zVA6gZNM8WLh8",
+      "cost": "free",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 1
+    },
+    {
+      "slug": "acueducto-chamizal",
+      "name": "Acueducto Chamizal",
+      "category": "naturaleza",
+      "mapsUrl": "https://maps.app.goo.gl/GGTKF8dS3z9WfpK98",
+      "cost": "free",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 2
+    },
+    {
+      "slug": "campos-eliseos",
+      "name": "Campos Elíseos",
+      "category": "naturaleza",
+      "mapsUrl": "https://maps.app.goo.gl/FpziBv1BpBTzgTHh6",
+      "cost": "free",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 3
+    },
+    {
+      "slug": "glorieta-en-campos-eliseos",
+      "name": "Glorieta en Campos Elíseos",
+      "category": "naturaleza",
+      "mapsUrl": "https://maps.app.goo.gl/rUTXpaAsTi3bS1Gp7",
+      "cost": "free",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 4
+    },
+    {
+      "slug": "parque-tezonapa",
+      "name": "Parque Tezonapa",
+      "category": "naturaleza",
+      "mapsUrl": "https://maps.app.goo.gl/mAzz7nr6gkMV8MEb7",
+      "cost": "free",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 5
+    },
+    {
+      "slug": "parque-cordis",
+      "name": "Parque Cordis",
+      "category": "naturaleza",
+      "mapsUrl": "https://maps.app.goo.gl/GaxYnd2FHrAKeQT77",
+      "cost": "free",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 6
+    },
+    {
+      "slug": "centro-cultural-paso-del-norte",
+      "name": "Centro Cultural Paso del Norte",
+      "category": "arquitectura",
+      "mapsUrl": "https://maps.app.goo.gl/mbkgVbDZnbxbdncL9",
+      "cost": "free",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 1
+    },
+    {
+      "slug": "museo-de-arte-de-ciudad-juarez",
+      "name": "Museo de Arte de Ciudad Juárez",
+      "category": "arquitectura",
+      "mapsUrl": "https://maps.app.goo.gl/FQZDHTUxRvZ6kTpg8",
+      "cost": "free",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 2
+    },
+    {
+      "slug": "casa-de-juan-gabriel",
+      "name": "Casa de Juan Gabriel",
+      "category": "arquitectura",
+      "mapsUrl": "https://maps.app.goo.gl/kKvw8GsRWMmnyVsZ7",
+      "cost": "free",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 3
+    },
+    {
+      "slug": "plaza-cantabria",
+      "name": "Plaza Cantabria",
+      "category": "arquitectura",
+      "mapsUrl": "https://maps.app.goo.gl/u6QChPTVfgUrY8RD7",
+      "cost": "free",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 4
+    },
+    {
+      "slug": "plaza-el-camino",
+      "name": "Plaza El Camino",
+      "category": "arquitectura",
+      "mapsUrl": "https://maps.app.goo.gl/ZnfJ2CUkxh7YXrQYA",
+      "cost": "free",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 5
+    },
+    {
+      "slug": "plaza-bistro",
+      "name": "Plaza Bistro",
+      "category": "arquitectura",
+      "mapsUrl": "https://maps.app.goo.gl/tqv4oGNH5wb6BwJF6",
+      "cost": "free",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 6
+    },
+    {
+      "slug": "muref-ex-aduana",
+      "name": "MUREF / Ex-Aduana",
+      "category": "arquitectura",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=MUREF%20/%20Ex-Aduana%2C%20Ciudad%20Ju%C3%A1rez%2C%20Chihuahua",
+      "cost": "free",
+      "bestTime": null,
+      "note": {
+        "es": "Una joya de arquitectura clásica en el Centro Histórico, para fotos muy elegantes.",
+        "en": "A gem of classic architecture in the historic downtown, for very elegant photos."
+      },
+      "photo": null,
+      "position": 7
+    },
+    {
+      "slug": "plaza-de-la-mexicanidad-la-x",
+      "name": "Plaza de la Mexicanidad (La X)",
+      "category": "arquitectura",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Plaza%20de%20la%20Mexicanidad%2C%20Ciudad%20Ju%C3%A1rez%2C%20Chihuahua",
+      "cost": "free",
+      "bestTime": null,
+      "note": {
+        "es": "Espacios amplios e icónicos de la ciudad.",
+        "en": "Wide, iconic spaces in the city."
+      },
+      "photo": null,
+      "position": 8
+    },
+    {
+      "slug": "maccu-cafe",
+      "name": "Maccu Café",
+      "category": "cafes",
+      "mapsUrl": "https://maps.app.goo.gl/Dtz5Nqp52oMRAjpS7",
+      "cost": "paid_or_permit",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 1
+    },
+    {
+      "slug": "restaurante-great-american",
+      "name": "Restaurante Great American",
+      "category": "cafes",
+      "mapsUrl": "https://maps.app.goo.gl/o77u5zu1WTt8DvSo9",
+      "cost": "paid_or_permit",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 2
+    },
+    {
+      "slug": "restaurante-la-fiesta",
+      "name": "Restaurante La Fiesta",
+      "category": "cafes",
+      "mapsUrl": "https://maps.app.goo.gl/FySC2fXSuWzBSKBC6",
+      "cost": "paid_or_permit",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 3
+    },
+    {
+      "slug": "paseo-de-los-nogales",
+      "name": "Paseo de los Nogales",
+      "category": "quintas",
+      "mapsUrl": "https://maps.app.goo.gl/gwN5gE7LjrZwwPgu5",
+      "cost": "paid_or_permit",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 1
+    },
+    {
+      "slug": "quinta-el-vergel",
+      "name": "Quinta El Vergel",
+      "category": "quintas",
+      "mapsUrl": "https://maps.app.goo.gl/RfV7y4XuzpUFGQAx5",
+      "cost": "paid_or_permit",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 2
+    },
+    {
+      "slug": "quinta-santa-lucia",
+      "name": "Quinta Santa Lucía",
+      "category": "quintas",
+      "mapsUrl": "https://maps.app.goo.gl/kBgYzwEDnTYSyFLT9",
+      "cost": "paid_or_permit",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 3
+    },
+    {
+      "slug": "museo-de-arqueologia-el-chamizal",
+      "name": "Museo de Arqueología El Chamizal",
+      "category": "quintas",
+      "mapsUrl": "https://maps.app.goo.gl/3Fk1WeM6EBpWcawC8",
+      "cost": "paid_or_permit",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 4
+    },
+    {
+      "slug": "hotel-el-continental",
+      "name": "Hotel El Continental",
+      "category": "quintas",
+      "mapsUrl": "https://maps.app.goo.gl/wDAFsdcQhQfr1u1Z6",
+      "cost": "paid_or_permit",
+      "bestTime": null,
+      "note": null,
+      "photo": null,
+      "position": 5
+    },
+    {
+      "slug": "dunas-de-samalayuca",
+      "name": "Dunas de Samalayuca",
+      "category": "fuera-de-la-ciudad",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Dunas%20de%20Samalayuca%2C%20Samalayuca%2C%20Chihuahua",
+      "cost": "paid_or_permit",
+      "bestTime": "sunset",
+      "note": {
+        "es": "El mejor escenario desértico para fotos espectaculares al atardecer.",
+        "en": "The best desert setting for spectacular sunset photos."
+      },
+      "photo": null,
+      "position": 1
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Locations page (`/locaciones`): plan
 
-Status: **plan, waiting for Oscar's OK** (2026-12-04). Proposed by Oscar, shaped with session 4
+Status: **built (phase 1)** 2026-12-07 from Oscar's list (23 places). Open: photo per place, zone/best time/parking per place, phase 2 (DB + admin editor). Proposed by Oscar, shaped with session 4
 (`docs/marketing/giveaway-improvement-plan.md` §7 on `claude/04-marketing`).
 
 ## What it's for

@@ -302,3 +302,20 @@ Offers and prices are still being defined by session 6. How the site absorbs the
 - **Client galleries** (session 3, phase 2, to replace Pixieset later): reuse `@oscarolg/ui` tokens and
   the lightbox pattern from `/portafolio` for a private, `noindex` gallery view.
 
+## Contact & CTAs (Oscar + session 4, 2026-12-07)
+
+- **No contact form.** Contact is WhatsApp only. `/contacto` (`/en/contact`) is a simple page with
+  the WhatsApp button, next steps and testimonials. Giveaway forms stay as they are.
+- **One label everywhere: "Consultar disponibilidad"**, opening WhatsApp with a message per page
+  (general, collection, portfolio, location). Messages live in `src/content/whatsapp-messages.json`
+  and can be edited without code.
+- **Floating CTA** (replaces M9's bubble): phones and tablets get a slim bottom bar that hides over
+  the closing CTA, the footer and the locations favourites bar (`data-hide-floating-cta`). Desktop
+  gets a round button bottom-right, in the page margin. Giveaway landings keep their own
+  "Quiero participar" bar and have no WhatsApp float.
+- **Tracking:** each click sends `Contact` with the page name only (`src/lib/analytics.ts`,
+  `fbq`/`gtag` if loaded). Session 4 adds the scripts.
+- **`/sobre-mi` (`/en/about`):** human H1 ("Hola, soy Oscar."), a short story, "Cómo trabajo",
+  a testimonial and the CTA. More photos of Oscar go in `site.json → oscarPhotos`.
+- Header: 5 links, inline from `lg`, "Menú" below that.
+

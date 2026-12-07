@@ -2,6 +2,8 @@ import { buttonClasses } from "@oscarolg/ui";
 import type { Metadata } from "next";
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { FloatingCta, HIDE_FLOATING_CTA } from "@/components/cta/FloatingCta";
+import { WhatsAppCta } from "@/components/cta/WhatsAppCta";
 import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -9,6 +11,7 @@ import { Testimonial } from "@/components/Testimonial";
 import { Link } from "@/i18n/navigation";
 import { getSlotPhotos } from "@/lib/featured-photos";
 import { photoAlt } from "@/lib/photos";
+import { whatsappHref } from "@/lib/whatsapp-cta";
 import { alternatesFor } from "@/lib/seo";
 import { getFeaturedTestimonial } from "@/lib/testimonials";
 
@@ -50,13 +53,13 @@ export default async function PortfolioPage({ params }: Props) {
           </section>
         )}
 
-        <section className="mx-auto max-w-3xl px-4 pb-16 text-center">
+        <section className="mx-auto max-w-3xl px-4 pb-16 text-center" {...HIDE_FLOATING_CTA}>
           <h2 className="font-serif text-3xl md:text-4xl">{t("closingTitle")}</h2>
           <p className="mt-3 text-lg text-muted">{t("closingBody")}</p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/contacto" className={buttonClasses("primary")}>
+            <WhatsAppCta href={whatsappHref("portfolio", locale)} page="portafolio-closing" className={buttonClasses("primary")}>
               {t("cta")}
-            </Link>
+            </WhatsAppCta>
             <Link href="/bodas" className={buttonClasses("secondary")}>
               {t("collections")}
             </Link>
@@ -64,6 +67,7 @@ export default async function PortfolioPage({ params }: Props) {
         </section>
       </main>
       <SiteFooter />
+      <FloatingCta href={whatsappHref("portfolio", locale)} page="portafolio-floating" label={t("cta")} />
     </>
   );
 }
