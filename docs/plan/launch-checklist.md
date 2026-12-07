@@ -46,6 +46,20 @@ notice). Status as of 2026-12-07. Tick items as they're done.
      `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`.
      `DATABASE_URL_UNPOOLED` is only for migrations (GitHub workflow), not needed in Vercel.
    - `SITE_INDEXING=on`: **Production only**, added on switch day (step 5 below).
+   - Where each value comes from (session 3):
+     - `DATABASE_URL`: Neon → Connect → **Connection pooling on** (host contains `-pooler`).
+     - `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`: Cloudinary
+       dashboard (free account, see 3b). Without them the site still works, but uploads in /admin fail.
+     - `ADMIN_PASSWORD_HASH`, `AUTH_SECRET`, `LEAD_IP_SALT`: no terminal needed. Deploy once without them,
+       open `<preview>/admin/login`. While they're missing it shows a **setup screen**: choose the admin
+       password and it prints the three values to copy into Vercel. Redeploy, and the screen becomes the
+       normal login. The password itself is never stored.
+     - `NEXT_PUBLIC_WHATSAPP_NUMBER`: same value as the old Vercel project.
+3b. **Cloudinary account** (Oscar, free plan, no card): needed for photo uploads in /admin.
+3c. **Database up to date:** GitHub → Actions → **Database (migrate + seed)** → Run workflow before the
+    first deploy, and again whenever `packages/db/migrations` changes. Today that applies migration 0001
+    (locations) and loads the 23 places. It's safe to repeat: applied migrations are skipped, and the seed
+    never overwrites edits.
 4. **Privacy notice text** (session 6) on `/aviso-de-privacidad`. The giveaway forms collect personal
    data (LFPDPPP), so the placeholder shouldn't go live.
 5. **Tracking** (session 4): Meta Pixel + GA4 scripts on the new site, Conversions API in
