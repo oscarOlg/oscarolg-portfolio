@@ -9,6 +9,7 @@ import { StickyCta } from "@/components/landing/StickyCta";
 import { getPathname, Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getCampaign, getCampaignSlugs } from "@/lib/campaigns";
+import cloudinaryLoader from "@/lib/cloudinary-loader";
 import { getFeaturedTestimonial } from "@/lib/testimonials";
 import site from "@/content/site.json";
 
@@ -38,7 +39,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: getPathname({ locale, href: href(slug) }),
       languages: { ...languages, "x-default": languages[routing.defaultLocale] },
     },
-    openGraph: { title: campaign.copy.metaTitle, description: campaign.copy.metaDescription ?? campaign.copy.intro, locale },
+    openGraph: {
+      title: campaign.copy.metaTitle,
+      description: campaign.copy.metaDescription ?? campaign.copy.intro,
+      locale,
+      // Share preview = the campaign's hero photo (1200 px wide), or the site default.
+      images: [{ url: campaign.images.hero ? cloudinaryLoader({ src: campaign.images.hero.cloudinaryId, width: 1200 }) : "/og-image.jpg" }],
+    },
   };
 }
 

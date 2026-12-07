@@ -3,6 +3,7 @@ import { hasLocale, NextIntlClientProvider, type Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { isIndexable } from "@/lib/site-config";
 import { lato, playfair } from "../fonts";
 import "../globals.css";
 
@@ -17,8 +18,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     metadataBase: new URL("https://www.oscarolgphoto.com"),
     title: { default: t("name"), template: `%s | ${t("name")}` },
     description: t("tagline"),
-    // Not launched yet (ADR 0004): keep the new site out of search results until the domain switch.
-    robots: { index: false, follow: false },
+    // Off until the domain switch (SITE_INDEXING=on in Vercel Production). See docs/plan/launch-checklist.md.
+    robots: isIndexable() ? { index: true, follow: true } : { index: false, follow: false },
+    openGraph: { siteName: t("name"), type: "website", locale: locale === "es" ? "es_MX" : "en_US", images: [{ url: "/og-image.jpg" }] },
   };
 }
 

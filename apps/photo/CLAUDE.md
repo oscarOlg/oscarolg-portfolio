@@ -18,6 +18,10 @@ Brief: `docs/plan/sessions/02-photo-site.md` (UX) and `03-backend-admin.md` (adm
 - Copy: Spanish first, tone in `docs/brand/guidelines.md`. Use the `copywriter-es` subagent for new copy.
 - `/admin` is private (single admin user) and must never be indexed.
 
+## Launch
+- Indexing is off until `SITE_INDEXING=on` (Vercel Production, read at build time). Steps and rollback:
+  `docs/plan/launch-checklist.md`. Old-site redirects live in `next.config.ts`.
+
 ## Checks before a PR
 `pnpm check --filter photo`. For visible changes, also run the `ux-reviewer` subagent on mobile width.
 

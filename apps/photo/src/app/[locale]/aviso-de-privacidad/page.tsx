@@ -1,5 +1,13 @@
 import type { Locale } from "next-intl";
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { alternatesFor } from "@/lib/seo";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/aviso-de-privacidad">): Promise<Metadata> {
+  const { locale } = (await params) as { locale: Locale };
+  const t = await getTranslations({ locale, namespace: "privacy" });
+  return { title: t("title"), alternates: alternatesFor("/aviso-de-privacidad", locale) };
+}
 
 /** Placeholder. The real aviso de privacidad (LFPDPPP) comes from session 6. */
 export default async function PrivacyPage({ params }: PageProps<"/[locale]/aviso-de-privacidad">) {

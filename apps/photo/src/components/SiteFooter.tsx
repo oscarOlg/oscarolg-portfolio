@@ -1,13 +1,14 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { whatsappHref } from "@/lib/whatsapp-cta";
 import site from "@/content/site.json";
 import { Link } from "@/i18n/navigation";
 
-const WHATSAPP = `https://wa.me/${(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "")}`;
 
 export async function SiteFooter() {
   const t = await getTranslations("footer");
   const s = await getTranslations("site");
   const nav = await getTranslations("nav");
+  const locale = await getLocale();
   const link = "inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline";
 
   return (
@@ -66,7 +67,7 @@ export async function SiteFooter() {
               </a>
             </li>
             <li>
-              <a href={WHATSAPP} className={link}>
+              <a href={whatsappHref("general", locale)} className={link}>
                 WhatsApp
               </a>
             </li>
