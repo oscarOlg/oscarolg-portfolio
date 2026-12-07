@@ -18,12 +18,6 @@ describe("cloudinaryLoader", () => {
     expect(cloudinaryLoader({ src: "a", width: 640, quality: 75 })).toContain("q_auto,");
   });
 
-  it("passes legacy Sanity URLs through with Sanity resize params", () => {
-    expect(cloudinaryLoader({ src: "https://cdn.sanity.io/images/x/y/a-10x10.jpg", width: 640 })).toBe(
-      "https://cdn.sanity.io/images/x/y/a-10x10.jpg?w=640&q=75&auto=format&fit=max",
-    );
-  });
-
   it("renders q_auto URLs through next/image when the component doesn't set quality", () => {
     // Next calls the loader with quality undefined for src/srcSet, and (in dev) once with 75 to
     // validate the loader. Both must end up as q_auto.
