@@ -75,11 +75,20 @@ notice). Status as of 2026-12-07. Tick items as they're done.
    merged). Run it before the new app's first deploy, and again whenever `packages/db/migrations` changes.
    Today it applies migration 0001 (`locations`) and seeds the 23 places. It's safe to repeat: applied
    migrations are skipped, and the seed never overwrites edits.
+8. **Photos moved from Sanity** (session 3): the site's built-in photo lists now use Cloudinary ids
+   (`sanity/<id>`), so the photos must be copied **before the first deploy**:
+   - GitHub → Settings → Secrets and variables → Actions: add `CLOUDINARY_CLOUD_NAME`,
+     `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (same values as in Vercel).
+   - Run **Database (migrate + seed)** with **Import Sanity photos** ticked. Cloudinary copies the 39
+     site photos (max 2560 px) and archives the other Sanity portfolio photos in hidden galleries.
+     Empty "Fotos del sitio" spots get today's photos, and spots Oscar already chose are kept. The
+     giveaway photos are updated. It must end green: a failed site photo fails the run. Safe to repeat.
+   - If the log says the archive was skipped (private dataset), add `SANITY_API_TOKEN` as a secret
+     (Sanity → API → Tokens, Viewer) and run it again. The site photos don't need it.
 
 ## Not blocking (can follow the launch)
 
-- Photos still load from the old **Sanity CDN** (fixtures). They work as long as the Sanity project
-  exists. Session 3 migrates them to Cloudinary (their brief, item 6) before Sanity is shut down.
+- After a stable week, Sanity can be shut down: the new site no longer loads anything from it (step 8).
 - Oscar picks home/portfolio photos in the admin, adds location photos (locations editor, session 3),
   and sends more photos of himself for `/sobre-mi`.
 

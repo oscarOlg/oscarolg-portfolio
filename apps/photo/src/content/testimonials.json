@@ -9,7 +9,7 @@
         "en": "We didn't want typical boring posed photos. Oscar understood perfectly what we were looking for. Our photos from the prep and the party look like they came straight out of a movie. Highly recommended!"
       },
       "photo": {
-        "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/56276d4ead77c6bf1a56ba8a5a1282f2cf306581-1365x2048.jpg",
+        "cloudinaryId": "sanity/56276d4ead77c6bf1a56ba8a5a1282f2cf306581",
         "width": 1365,
         "height": 2048,
         "altEs": "Analaura y Job sonriendo frente a frente",

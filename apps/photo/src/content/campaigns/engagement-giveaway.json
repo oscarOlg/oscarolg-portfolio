@@ -7,7 +7,7 @@
   "endsAt": null,
   "images": {
     "hero": {
-      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/518a8b993447f163894663d0fc254b811ffa3cd3-2048x1365.jpg",
+      "cloudinaryId": "sanity/518a8b993447f163894663d0fc254b811ffa3cd3",
       "width": 2048,
       "height": 1365,
       "altEs": "Pareja de novios besándose al atardecer en el jardín",
@@ -15,21 +15,21 @@
     },
     "gallery": [
       {
-        "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/ab4f08042c7935ea7659431a58595e2ac4390c1d-2048x1365.jpg",
+        "cloudinaryId": "sanity/ab4f08042c7935ea7659431a58595e2ac4390c1d",
         "width": 2048,
         "height": 1365,
         "altEs": "Novios sonriendo dentro del auto, en blanco y negro",
         "altEn": "Bride and groom smiling in the car, black and white"
       },
       {
-        "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/c3a2451dd84da24fcbff44db7cfbce82579ce12e-6240x4160.jpg",
-        "width": 6240,
-        "height": 4160,
+        "cloudinaryId": "sanity/c3a2451dd84da24fcbff44db7cfbce82579ce12e",
+        "width": 2560,
+        "height": 1707,
         "altEs": "Novios caminando de la mano en el jardín",
         "altEn": "Bride and groom walking hand in hand in the garden"
       },
       {
-        "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/55a9cb9332f00eae43c37356bdd85ed2fa34d54b-2048x1365.jpg",
+        "cloudinaryId": "sanity/55a9cb9332f00eae43c37356bdd85ed2fa34d54b",
         "width": 2048,
         "height": 1365,
         "altEs": "Pareja riendo durante su sesión, ella vestida de blanco",

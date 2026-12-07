@@ -93,3 +93,7 @@ export async function createCampaign(db: Db, values: NewCampaign): Promise<Campa
 export async function setCampaignActive(db: Db, id: string, active: boolean): Promise<void> {
   await db.update(campaigns).set({ active }).where(eq(campaigns.id, id));
 }
+
+export async function setCampaignImages(db: Db, slug: string, images: CampaignRow["images"]): Promise<void> {
+  await db.update(campaigns).set({ images }).where(eq(campaigns.slug, slug));
+}

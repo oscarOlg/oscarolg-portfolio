@@ -2,7 +2,8 @@ name: Database (migrate + seed)
 
 # Run by hand from GitHub → Actions → "Database (migrate + seed)" → Run workflow.
 # Applies the SQL migrations in packages/db/migrations to the Neon database and, if asked,
-# loads the starter content (campaigns + wedding collections without prices). Both steps are
+# loads the starter content (campaigns + wedding collections without prices + locations), and can
+# move the site's photos from Sanity to Cloudinary (scripts/import-sanity.ts). Both steps are
 # safe to repeat: applied migrations are skipped and the seed never overwrites existing rows.
 #
 # Needs the repository secret DATABASE_URL_UNPOOLED: Neon's *direct* connection string
@@ -16,9 +17,13 @@ on:
         required: true
         default: "main"
       seed:
-        description: "Also load starter content (campaigns, wedding collections)"
+        description: "Also load starter content (campaigns, wedding collections, locations)"
         type: boolean
         default: true
+      import_sanity:
+        description: "Import Sanity photos to Cloudinary (one-time; needs the CLOUDINARY_* secrets)"
+        type: boolean
+        default: false
 
 concurrency:
   group: db-setup
@@ -67,3 +72,14 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL_UNPOOLED }}
         run: pnpm db:seed
+
+      - name: Import Sanity photos
+        if: ${{ inputs.import_sanity }}
+        working-directory: apps/photo
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL_UNPOOLED }}
+          NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          SANITY_API_TOKEN: ${{ secrets.SANITY_API_TOKEN }}
+        run: pnpm db:import-sanity

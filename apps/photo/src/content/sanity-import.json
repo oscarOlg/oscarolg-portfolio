@@ -1,0 +1,449 @@
+{
+  "$comment": "Photos the site used from Sanity (qmeztasz/production) and their new Cloudinary public_id. Read by scripts/import-sanity.ts (Database workflow, 'Import Sanity photos'). Cloudinary copies each source itself at max 2560 px.",
+  "photos": [
+    {
+      "publicId": "sanity/0b9a06ae684cf1533efefac01b66f74612356579",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/0b9a06ae684cf1533efefac01b66f74612356579-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Pareja besándose frente a una puerta de herrería",
+      "altEn": "Couple kissing in front of a wrought-iron door",
+      "usedIn": [
+        "campaigns/sesion-concepto.json",
+        "home.json",
+        "wedding-offer.json"
+      ]
+    },
+    {
+      "publicId": "sanity/2631f9437f327a4569dea6b1fcc7696e255a58c5",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/2631f9437f327a4569dea6b1fcc7696e255a58c5-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios saliendo de la iglesia entre listones e invitados",
+      "altEn": "Bride and groom leaving the church through ribbons and guests",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/26efa35595dbfc4804e8dfff5660051b56797aac",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/26efa35595dbfc4804e8dfff5660051b56797aac-1366x2048.jpg",
+      "width": 1366,
+      "height": 2048,
+      "altEs": "Novios abrazados en un jardín al atardecer",
+      "altEn": "Bride and groom embracing in a garden at sunset",
+      "usedIn": [
+        "home.json"
+      ]
+    },
+    {
+      "publicId": "sanity/2a7ee30a26fde7f0c264f6553c60f8f41ba1839f",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/2a7ee30a26fde7f0c264f6553c60f8f41ba1839f-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novio arreglándose, reflejado en un espejo, en blanco y negro",
+      "altEn": "Groom getting ready, reflected in a mirror, black and white",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/2f665216696a5e3add23974f908e56fb33eb4b1a",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/2f665216696a5e3add23974f908e56fb33eb4b1a-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios besándose en el altar",
+      "altEn": "Bride and groom kissing at the altar",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/4141678e910ba57011f7b8fb7c84a6dbeea2217f",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/4141678e910ba57011f7b8fb7c84a6dbeea2217f-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novia lanzando el ramo frente a sus invitadas",
+      "altEn": "Bride tossing the bouquet to her guests",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/4b65a7efd49e87553b3e6007c3bd67dc24affefd",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/4b65a7efd49e87553b3e6007c3bd67dc24affefd-6240x4160.jpg",
+      "width": 2560,
+      "height": 1707,
+      "altEs": "Novio con sus padrinos frente a la iglesia",
+      "altEn": "Groom with his groomsmen outside the church",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/518a8b993447f163894663d0fc254b811ffa3cd3",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/518a8b993447f163894663d0fc254b811ffa3cd3-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Pareja de novios besándose al atardecer en el jardín",
+      "altEn": "Bride and groom kissing in a garden at sunset",
+      "usedIn": [
+        "campaigns/engagement-giveaway.json",
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/53558e0a1f54b0effd1ff9ed95627ce262c6f8aa",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/53558e0a1f54b0effd1ff9ed95627ce262c6f8aa-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Damas de honor riendo con la novia",
+      "altEn": "Bridesmaids laughing with the bride",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/55a9cb9332f00eae43c37356bdd85ed2fa34d54b",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/55a9cb9332f00eae43c37356bdd85ed2fa34d54b-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Pareja riendo durante su sesión, ella vestida de blanco",
+      "altEn": "Couple laughing during their session, she is wearing white",
+      "usedIn": [
+        "campaigns/engagement-giveaway.json",
+        "campaigns/sesion-concepto.json",
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/56276d4ead77c6bf1a56ba8a5a1282f2cf306581",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/56276d4ead77c6bf1a56ba8a5a1282f2cf306581-1365x2048.jpg",
+      "width": 1365,
+      "height": 2048,
+      "altEs": "Pareja sonriendo frente a frente",
+      "altEn": "Couple smiling face to face",
+      "usedIn": [
+        "campaigns/sesion-concepto.json",
+        "testimonials.json"
+      ]
+    },
+    {
+      "publicId": "sanity/5defc24e3ceddfecfcb43b7ea34496b506085ef7",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/5defc24e3ceddfecfcb43b7ea34496b506085ef7-1365x2048.jpg",
+      "width": 1365,
+      "height": 2048,
+      "altEs": "Novia tocando su vestido colgado junto a la ventana",
+      "altEn": "Bride touching her gown hanging by the window",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/6e6eba92a7882fbc369fb35af74cc0904b745788",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/6e6eba92a7882fbc369fb35af74cc0904b745788-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Invitados tomándose una selfie en la fiesta, en blanco y negro",
+      "altEn": "Guests taking a selfie at the party, black and white",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/7a0b7cdcdee7c42357621fc71fb6e4c414669b8e",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/7a0b7cdcdee7c42357621fc71fb6e4c414669b8e-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios sonriéndose de cerca en el jardín",
+      "altEn": "Bride and groom smiling at each other up close in the garden",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/7b8aa89dbdf48b714d7ef4f18b0ff77f92fcc151",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/7b8aa89dbdf48b714d7ef4f18b0ff77f92fcc151-1365x2048.jpg",
+      "width": 1365,
+      "height": 2048,
+      "altEs": "Primer baile bajo luces colgantes",
+      "altEn": "First dance under hanging lights",
+      "usedIn": [
+        "home.json",
+        "portfolio.json",
+        "wedding-offer.json"
+      ]
+    },
+    {
+      "publicId": "sanity/80a08cad7c9b61c92ce7d6163314085eb0521a18",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/80a08cad7c9b61c92ce7d6163314085eb0521a18-1365x2048.jpg",
+      "width": 1365,
+      "height": 2048,
+      "altEs": "Novia sonriendo a la cámara abrazada del novio",
+      "altEn": "Bride smiling at the camera in the groom's arms",
+      "usedIn": [
+        "home.json",
+        "wedding-offer.json"
+      ]
+    },
+    {
+      "publicId": "sanity/84612ecf9b72c30bb6dc43cfea09702477b30d19",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/84612ecf9b72c30bb6dc43cfea09702477b30d19-1366x2048.jpg",
+      "width": 1366,
+      "height": 2048,
+      "altEs": "Novios besándose, él de saco blanco",
+      "altEn": "Bride and groom kissing, he is wearing a white jacket",
+      "usedIn": [
+        "home.json",
+        "wedding-offer.json"
+      ]
+    },
+    {
+      "publicId": "sanity/8a67ab066b51d8b701822b217d0b9878a1e61c5f",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/8a67ab066b51d8b701822b217d0b9878a1e61c5f-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novia sonriendo en su vestido bajo un arco",
+      "altEn": "Bride smiling in her gown under an archway",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/92799e6e69884d16a949364bdefa3afd9694c85b",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/92799e6e69884d16a949364bdefa3afd9694c85b-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios con sus padrinos y damas en el jardín",
+      "altEn": "Bride and groom with their wedding party in the garden",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/96b8e07cb4b5238ce8a73eec562132b66cfa431e",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/96b8e07cb4b5238ce8a73eec562132b66cfa431e-4000x6000.jpg",
+      "width": 1707,
+      "height": 2560,
+      "altEs": "Oscar con su cámara frente al rostro",
+      "altEn": "Oscar holding his camera up to his face",
+      "usedIn": [
+        "site.json"
+      ]
+    },
+    {
+      "publicId": "sanity/991ee9f6d176a9bb09fac74ff1fc537107a6d483",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/991ee9f6d176a9bb09fac74ff1fc537107a6d483-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Ceremonia en la iglesia vista desde el pasillo",
+      "altEn": "Church ceremony seen from the aisle",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/9fefb16d5a6a9355241f019746bbff7a6a8a782f",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/9fefb16d5a6a9355241f019746bbff7a6a8a782f-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novio sonriendo a la novia en el altar",
+      "altEn": "Groom smiling at the bride at the altar",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/a0fa5f369d2cefc4e8a666c9173d97527f0b54a3",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/a0fa5f369d2cefc4e8a666c9173d97527f0b54a3-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Argollas sobre el itinerario de la boda",
+      "altEn": "Wedding rings resting on the wedding-day timeline",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/a9a7f2fb6a8868b3e57c14900ac4c31a4df39f52",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/a9a7f2fb6a8868b3e57c14900ac4c31a4df39f52-1365x2048.jpg",
+      "width": 1365,
+      "height": 2048,
+      "altEs": "Retrato de una novia junto a la ventana, en blanco y negro",
+      "altEn": "Black and white portrait of a bride by the window",
+      "usedIn": [
+        "home.json"
+      ]
+    },
+    {
+      "publicId": "sanity/ab4f08042c7935ea7659431a58595e2ac4390c1d",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/ab4f08042c7935ea7659431a58595e2ac4390c1d-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios sonriendo dentro del auto, en blanco y negro",
+      "altEn": "Bride and groom smiling in the car, black and white",
+      "usedIn": [
+        "campaigns/engagement-giveaway.json",
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/aeff4cb1492cf92bb6db535ee504d0baa1fb25d5",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/aeff4cb1492cf92bb6db535ee504d0baa1fb25d5-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Amiga de la novia acomodándole el velo junto a la ventana",
+      "altEn": "Bridesmaid adjusting the bride's veil by the window",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/b323c7dff0addf6fb2bd469157e306c141c6600f",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/b323c7dff0addf6fb2bd469157e306c141c6600f-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios tomados de la mano al atardecer",
+      "altEn": "Bride and groom holding hands at sunset",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/b627246cda5f9d0742a673d8defbda1474581af4",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/b627246cda5f9d0742a673d8defbda1474581af4-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios abrazados en la pista bajo un reflector, en blanco y negro",
+      "altEn": "Bride and groom embracing on the dance floor under a spotlight, black and white",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/c00eac56dc0562ddf7400a587c2e00e4681bc5a1",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/c00eac56dc0562ddf7400a587c2e00e4681bc5a1-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios con sus damas y padrinos en el jardín",
+      "altEn": "Bride and groom with their wedding party in the garden",
+      "usedIn": [
+        "home.json",
+        "wedding-offer.json"
+      ]
+    },
+    {
+      "publicId": "sanity/c36595305a7777057ef78532c03a298408be3699",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/c36595305a7777057ef78532c03a298408be3699-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Mano de la novia sobre el boutonnière del novio",
+      "altEn": "The bride's hand on the groom's boutonniere",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/c3a2451dd84da24fcbff44db7cfbce82579ce12e",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/c3a2451dd84da24fcbff44db7cfbce82579ce12e-6240x4160.jpg",
+      "width": 2560,
+      "height": 1707,
+      "altEs": "Novios caminando de la mano en el jardín",
+      "altEn": "Bride and groom walking hand in hand in the garden",
+      "usedIn": [
+        "campaigns/engagement-giveaway.json",
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/c909b71c1ff3ef3ad6b19eb5abc79626ae28a2a6",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/c909b71c1ff3ef3ad6b19eb5abc79626ae28a2a6-1365x2048.jpg",
+      "width": 1365,
+      "height": 2048,
+      "altEs": "Novio ajustándose las mancuernillas, en blanco y negro",
+      "altEn": "Groom adjusting his cufflinks, black and white",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/c981ecc377498c0aef81c004f44df36a3928ead6",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/c981ecc377498c0aef81c004f44df36a3928ead6-2048x1366.jpg",
+      "width": 2048,
+      "height": 1366,
+      "altEs": "Papás de la novia besándola en las mejillas",
+      "altEn": "The bride's parents kissing her on the cheeks",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/cf25be71eee9e0d82d01e22cd3686f9c582eafac",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/cf25be71eee9e0d82d01e22cd3686f9c582eafac-5658x3773.jpg",
+      "width": 2560,
+      "height": 1707,
+      "altEs": "Novios besándose al salir de la iglesia entre sus invitados",
+      "altEn": "Bride and groom kissing as they walk out of the church among their guests",
+      "usedIn": [
+        "home.json",
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/d4e7c68015a82992d4a7e055f1f8db65d39295e8",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/d4e7c68015a82992d4a7e055f1f8db65d39295e8-1365x2048.jpg",
+      "width": 1365,
+      "height": 2048,
+      "altEs": "Pareja tomada de la mano mostrando el anillo de compromiso",
+      "altEn": "Couple holding hands, showing the engagement ring",
+      "usedIn": [
+        "campaigns/sesion-concepto.json",
+        "home.json"
+      ]
+    },
+    {
+      "publicId": "sanity/db8eac4308f94c33623370a3b6a3784da0bd7aca",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/db8eac4308f94c33623370a3b6a3784da0bd7aca-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios bailando entre chispas, en blanco y negro",
+      "altEn": "Bride and groom dancing among sparklers, black and white",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/e997aee16c8a87c5641d3fbd7f6f5770883d884f",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/e997aee16c8a87c5641d3fbd7f6f5770883d884f-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novia con las manos juntas, reflejada en un espejo redondo",
+      "altEn": "Bride with her hands together, reflected in a round mirror",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/ee89dc4fcf2f990b1963392db2ef933f60476d37",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/ee89dc4fcf2f990b1963392db2ef933f60476d37-1365x2048.jpg",
+      "width": 1365,
+      "height": 2048,
+      "altEs": "Novios besándose junto a un árbol",
+      "altEn": "Bride and groom kissing beside a tree",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    },
+    {
+      "publicId": "sanity/f77c297bb8f3d24627b33fa7f69dec7a4aa5c603",
+      "source": "https://cdn.sanity.io/images/qmeztasz/production/f77c297bb8f3d24627b33fa7f69dec7a4aa5c603-2048x1365.jpg",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "La mamá de la novia tomándola de las manos antes de la boda",
+      "altEn": "The bride's mother holding her hands before the wedding",
+      "usedIn": [
+        "portfolio.json"
+      ]
+    }
+  ]
+}

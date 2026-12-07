@@ -2,14 +2,14 @@
   "$comment": "Wedding collections and extras WITHOUT prices. Real prices live only in the production DB (packages table, session 3) and are edited in /admin. Until then the page shows 'Inversión a consultar'.",
   "hero": {
     "mobile": {
-      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/7b8aa89dbdf48b714d7ef4f18b0ff77f92fcc151-1365x2048.jpg",
+      "cloudinaryId": "sanity/7b8aa89dbdf48b714d7ef4f18b0ff77f92fcc151",
       "width": 1365,
       "height": 2048,
       "altEs": "Primer baile bajo luces colgantes",
       "altEn": "First dance under hanging lights"
     },
     "desktop": {
-      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/0b9a06ae684cf1533efefac01b66f74612356579-2048x1365.jpg",
+      "cloudinaryId": "sanity/0b9a06ae684cf1533efefac01b66f74612356579",
       "width": 2048,
       "height": 1365,
       "altEs": "Novios besándose frente a una puerta de herrería",
@@ -18,21 +18,21 @@
   },
   "strip": [
     {
-      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/c00eac56dc0562ddf7400a587c2e00e4681bc5a1-2048x1365.jpg",
+      "cloudinaryId": "sanity/c00eac56dc0562ddf7400a587c2e00e4681bc5a1",
       "width": 2048,
       "height": 1365,
       "altEs": "Novios con sus damas y padrinos en el jardín",
       "altEn": "Bride and groom with their wedding party in the garden"
     },
     {
-      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/84612ecf9b72c30bb6dc43cfea09702477b30d19-1366x2048.jpg",
+      "cloudinaryId": "sanity/84612ecf9b72c30bb6dc43cfea09702477b30d19",
       "width": 1366,
       "height": 2048,
       "altEs": "Novios besándose, él de saco blanco",
       "altEn": "Bride and groom kissing, he is wearing a white jacket"
     },
     {
-      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/80a08cad7c9b61c92ce7d6163314085eb0521a18-1365x2048.jpg",
+      "cloudinaryId": "sanity/80a08cad7c9b61c92ce7d6163314085eb0521a18",
       "width": 1365,
       "height": 2048,
       "altEs": "Novia sonriendo a la cámara abrazada del novio",
