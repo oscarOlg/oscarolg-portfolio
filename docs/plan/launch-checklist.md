@@ -65,8 +65,6 @@ notice). Status as of 2026-12-07. Tick items as they're done.
 5. **Tracking** (session 4): Meta Pixel + GA4 scripts on the new site, Conversions API in
    `submitLead` (`after()`), events verified (PageView, Lead on giveaway submit, Contact on WhatsApp clicks).
 6. **Prices** entered in `/admin/paquetes` (production DB). Until then `/bodas` shows "Inversión a consultar".
-7. **Database up to date:** run GitHub Actions → "Database (migrate + seed)" on `main` after the merge
-   (applies migration 0001 `locations` and seeds the 23 places). Run it before the new app's first deploy.
 
 ## Not blocking (can follow the launch)
 
