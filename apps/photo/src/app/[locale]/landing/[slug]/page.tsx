@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { Photo } from "@/components/Photo";
 import { LeadForm } from "@/components/landing/LeadForm";
 import { StickyCta } from "@/components/landing/StickyCta";
+import { TrackViewContent } from "@/components/tracking/TrackViewContent";
 import { getPathname, Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getCampaign, getCampaignSlugs } from "@/lib/campaigns";
@@ -136,7 +137,7 @@ export default async function CampaignLanding({ params }: Props) {
             <h2 id={`${FORM_ID}-title`} className="font-serif text-3xl">{copy.formTitle}</h2>
             <p className="mt-3 text-muted">{copy.formIntro}</p>
             <div className="mt-8">
-              <LeadForm source={campaign.slug} coreFields={campaign.coreFields} required={campaign.required} fields={campaign.fields} />
+              <LeadForm source={campaign.slug} campaignType={campaign.type} coreFields={campaign.coreFields} required={campaign.required} fields={campaign.fields} />
             </div>
           </div>
         </section>
@@ -183,6 +184,7 @@ export default async function CampaignLanding({ params }: Props) {
       </footer>
 
       <StickyCta label={cta} heroId={HERO_ID} formId={FORM_ID} />
+      <TrackViewContent name={campaign.slug} />
     </>
   );
 }

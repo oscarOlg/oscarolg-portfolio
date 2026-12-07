@@ -58,8 +58,17 @@ notice). Status as of 2026-12-07. Tick items as they're done.
 3b. **Cloudinary account** (Oscar, free plan, no card): needed for photo uploads in /admin.
 4. **Privacy notice text** (session 6) on `/aviso-de-privacidad`. The giveaway forms collect personal
    data (LFPDPPP), so the placeholder shouldn't go live.
-5. **Tracking** (session 4): Meta Pixel + GA4 scripts on the new site, Conversions API in
-   `submitLead` (`after()`), events verified (PageView, Lead on giveaway submit, Contact on WhatsApp clicks).
+5. **Tracking** (built by session 2, verified by session 4 + Oscar; spec
+   `docs/marketing/tracking-plan.md` on `claude/04-marketing`):
+   - Vercel env: `NEXT_PUBLIC_FB_PIXEL_ID`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` (public IDs, same names as
+     the old site), `META_CAPI_ACCESS_TOKEN` (secret: Oscar pastes it into Vercel himself).
+     For preview verification only: `META_TEST_EVENT_CODE`, and `TRACKING_PREVIEW=on` (or open the preview
+     with `?debug_tracking=1`). Scripts load in Production only otherwise, and never on `/admin`.
+   - Browser: PageView (every page), ViewContent (landings, `/bodas`), Lead (giveaway stored, shares
+     `eventId` with the server), Contact (WhatsApp buttons). No personal data.
+   - Server: CAPI `Lead` via `sendMetaLeadEvent()` (`src/lib/tracking/meta-capi.ts`), called by session 3's
+     `submitLead` inside `after()`.
+   - Verified on the preview (PageView, ViewContent, Lead deduplicated Browser + Server, Contact) before the switch.
 6. **Prices** entered in `/admin/paquetes` (production DB). Until then `/bodas` shows "Inversión a consultar".
 7. **Database up to date:** after the merge, GitHub → Actions → **Database (migrate + seed)** → Run
    workflow, with "Branch with the database code" = `main` (the default once session 3's branch is
