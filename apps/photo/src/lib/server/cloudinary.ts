@@ -1,5 +1,7 @@
 import "server-only";
-import { createHash } from "node:crypto";
+import { signParams } from "@/lib/cloudinary-sign";
+
+export { signParams };
 
 // Cloudinary signed uploads (ADR 0002/0008). The API secret never leaves the server: we sign a
 // short list of upload parameters, and the browser sends the file straight to Cloudinary with
@@ -18,19 +20,6 @@ function config() {
   const apiSecret = process.env.CLOUDINARY_API_SECRET;
   if (!cloudName || !apiKey || !apiSecret) throw new CloudinaryNotConfiguredError();
   return { cloudName, apiKey, apiSecret };
-}
-
-/**
- * Cloudinary's signature: parameters sorted by name, joined as `a=1&b=2`, the API secret appended,
- * then SHA-1. `file`, `cloud_name`, `resource_type` and `api_key` are never signed.
- */
-export function signParams(params: Record<string, string | number>, apiSecret: string): string {
-  const toSign = Object.keys(params)
-    .filter((k) => !["file", "cloud_name", "resource_type", "api_key"].includes(k) && params[k] !== "")
-    .sort()
-    .map((k) => `${k}=${params[k]}`)
-    .join("&");
-  return createHash("sha1").update(toSign + apiSecret).digest("hex");
 }
 
 export type SignedUpload = { url: string; fields: Record<string, string> };

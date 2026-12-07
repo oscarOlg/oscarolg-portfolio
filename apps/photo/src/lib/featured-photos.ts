@@ -9,7 +9,8 @@ import portfolio from "@/content/portfolio.json";
 import offer from "@/content/wedding-offer.json";
 import type { Photo } from "./photos";
 
-const FIXTURES: Record<PhotoSlot, Photo[]> = {
+/** Each slot's built-in photos (also used by scripts/import-sanity.ts to fill empty slots). */
+export const SLOT_FIXTURES: Record<PhotoSlot, Photo[]> = {
   "home-hero-mobile": [home.hero.mobile],
   "home-hero-desktop": [home.hero.desktop],
   "home-gallery": home.gallery,
@@ -29,5 +30,5 @@ export async function getSlotPhotos(slot: PhotoSlot): Promise<Photo[]> {
       console.error("[photos] database read failed, using fixtures", { slot, name: (error as Error)?.name });
     }
   }
-  return FIXTURES[slot];
+  return SLOT_FIXTURES[slot];
 }

@@ -5,9 +5,9 @@
   "email": "oscar.olg.photo@gmail.com",
   "oscarPhotos": [
     {
-      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/96b8e07cb4b5238ce8a73eec562132b66cfa431e-4000x6000.jpg",
-      "width": 4000,
-      "height": 6000,
+      "cloudinaryId": "sanity/96b8e07cb4b5238ce8a73eec562132b66cfa431e",
+      "width": 1707,
+      "height": 2560,
       "altEs": "Oscar con su cámara frente al rostro",
       "altEn": "Oscar holding his camera up to his face"
     }

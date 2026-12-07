@@ -7,7 +7,7 @@
   "endsAt": null,
   "images": {
     "hero": {
-      "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/55a9cb9332f00eae43c37356bdd85ed2fa34d54b-2048x1365.jpg",
+      "cloudinaryId": "sanity/55a9cb9332f00eae43c37356bdd85ed2fa34d54b",
       "width": 2048,
       "height": 1365,
       "altEs": "Pareja riendo durante su sesión, ella vestida de blanco",
@@ -15,21 +15,21 @@
     },
     "gallery": [
       {
-        "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/d4e7c68015a82992d4a7e055f1f8db65d39295e8-1365x2048.jpg",
+        "cloudinaryId": "sanity/d4e7c68015a82992d4a7e055f1f8db65d39295e8",
         "width": 1365,
         "height": 2048,
         "altEs": "Pareja tomada de la mano mostrando el anillo de compromiso",
         "altEn": "Couple holding hands, showing the engagement ring"
       },
       {
-        "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/56276d4ead77c6bf1a56ba8a5a1282f2cf306581-1365x2048.jpg",
+        "cloudinaryId": "sanity/56276d4ead77c6bf1a56ba8a5a1282f2cf306581",
         "width": 1365,
         "height": 2048,
         "altEs": "Pareja sonriendo frente a frente",
         "altEn": "Couple smiling face to face"
       },
       {
-        "cloudinaryId": "https://cdn.sanity.io/images/qmeztasz/production/0b9a06ae684cf1533efefac01b66f74612356579-2048x1365.jpg",
+        "cloudinaryId": "sanity/0b9a06ae684cf1533efefac01b66f74612356579",
         "width": 2048,
         "height": 1365,
         "altEs": "Pareja besándose frente a una puerta de herrería",

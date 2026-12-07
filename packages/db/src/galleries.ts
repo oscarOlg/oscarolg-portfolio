@@ -158,3 +158,14 @@ export async function listAllPhotos(db: Db): Promise<(Photo & { galleryTitle: st
     .orderBy(desc(galleries.createdAt), asc(photos.position));
   return rows.map((r) => ({ ...r.photo, galleryTitle: r.galleryTitle }));
 }
+
+export async function getPhotoByCloudinaryId(db: Db, cloudinaryId: string): Promise<Photo | null> {
+  const [row] = await db.select().from(photos).where(eq(photos.cloudinaryId, cloudinaryId)).limit(1);
+  return row ?? null;
+}
+
+/** The gallery with this slug, created (unpublished) if it doesn't exist yet. */
+export async function ensureGallery(db: Db, values: NewGalleryInput): Promise<Gallery> {
+  const [existing] = await db.select().from(galleries).where(eq(galleries.slug, values.slug)).limit(1);
+  return existing ?? createGallery(db, values);
+}

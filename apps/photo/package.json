@@ -11,7 +11,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "admin:hash-password": "node scripts/hash-password.ts",
-    "db:seed": "tsx --tsconfig tsconfig.json scripts/seed.ts"
+    "db:seed": "tsx --tsconfig tsconfig.json scripts/seed.ts",
+    "db:import-sanity": "tsx --tsconfig tsconfig.json scripts/import-sanity.ts"
   },
   "dependencies": {
     "@fontsource/lato": "5.3.0",
