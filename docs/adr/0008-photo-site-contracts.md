@@ -41,6 +41,10 @@ export default function cloudinaryLoader({ src, width, quality }: { src: string;
   passes 75, the loader treats 75 as "auto" (`q_auto`).
 - Hero images use `priority`. Everything else is lazy (default).
 - **Upload rules (session 3):** signed direct upload from `/admin`; the upload preset limits the long
+  *Amended (session 3, 2026-12-07):* there is no upload preset. The admin shrinks each photo in the
+  browser to 2560 px (long edge) and re-encodes it as JPEG, which drops EXIF/GPS, then uploads it
+  with a server-signed request (`apps/photo/src/lib/server/cloudinary.ts`). This also keeps files under
+  the free plan's 10 MB / 25 MP limits. The folder stays `<type>/<slug>/`.
   edge to 2560 px and strips EXIF location. Folder: `<type>/<slug>/` (e.g. `wedding/ana-luis/`).
 - Env: `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` (public). Upload keys are server-only (session 3).
 - Until Cloudinary is set up, session 2 uses a local fixture loader with the same signature.

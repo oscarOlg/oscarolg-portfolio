@@ -21,8 +21,15 @@ In `apps/photo/.env.local` locally, in Vercel → Settings → Environment Varia
 1. Edit `src/schema.ts`.
 2. `pnpm --filter @oscarolg/db db:generate`. This writes a new SQL file in `migrations/`. Read it.
 3. `pnpm --filter @oscarolg/db test`. Tests apply all migrations to a fresh in-memory Postgres.
-4. Apply to Neon: test on a Neon branch first, then run
-   `DATABASE_URL_UNPOOLED=… pnpm --filter @oscarolg/db db:migrate` against production.
+4. Apply to Neon: GitHub → Actions → **Database (migrate + seed)** → Run workflow
+   (`.github/workflows/db-setup.yml`). It uses the `DATABASE_URL_UNPOOLED` repository secret, skips
+   migrations already applied, and its optional seed never overwrites existing rows. For risky
+   changes, test on a Neon branch first.
+
+## Production
+Neon project `oscarolg-photo` (AWS US East 1, Postgres 18), database `neondb`, default branch
+`production`. Set up on 2026-12-07 with the workflow above (migrations + starter campaigns and
+wedding packages without prices).
 
 Never edit a migration that has already run in production. Add a new one instead.
 
