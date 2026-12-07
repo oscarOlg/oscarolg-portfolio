@@ -53,7 +53,8 @@
     "home": "Inicio",
     "menu": "Menú",
     "weddings": "Bodas",
-    "portfolio": "Portafolio"
+    "portfolio": "Portafolio",
+    "locations": "Locaciones"
   },
   "home": {
     "metaTitle": "Fotógrafo de bodas en Ciudad Juárez y El Paso",
@@ -185,5 +186,30 @@
     "closingBody": "Cuéntenme la fecha y el lugar, y les confirmo mi disponibilidad.",
     "cta": "Consultar disponibilidad",
     "collections": "Ver colecciones"
+  },
+  "locations": {
+    "metaTitle": "Lugares para sesión de fotos en Ciudad Juárez",
+    "metaDescription": "Los lugares donde más me gusta fotografiar en Ciudad Juárez: parques, arquitectura, cafés, quintas y las dunas de Samalayuca. Marquen sus favoritos.",
+    "title": "Lugares para sesión de fotos en Ciudad Juárez",
+    "intro": "Los lugares donde más me gusta fotografiar. Marquen con ♡ sus favoritos y mándenmelos por WhatsApp.",
+    "jump": "Ir a la categoría",
+    "directions": "Cómo llegar",
+    "free": "Gratis",
+    "paid": "Con costo o permiso",
+    "bestTime": {
+      "morning": "Mejor en la mañana",
+      "midday": "Cualquier hora del día",
+      "sunset": "Mejor al atardecer",
+      "any": "Cualquier hora"
+    },
+    "fav": "Agregar {name} a favoritas",
+    "unfav": "Quitar {name} de favoritas",
+    "favCount": "{count, plural, one {# favorita} other {# favoritas}}",
+    "favSend": "Enviar por WhatsApp",
+    "favIntro": "¡Hola, Oscar! Estas son las locaciones que nos gustan:",
+    "costNote": "“Con costo o permiso” quiere decir que el lugar puede cobrar entrada o pedir permiso para fotos. Lo confirmamos juntos antes de la sesión.",
+    "ctaTitle": "¿Ya tienen su lugar favorito?",
+    "ctaBody": "Cuéntenme qué tipo de sesión les gustaría y lo planeamos juntos.",
+    "cta": "Agendar su sesión"
   }
 }

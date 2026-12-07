@@ -53,7 +53,8 @@
     "home": "Home",
     "menu": "Menu",
     "weddings": "Weddings",
-    "portfolio": "Portfolio"
+    "portfolio": "Portfolio",
+    "locations": "Locations"
   },
   "home": {
     "metaTitle": "Wedding photographer in El Paso and Ciudad Juárez",
@@ -185,5 +186,30 @@
     "closingBody": "Tell me your date and venue, and I'll confirm my availability.",
     "cta": "Check my availability",
     "collections": "See collections"
+  },
+  "locations": {
+    "metaTitle": "Photo session locations in Ciudad Juárez",
+    "metaDescription": "My favorite places to photograph in Ciudad Juárez: parks, architecture, cafés, private venues and the Samalayuca dunes. Save your favorites.",
+    "title": "Photo session locations in Ciudad Juárez",
+    "intro": "The places I love photographing most. Tap ♡ on your favorites and send them to me on WhatsApp.",
+    "jump": "Jump to category",
+    "directions": "Get directions",
+    "free": "Free",
+    "paid": "Fee or permit",
+    "bestTime": {
+      "morning": "Best in the morning",
+      "midday": "Any time of day",
+      "sunset": "Best at sunset",
+      "any": "Any time"
+    },
+    "fav": "Add {name} to favorites",
+    "unfav": "Remove {name} from favorites",
+    "favCount": "{count, plural, one {# favorite} other {# favorites}}",
+    "favSend": "Send on WhatsApp",
+    "favIntro": "Hi Oscar! These are the locations we like:",
+    "costNote": "“Fee or permit” means the place may charge entry or ask for a photo permit. We'll confirm it together before the session.",
+    "ctaTitle": "Found your favorite spot?",
+    "ctaBody": "Tell me what kind of session you'd like and we'll plan it together.",
+    "cta": "Book your session"
   }
 }

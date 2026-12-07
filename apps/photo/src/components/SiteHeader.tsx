@@ -18,6 +18,7 @@ export async function SiteHeader({ locale, languageHref, overlay = false }: { lo
   const links = [
     { href: "/portafolio", label: t("portfolio") },
     { href: "/bodas", label: t("weddings") },
+    { href: "/locaciones", label: t("locations") },
     { href: "/contacto", label: t("contact") },
   ] as const;
 
