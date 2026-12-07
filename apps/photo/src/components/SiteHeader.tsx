@@ -19,6 +19,7 @@ export async function SiteHeader({ locale, languageHref, overlay = false }: { lo
     { href: "/portafolio", label: t("portfolio") },
     { href: "/bodas", label: t("weddings") },
     { href: "/locaciones", label: t("locations") },
+    { href: "/sobre-mi", label: t("about") },
     { href: "/contacto", label: t("contact") },
   ] as const;
 
@@ -36,7 +37,7 @@ export async function SiteHeader({ locale, languageHref, overlay = false }: { lo
         </Link>
         <div className="flex items-center gap-1">
           {/* Desktop: links inline. */}
-          <nav aria-label={t("menu")} className="hidden items-center gap-2 md:flex">
+          <nav aria-label={t("menu")} className="hidden items-center gap-1 lg:flex">
             {links.map((l) => (
               <Link key={l.href} href={l.href} className={link}>
                 {l.label}
@@ -47,7 +48,7 @@ export async function SiteHeader({ locale, languageHref, overlay = false }: { lo
             {site("switchLanguage")}
           </Link>
           {/* Phones: a <details> menu, works without JavaScript. */}
-          <details className="group relative md:hidden">
+          <details className="group relative lg:hidden">
             <summary className={`${link} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>{t("menu")}</summary>
             <nav
               aria-label={t("menu")}

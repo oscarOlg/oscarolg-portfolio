@@ -73,6 +73,7 @@ function FavouritesBar({ names }: { names: Record<string, string> }) {
   const text = `${t("favIntro")}\n${favourites.map((s) => `• ${names[s]}`).join("\n")}`;
   return (
     <div
+      data-hide-floating-cta=""
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 pt-3 backdrop-blur"
       style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
     >

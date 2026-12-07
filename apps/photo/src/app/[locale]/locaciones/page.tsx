@@ -2,6 +2,8 @@ import { buttonClasses } from "@oscarolg/ui";
 import type { Metadata } from "next";
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { FloatingCta, HIDE_FLOATING_CTA } from "@/components/cta/FloatingCta";
+import { WhatsAppCta } from "@/components/cta/WhatsAppCta";
 import { JsonLd } from "@/components/JsonLd";
 import { FavouriteButton, FavouritesProvider } from "@/components/locations/Favourites";
 import { Photo } from "@/components/Photo";
@@ -11,6 +13,7 @@ import { Testimonial } from "@/components/Testimonial";
 import { Link } from "@/i18n/navigation";
 import { getCampaign } from "@/lib/campaigns";
 import { getLocationCategories, type PhotoLocation } from "@/lib/locations";
+import { whatsappHref } from "@/lib/whatsapp-cta";
 import { alternatesFor, SITE_URL } from "@/lib/seo";
 import { getFeaturedTestimonial } from "@/lib/testimonials";
 
@@ -92,7 +95,7 @@ export default async function LocationsPage({ params }: Props) {
             </section>
           )}
 
-          <section className="mx-auto max-w-3xl px-4 pb-10 text-center">
+          <section className="mx-auto max-w-3xl px-4 pb-10 text-center" {...HIDE_FLOATING_CTA}>
             <h2 className="font-serif text-3xl md:text-4xl">{campaign ? campaign.copy.title : t("ctaTitle")}</h2>
             <p className="mt-3 text-lg text-muted">{campaign ? (campaign.copy.prize ?? campaign.copy.intro) : t("ctaBody")}</p>
             {campaign ? (
@@ -100,14 +103,15 @@ export default async function LocationsPage({ params }: Props) {
                 {campaign.copy.cta}
               </Link>
             ) : (
-              <Link href="/contacto" className={buttonClasses("primary", "mt-6")}>
+              <WhatsAppCta href={whatsappHref("general", locale)} page="locaciones-closing" className={buttonClasses("primary", "mt-6")}>
                 {t("cta")}
-              </Link>
+              </WhatsAppCta>
             )}
           </section>
         </main>
       </FavouritesProvider>
       <SiteFooter />
+      <FloatingCta href={whatsappHref("general", locale)} page="locaciones-floating" label={t("cta")} />
     </>
   );
 }

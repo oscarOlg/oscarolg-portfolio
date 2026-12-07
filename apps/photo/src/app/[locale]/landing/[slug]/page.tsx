@@ -146,7 +146,7 @@ export default async function CampaignLanding({ params }: Props) {
         )}
 
         <section className="mx-auto grid max-w-5xl items-center gap-8 px-4 pb-16 sm:grid-cols-2">
-          <Photo photo={site.oscarPhoto} locale={locale} sizes="(min-width: 640px) 50vw, 100vw" className="aspect-[4/5] w-full object-cover" />
+          <Photo photo={site.oscarPhotos[0]!} locale={locale} sizes="(min-width: 640px) 50vw, 100vw" className="aspect-[4/5] w-full object-cover" />
           <div>
             <h2 className="font-serif text-3xl">{copy.aboutTitle}</h2>
             {copy.about.map((p, i) => (

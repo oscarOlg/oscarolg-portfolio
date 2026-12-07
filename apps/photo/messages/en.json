@@ -54,7 +54,8 @@
     "menu": "Menu",
     "weddings": "Weddings",
     "portfolio": "Portfolio",
-    "locations": "Locations"
+    "locations": "Locations",
+    "about": "About"
   },
   "home": {
     "metaTitle": "Wedding photographer in El Paso and Ciudad Juárez",
@@ -63,7 +64,6 @@
     "titleB": "Remember it in style.",
     "subtitle": "Wedding photography in El Paso and Ciudad Juárez. Real moments, no stiff posing, while you enjoy your day.",
     "cta": "Check my availability",
-    "whatsapp": "Message me on WhatsApp",
     "galleryTitle": "Real moments",
     "galleryIntro": "Weddings told the way they were lived.",
     "approachTitle": "You enjoy your wedding. I take care of the photos.",
@@ -92,17 +92,22 @@
     ],
     "closingTitle": "Let's talk about your wedding",
     "closingBody": "Tell me your date and venue, and I'll confirm my availability.",
-    "approachCta": "See the collections"
+    "approachCta": "See the collections",
+    "portfolioLink": "See the portfolio"
   },
   "contact": {
     "metaTitle": "Contact",
-    "metaDescription": "Check availability for your wedding in El Paso or Ciudad Juárez. WhatsApp opens with your message ready to send.",
+    "metaDescription": "Check availability for your wedding in Ciudad Juárez on WhatsApp. I reply personally.",
     "title": "Check availability for your wedding",
-    "intro": "Share your wedding details and WhatsApp will open with your message ready to go. I'll reply in the same chat.",
-    "message": "What matters most to you in your photos?",
-    "messagePlaceholder": "For example: natural photos, no forced poses, capturing family…",
-    "direct": "Prefer to message directly?",
-    "directCta": "Open WhatsApp"
+    "intro": "Message me on WhatsApp with your wedding date and venue. I'll reply personally in the same chat.",
+    "cta": "Check my availability",
+    "nextTitle": "What happens next",
+    "next": [
+      "I confirm whether your date is available.",
+      "We have a short video call about your day and what matters most to you.",
+      "I send you a clear proposal with pricing and next steps."
+    ],
+    "elsewhere": "You can also find me on Instagram and Facebook."
   },
   "footer": {
     "followUs": "Follow along",
@@ -139,7 +144,6 @@
     "engagementExtra": "Engagement session available as an extra",
     "customTitle": "Need something different?",
     "customBody": "I also photograph civil and intimate weddings. Tell me your idea and we'll build a collection that fits.",
-    "customCta": "Message me on WhatsApp",
     "extrasTitle": "Extras",
     "extrasIntro": "Add them to any collection.",
     "faqTitle": "Questions couples ask",
@@ -210,6 +214,35 @@
     "costNote": "“Fee or permit” means the place may charge entry or ask for a photo permit. We'll confirm it together before the session.",
     "ctaTitle": "Found your favorite spot?",
     "ctaBody": "Tell me what kind of session you'd like and we'll plan it together.",
-    "cta": "Book your session"
+    "cta": "Check my availability"
+  },
+  "about": {
+    "metaTitle": "About",
+    "metaDescription": "I'm Oscar, a wedding photographer in Ciudad Juárez. Introverted, observant and obsessed with details.",
+    "title": "Hi, I'm Oscar.",
+    "subtitle": "Wedding photographer in Ciudad Juárez. Introverted, observant and obsessed with details.",
+    "story": [
+      "I studied Mechatronics Engineering and worked as a web developer. I always loved photography, and in 2021 I decided to take it seriously. Engineering left me with the attention to detail I bring to every image.",
+      "I'm an introvert by nature. The camera became my way to step out of my comfort zone, connect with people and learn their stories.",
+      "That's why I don't direct every second or force poses. I'd rather observe and keep things calm so you can live your day freely, while I document what matters.",
+      "I believe in photography that feels natural, elegant and deeply human: when you look at your photos again, you relive exactly what you felt."
+    ],
+    "howTitle": "How I work",
+    "how": [
+      {
+        "title": "I observe more than I direct",
+        "body": "I document what happens without interrupting. Your guests and your emotions are the story."
+      },
+      {
+        "title": "Gentle direction for portraits",
+        "body": "Simple prompts so you look natural, even if you've never posed for a camera."
+      },
+      {
+        "title": "Clarity from the start",
+        "body": "You know what your collection includes, how the day will go and how you'll get your photos. No surprises."
+      }
+    ],
+    "closingTitle": "I'd love to hear your story",
+    "cta": "Check my availability"
   }
 }

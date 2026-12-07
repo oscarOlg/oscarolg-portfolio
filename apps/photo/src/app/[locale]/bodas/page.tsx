@@ -3,19 +3,20 @@ import type { Metadata } from "next";
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArtDirectedHero } from "@/components/ArtDirectedHero";
+import { FloatingCta, HIDE_FLOATING_CTA } from "@/components/cta/FloatingCta";
+import { WhatsAppCta } from "@/components/cta/WhatsAppCta";
 import { JsonLd } from "@/components/JsonLd";
 import { Photo } from "@/components/Photo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Testimonial } from "@/components/Testimonial";
-import { Link } from "@/i18n/navigation";
+import { whatsappHref } from "@/lib/whatsapp-cta";
 import { alternatesFor } from "@/lib/seo";
 import { getFeaturedTestimonial } from "@/lib/testimonials";
 import { formatMxn, getWeddingOffer, type WeddingCollection } from "@/lib/wedding-offer";
 
 type Props = PageProps<"/[locale]/bodas">;
 
-const WHATSAPP = `https://wa.me/${(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "")}`;
 
 // Prices and collections are edited in /admin: re-read at most once a minute.
 export const revalidate = 60;
@@ -32,6 +33,7 @@ export default async function WeddingsPage({ params }: Props) {
   const [t, offer, testimonial] = await Promise.all([getTranslations("weddings"), getWeddingOffer(locale), getFeaturedTestimonial(locale)]);
   const expect = t.raw("expect") as { title: string; body: string }[];
   const faq = t.raw("faq") as { q: string; a: string }[];
+  const wa = whatsappHref("general", locale);
 
   return (
     <>
@@ -52,9 +54,9 @@ export default async function WeddingsPage({ params }: Props) {
             <div className="max-w-xl">
               <h1 className="font-serif text-4xl leading-tight md:text-5xl">{t("title")}</h1>
               <p className="mt-4 text-lg text-paper/90">{t("intro")}</p>
-              <Link href="/contacto" className={buttonClasses("accent", "mt-6 w-full sm:w-auto")}>
+              <WhatsAppCta href={wa} page="bodas-hero" className={buttonClasses("accent", "mt-6 w-full sm:w-auto")}>
                 {t("cta")}
-              </Link>
+              </WhatsAppCta>
             </div>
           </div>
         </section>
@@ -96,9 +98,9 @@ export default async function WeddingsPage({ params }: Props) {
                 <h3 className="font-serif text-2xl">{t("customTitle")}</h3>
                 <p className="mt-2 text-muted">{t("customBody")}</p>
               </div>
-              <a href={WHATSAPP} className={buttonClasses("secondary", "mt-4 w-full shrink-0 md:mt-0 md:w-auto")}>
-                {t("customCta")}
-              </a>
+              <WhatsAppCta href={wa} page="bodas-custom" className={buttonClasses("secondary", "mt-4 w-full shrink-0 md:mt-0 md:w-auto")}>
+                {t("cta")}
+              </WhatsAppCta>
             </div>
 
             <h3 className="mt-12 font-serif text-2xl">{t("extrasTitle")}</h3>
@@ -142,16 +144,17 @@ export default async function WeddingsPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="mx-auto max-w-3xl px-4 pb-16 text-center">
+        <section className="mx-auto max-w-3xl px-4 pb-16 text-center" {...HIDE_FLOATING_CTA}>
           <h2 className="font-serif text-3xl md:text-4xl">{t("closingTitle")}</h2>
           <p className="mt-3 text-lg text-muted">{t("closingBody")}</p>
-          <Link href="/contacto" className={buttonClasses("primary", "mt-6")}>
+          <WhatsAppCta href={wa} page="bodas-closing" className={buttonClasses("primary", "mt-6")}>
             {t("cta")}
-          </Link>
+          </WhatsAppCta>
         </section>
       </main>
 
       <SiteFooter />
+      <FloatingCta href={wa} page="bodas-floating" label={t("cta")} />
     </>
   );
 }
@@ -194,9 +197,13 @@ async function CollectionCard({ collection: c, locale }: { collection: WeddingCo
           <span className={c.engagementIncluded ? "font-bold" : "text-muted"}>{c.engagementIncluded ? t("engagementIncluded") : t("engagementExtra")}</span>
         </li>
       </ul>
-      <Link href="/contacto" className={buttonClasses(c.highlighted ? "primary" : "secondary", "mt-6 w-full")}>
+      <WhatsAppCta
+        href={whatsappHref("collection", locale, { collection: c.name })}
+        page={`bodas-coleccion-${c.slug}`}
+        className={buttonClasses(c.highlighted ? "primary" : "secondary", "mt-6 w-full")}
+      >
         {t("cta")}
-      </Link>
+      </WhatsAppCta>
     </article>
   );
 }

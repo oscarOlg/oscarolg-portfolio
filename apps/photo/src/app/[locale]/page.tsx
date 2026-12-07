@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArtDirectedHero } from "@/components/ArtDirectedHero";
+import { FloatingCta, HIDE_FLOATING_CTA } from "@/components/cta/FloatingCta";
+import { WhatsAppCta } from "@/components/cta/WhatsAppCta";
 import { JsonLd } from "@/components/JsonLd";
 import { Photo } from "@/components/Photo";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -12,6 +14,7 @@ import site from "@/content/site.json";
 import { Link } from "@/i18n/navigation";
 import { getCampaign } from "@/lib/campaigns";
 import { getSlotPhotos } from "@/lib/featured-photos";
+import { whatsappHref } from "@/lib/whatsapp-cta";
 import { alternatesFor, SITE_URL } from "@/lib/seo";
 import { getFeaturedTestimonial } from "@/lib/testimonials";
 
@@ -19,7 +22,6 @@ type Props = PageProps<"/[locale]">;
 
 /** The campaign promoted on the home page while it's active. */
 const FEATURED_CAMPAIGN = "engagement-giveaway";
-const WHATSAPP = `https://wa.me/${(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "")}`;
 
 export const revalidate = 60;
 
@@ -46,6 +48,7 @@ export default async function Home({ params }: Props) {
     getSlotPhotos("home-approach"),
   ]);
   const steps = t.raw("steps") as { title: string; body: string }[];
+  const wa = whatsappHref("general", locale);
 
   return (
     <>
@@ -79,12 +82,12 @@ export default async function Home({ params }: Props) {
               </h1>
               <p className="mt-4 text-lg text-paper/90">{t("subtitle")}</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Link href="/contacto" className={buttonClasses("accent")}>
+                <WhatsAppCta href={wa} page="home-hero" className={buttonClasses("accent")}>
                   {t("cta")}
+                </WhatsAppCta>
+                <Link href="/portafolio" className="inline-flex min-h-12 items-center justify-center px-2 font-bold text-paper underline underline-offset-4">
+                  {t("portfolioLink")}
                 </Link>
-                <a href={WHATSAPP} className="inline-flex min-h-12 items-center justify-center px-2 font-bold text-paper underline underline-offset-4">
-                  {t("whatsapp")}
-                </a>
               </div>
             </div>
           </div>
@@ -164,21 +167,19 @@ export default async function Home({ params }: Props) {
           </section>
         )}
 
-        <section className="mx-auto max-w-3xl px-4 pb-16 text-center">
+        <section className="mx-auto max-w-3xl px-4 pb-16 text-center" {...HIDE_FLOATING_CTA}>
           <h2 className="font-serif text-3xl md:text-4xl">{t("closingTitle")}</h2>
           <p className="mt-3 text-lg text-muted">{t("closingBody")}</p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/contacto" className={buttonClasses("primary")}>
+            <WhatsAppCta href={wa} page="home-closing" className={buttonClasses("primary")}>
               {t("cta")}
-            </Link>
-            <a href={WHATSAPP} className={buttonClasses("secondary")}>
-              {t("whatsapp")}
-            </a>
+            </WhatsAppCta>
           </div>
         </section>
       </main>
 
       <SiteFooter />
+      <FloatingCta href={wa} page="home-floating" label={t("cta")} />
     </>
   );
 }
