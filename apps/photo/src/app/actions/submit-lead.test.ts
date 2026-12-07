@@ -13,8 +13,19 @@ const state = vi.hoisted(() => ({
 }));
 
 vi.mock("server-only", () => ({}));
+const meta = vi.hoisted(() => ({ events: [] as Record<string, unknown>[], pending: [] as (() => unknown)[] }));
+vi.mock("next/server", () => ({ after: (fn: () => unknown) => meta.pending.push(fn) }));
+vi.mock("@/lib/tracking/meta-capi", () => ({
+  sendMetaLeadEvent: async (input: Record<string, unknown>) => {
+    meta.events.push(input);
+  },
+}));
+/** Runs what after() queued (Next does this once the response is sent). */
+async function flushAfter() {
+  while (meta.pending.length) await meta.pending.shift()!();
+}
 vi.mock("next/headers", () => ({
-  headers: async () => new Headers({ "x-forwarded-for": `${state.ip}, 10.0.0.1` }),
+  headers: async () => new Headers({ "x-forwarded-for": `${state.ip}, 10.0.0.1`, "user-agent": "TestBrowser/1.0" }),
   cookies: async () => ({ get: (name: string) => (name in state.cookies ? { value: state.cookies[name] } : undefined) }),
 }));
 vi.mock("@oscarolg/db", async (importOriginal) => {
@@ -49,6 +60,8 @@ beforeAll(async () => {
 });
 afterAll(async () => close());
 beforeEach(() => {
+  meta.events.length = 0;
+  meta.pending.length = 0;
   state.dbDown = false;
   state.ip = `203.0.113.${Math.floor(Math.random() * 250)}`;
   state.cookies = {};
@@ -179,6 +192,44 @@ describe("submitLead", () => {
     const text = result.ok ? new URL(result.whatsappUrl).searchParams.get("text") : "";
     expect(text).toContain("Queremos participar en el giveaway"); // fixture template, not the default
     expect(text).toContain("Todavía no"); // campaign answers kept
+  });
+
+  it("sends Meta's server-side Lead after the response, with the browser's eventId", async () => {
+    state.cookies = { _fbp: "fb.1.1.222" };
+    const eventId = randomUUID();
+    const result = await submitLead(null, giveawayEntry({ eventId, locale: "en" }));
+    expect(result.ok).toBe(true);
+    expect(meta.events).toHaveLength(0); // nothing before the response
+    await flushAfter();
+    expect(meta.events).toEqual([
+      expect.objectContaining({
+        eventId,
+        eventSourceUrl: "https://www.oscarolgphoto.com/en/landing/engagement-giveaway",
+        contentName: "engagement-giveaway",
+        contentCategory: "giveaway",
+        name: "Ana",
+        phone: "+526561234567",
+        ip: state.ip,
+        userAgent: "TestBrowser/1.0",
+        fbp: "fb.1.1.222",
+      }),
+    ]);
+  });
+
+  it("still tells Meta when the database is down, but not for bots or rate limits", async () => {
+    state.dbDown = true;
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    await submitLead(null, giveawayEntry({ "answers.hasPhotographer": "Todavía no", "answers.budget": "Aún no lo sabemos" }));
+    log.mockRestore();
+    await flushAfter();
+    expect(meta.events).toHaveLength(1);
+
+    state.dbDown = false;
+    meta.events.length = 0;
+    await submitLead(null, giveawayEntry({ website: "http://spam.example" }));
+    for (let i = 0; i < 6; i++) await submitLead(null, giveawayEntry());
+    await flushAfter();
+    expect(meta.events).toHaveLength(5); // honeypot: none; 6th entry was rate-limited
   });
 
   it("works for the general contact form", async () => {
