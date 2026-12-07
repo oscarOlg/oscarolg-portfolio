@@ -8,7 +8,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
   return (
     <>
       <header className="sticky top-0 z-10 border-b border-neutral-200 bg-white">
-        <nav className="mx-auto flex max-w-3xl items-center gap-1 px-4">
+        <nav className="mx-auto flex max-w-3xl items-center gap-1 overflow-x-auto whitespace-nowrap px-4">
           <Link href="/admin/leads" className="flex min-h-12 items-center px-2 font-medium">
             Leads
           </Link>
@@ -17,6 +17,12 @@ export default async function PanelLayout({ children }: { children: ReactNode })
           </Link>
           <Link href="/admin/galerias" className="flex min-h-12 items-center px-2 font-medium">
             Galerías
+          </Link>
+          <Link href="/admin/fotos-del-sitio" className="flex min-h-12 shrink-0 items-center px-2 font-medium">
+            Fotos del sitio
+          </Link>
+          <Link href="/admin/locaciones" className="flex min-h-12 shrink-0 items-center px-2 font-medium">
+            Locaciones
           </Link>
           <form action={logout} className="ml-auto">
             <button type="submit" className="min-h-12 px-2 text-sm text-neutral-600">

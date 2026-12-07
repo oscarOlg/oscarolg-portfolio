@@ -10,7 +10,10 @@ export function GalleryForm({ gallery: g }: { gallery: Gallery }) {
   const [state, action, pending] = useActionState(saveGallery, null);
   const errors = state?.errors ?? {};
   return (
-    <form action={action} className="flex flex-col gap-4">
+    // key: after a save the page re-renders with the saved row (new updatedAt), so the form is rebuilt
+    // with the saved values. Without it, React resets the fields to the values first loaded, and
+    // drop-downs would show (and could re-save) the old choice.
+    <form key={new Date(g.updatedAt).getTime()} action={action} className="flex flex-col gap-4">
       <input type="hidden" name="id" value={g.id} />
       <Field label="Título" error={errors.titleEs}>
         <input name="titleEs" defaultValue={g.titleEs} required className={input} />

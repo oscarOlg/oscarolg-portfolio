@@ -12,7 +12,10 @@ export function PackageForm({ pkg }: { pkg: Package }) {
   const isCollection = pkg.kind === "collection";
 
   return (
-    <form action={action} className="flex flex-col gap-5">
+    // key: after a save the page re-renders with the saved row (new updatedAt), so the form is rebuilt
+    // with the saved values. Without it, React resets the fields to the values first loaded, and
+    // drop-downs would show (and could re-save) the old choice.
+    <form key={new Date(pkg.updatedAt).getTime()} action={action} className="flex flex-col gap-5">
       <input type="hidden" name="id" value={pkg.id} />
 
       <Field label="Nombre (español)" error={errors.nameEs}>
