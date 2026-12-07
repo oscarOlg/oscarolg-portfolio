@@ -96,3 +96,9 @@ export async function countRateLimitHitsSince(db: Db, key: string, since: Date):
     .where(and(eq(rateLimitHits.key, key), gte(rateLimitHits.createdAt, since)));
   return row?.n ?? 0;
 }
+
+/** Permanently deletes a lead (test entries, or a couple asking to delete their data). */
+export async function deleteLead(db: Db, id: string): Promise<boolean> {
+  const rows = await db.delete(leads).where(eq(leads.id, id)).returning({ id: leads.id });
+  return rows.length > 0;
+}

@@ -6,6 +6,7 @@ import {
   countLeadsByStatus,
   countLeadsFromIpSince,
   countRateLimitHitsSince,
+  deleteLead,
   getLead,
   insertLead,
   listLeads,
@@ -118,6 +119,15 @@ describe("leads", () => {
 
     const offered = await listLeads(db, { status: "session_offered" });
     expect(offered.map((l) => l.id)).toContain(id);
+  });
+});
+
+describe("deleteLead", () => {
+  it("removes the lead for good", async () => {
+    const id = await insertLead(db, lead());
+    expect(await deleteLead(db, id)).toBe(true);
+    expect(await getLead(db, id)).toBeNull();
+    expect(await deleteLead(db, id)).toBe(false);
   });
 });
 

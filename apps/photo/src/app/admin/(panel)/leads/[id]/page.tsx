@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/auth/server";
 import { formatWeddingDate } from "@/lib/leads/whatsapp";
 import { saveLeadNotes, setLeadStatus } from "../actions";
 import { STATUS_LABELS, StatusBadge, formatDateTime } from "../status";
+import { DeleteLeadButton } from "./delete-lead-button";
 
 export const metadata: Metadata = { title: "Lead" };
 
@@ -114,6 +115,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
           </button>
         </form>
       </section>
+      <DeleteLeadButton id={lead.id} />
     </article>
   );
 }

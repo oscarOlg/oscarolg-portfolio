@@ -15,3 +15,8 @@ export async function isAdmin(): Promise<boolean> {
 export async function requireAdmin(): Promise<void> {
   if (!(await isAdmin())) redirect("/admin/login");
 }
+
+/** Both admin variables are set in the environment (otherwise /admin/login shows the setup helper). */
+export async function isAdminConfigured(): Promise<boolean> {
+  return Boolean(process.env.ADMIN_PASSWORD_HASH && process.env.AUTH_SECRET);
+}
