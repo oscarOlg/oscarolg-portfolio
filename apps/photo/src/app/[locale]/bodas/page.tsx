@@ -7,6 +7,7 @@ import { FloatingCta, HIDE_FLOATING_CTA } from "@/components/cta/FloatingCta";
 import { WhatsAppCta } from "@/components/cta/WhatsAppCta";
 import { JsonLd } from "@/components/JsonLd";
 import { Photo } from "@/components/Photo";
+import { TrackViewContent } from "@/components/tracking/TrackViewContent";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Testimonial } from "@/components/Testimonial";
@@ -155,6 +156,7 @@ export default async function WeddingsPage({ params }: Props) {
 
       <SiteFooter />
       <FloatingCta href={wa} page="bodas-floating" label={t("cta")} />
+      <TrackViewContent name="bodas" />
     </>
   );
 }

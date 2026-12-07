@@ -4,11 +4,14 @@ import { useLocale, useTranslations } from "next-intl";
 import { startTransition, useActionState, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { submitLead } from "@/app/actions/submit-lead";
 import { Link } from "@/i18n/navigation";
+import { trackLead } from "@/lib/analytics";
 import type { Campaign, CoreLeadField } from "@/lib/campaigns";
 import { UTM_FIELDS, type LeadErrorCode, type LeadResult } from "@/lib/leads/schema";
 
 type Props = Pick<Campaign, "coreFields" | "required" | "fields"> & {
   source: string;
+  /** Campaign type (e.g. "giveaway"), sent with the Lead event. */
+  campaignType?: string;
   /** Override a core field's label/placeholder for this form (e.g. the contact form's message question). */
   labels?: Partial<Record<CoreLeadField, { label?: string; placeholder?: string }>>;
 };
@@ -21,7 +24,7 @@ const inputClass =
   "focus-visible:border-accent-ink focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent-ink " +
   "aria-[invalid=true]:border-error";
 
-export function LeadForm({ source, coreFields, required, fields, labels = {} }: Props) {
+export function LeadForm({ source, campaignType = "campaign", coreFields, required, fields, labels = {} }: Props) {
   const t = useTranslations("form");
   const locale = useLocale();
   const formRef = useRef<HTMLFormElement>(null);
@@ -31,9 +34,15 @@ export function LeadForm({ source, coreFields, required, fields, labels = {} }: 
   // After a failed submit, move focus to the first field with an error.
   useEffect(() => {
     if (state && !state.ok) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"], [data-invalid="true"]')?.focus();
-    // TODO(session 4): fire the Pixel "Lead" event with state.eventId before leaving the page.
-    if (state?.ok) window.location.assign(state.whatsappUrl);
-  }, [state]);
+    if (state?.ok) {
+      // Browser Lead shares eventId with the server-side CAPI Lead (dedup). Give the Pixel/GA
+      // requests a moment to leave before the page changes to WhatsApp.
+      trackLead(state.eventId, source, campaignType);
+      const url = state.whatsappUrl;
+      const t = setTimeout(() => window.location.assign(url), 400);
+      return () => clearTimeout(t);
+    }
+  }, [state, source, campaignType]);
 
   if (state?.ok) {
     return (

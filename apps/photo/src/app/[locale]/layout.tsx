@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider, type Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { Analytics } from "@/components/tracking/Analytics";
 import { routing } from "@/i18n/routing";
 import { isIndexable } from "@/lib/site-config";
 import { lato, playfair } from "../fonts";
@@ -42,6 +43,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {t("skipToContent")}
         </a>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <Analytics
+          pixelId={process.env.NEXT_PUBLIC_FB_PIXEL_ID}
+          gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}
+          mode={process.env.VERCEL_ENV === "production" || process.env.TRACKING_PREVIEW === "on" ? "on" : "debug"}
+        />
       </body>
     </html>
   );
