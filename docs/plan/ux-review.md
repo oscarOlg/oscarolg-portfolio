@@ -95,7 +95,7 @@ the same URL with no redirect for ad traffic. (Needs Oscar's OK, since the plan 
 /contacto                 Contacto (short form)           /en/contact
 /landing/[slug]           Campaign template (no nav)      /en/landing/[slug]
 /guia                     Private investment guide (noindex, link sent by WhatsApp)
-/photo-booth              Photo booth service page (LATER; offer from session 6) /en/photo-booth
+/photo-booth              RESERVED, not built: pilot only (Oscar, 2026-12-07)
 /aviso-de-privacidad      Privacy notice (forms collect personal data; session 6)
 /admin                    Private (session 3)
 ```
@@ -279,6 +279,12 @@ Same content as today's private guide, sourced from DB packages. [Agendar videol
 - **Locations page** (`/locaciones`) proposed by session 4: waiting for Oscar to fit it into the build order.
 
 ## New services (planning session, 2026-12-04)
+
+> **Update 2026-12-07 (Oscar):** the highlight film and the photo booth are **pilots, not public offers**.
+> No visible mention on public pages, in the packages table or in navigation, and no `/photo-booth`
+> page, until Oscar says so. When it comes, the booth is an **editorial** booth (photographer-directed
+> portraits, studio light, clean backdrop, no props), not a party booth. The video-interest question
+> on the giveaways stays: it's a demand test, worded as a question ("¿Les interesaría…?"), not an offer.
 
 Offers and prices are still being defined by session 6. How the site absorbs them:
 
