@@ -7,3 +7,4 @@ export * from "./leads";
 export * from "./photos";
 export * from "./packages";
 export * from "./galleries";
+export * from "./locations";

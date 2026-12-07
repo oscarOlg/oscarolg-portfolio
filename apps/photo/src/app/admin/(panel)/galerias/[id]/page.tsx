@@ -1,9 +1,11 @@
-import { getDb, getGallery } from "@oscarolg/db";
+import { getDb, getGallery, getSlotsForPhotos } from "@oscarolg/db";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/server";
+import { setPhotoSlots } from "../../fotos-del-sitio/actions";
+import { SLOT_INFO } from "../../fotos-del-sitio/slots";
 import { movePhotoAction, savePhotoAlt, setCoverAction } from "../actions";
 import { DeletePhotoButton } from "./delete-photo-button";
 import { GalleryForm } from "./gallery-form";
@@ -15,8 +17,10 @@ export default async function EditGalleryPage({ params }: { params: Promise<{ id
   await requireAdmin();
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
-  const gallery = await getGallery(getDb(), id);
+  const db = getDb();
+  const gallery = await getGallery(db, id);
   if (!gallery) notFound();
+  const slotsByPhoto = await getSlotsForPhotos(db, gallery.photos.map((p) => p.id));
   const { photos, cover } = gallery;
   const missingAlt = photos.filter((p) => !p.altEs).length;
 
@@ -60,6 +64,35 @@ export default async function EditGalleryPage({ params }: { params: Promise<{ id
                 <PhotoButton action={setCoverAction} photoId={p.id} label="Portada" aria="Usar como portada" disabled={cover?.id === p.id} />
                 <DeletePhotoButton photoId={p.id} />
               </div>
+              <details className="border-t border-neutral-100 text-sm">
+                <summary className="min-h-10 cursor-pointer px-3 py-2">
+                  Mostrar en{(slotsByPhoto.get(p.id)?.length ?? 0) > 0 ? ` (${slotsByPhoto.get(p.id)!.length})` : ""}
+                </summary>
+                <form action={setPhotoSlots} className="flex flex-col gap-1 p-3 pt-0">
+                  <input type="hidden" name="photoId" value={p.id} />
+                  {(slotsByPhoto.get(p.id) ?? []).map((s) => (
+                    <input key={s} type="hidden" name="current" value={s} />
+                  ))}
+                  {SLOT_INFO.map((s) => (
+                    <label key={s.slot} className="flex min-h-10 items-center gap-2">
+                      <input
+                        type="checkbox"
+                        name="slot"
+                        value={s.slot}
+                        defaultChecked={slotsByPhoto.get(p.id)?.includes(s.slot)}
+                        className="size-5 shrink-0"
+                      />
+                      <span>
+                        {s.label}
+                        {s.single && <span className="text-neutral-500"> (reemplaza la actual)</span>}
+                      </span>
+                    </label>
+                  ))}
+                  <button type="submit" className="mt-1 min-h-11 rounded bg-ink text-paper">
+                    Guardar
+                  </button>
+                </form>
+              </details>
               <details className="border-t border-neutral-100 text-sm">
                 <summary className="min-h-10 cursor-pointer px-3 py-2">{p.altEs ? p.altEs : "Agregar descripción"}</summary>
                 <form action={savePhotoAlt} className="flex flex-col gap-2 p-3 pt-0">

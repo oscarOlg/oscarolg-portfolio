@@ -148,3 +148,13 @@ export async function placePhotosAtEnd(db: Db, galleryId: string, cloudinaryIds:
     }
   });
 }
+
+/** Every uploaded photo with its gallery name, newest galleries first (for photo pickers). */
+export async function listAllPhotos(db: Db): Promise<(Photo & { galleryTitle: string })[]> {
+  const rows = await db
+    .select({ photo: photos, galleryTitle: galleries.titleEs })
+    .from(photos)
+    .innerJoin(galleries, eq(photos.galleryId, galleries.id))
+    .orderBy(desc(galleries.createdAt), asc(photos.position));
+  return rows.map((r) => ({ ...r.photo, galleryTitle: r.galleryTitle }));
+}

@@ -284,6 +284,37 @@ export const packages = pgTable(
   (t) => [unique("packages_service_slug_unique").on(t.service, t.slug)],
 );
 
+// ---------------------------------------------------------------------------------------------
+// Photo locations (/locaciones). Category names live in the site's JSON; the DB stores the id.
+// ---------------------------------------------------------------------------------------------
+
+export const LOCATION_COSTS = ["free", "paid_or_permit"] as const;
+export type LocationCost = (typeof LOCATION_COSTS)[number];
+export const BEST_TIMES = ["morning", "midday", "sunset", "any"] as const;
+export type BestTime = (typeof BEST_TIMES)[number];
+
+export const locations = pgTable(
+  "locations",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    slug: text("slug").notNull().unique(),
+    /** Category id from apps/photo/src/content/locations.json (e.g. "naturaleza"). */
+    category: text("category").notNull(),
+    name: text("name").notNull(),
+    mapsUrl: text("maps_url").notNull(),
+    cost: text("cost").$type<LocationCost>(),
+    bestTime: text("best_time").$type<BestTime>(),
+    noteEs: text("note_es"),
+    noteEn: text("note_en"),
+    /** One of Oscar's uploaded photos. Deleting the photo just removes it here. */
+    photoId: uuid("photo_id").references(() => photos.id, { onDelete: "set null" }),
+    visible: boolean("visible").notNull().default(true),
+    position: integer("position").notNull().default(0),
+    ...timestamps,
+  },
+  (t) => [index("locations_category_position_idx").on(t.category, t.position)],
+);
+
 export type CampaignRow = typeof campaigns.$inferSelect;
 export type NewCampaign = typeof campaigns.$inferInsert;
 export type Lead = typeof leads.$inferSelect;
@@ -291,4 +322,6 @@ export type NewLead = typeof leads.$inferInsert;
 export type Gallery = typeof galleries.$inferSelect;
 export type Photo = typeof photos.$inferSelect;
 export type Package = typeof packages.$inferSelect;
+export type Location = typeof locations.$inferSelect;
+export type NewLocation = typeof locations.$inferInsert;
 export type NewPackage = typeof packages.$inferInsert;
