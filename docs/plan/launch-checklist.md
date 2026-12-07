@@ -56,17 +56,16 @@ notice). Status as of 2026-12-07. Tick items as they're done.
        normal login. The password itself is never stored.
      - `NEXT_PUBLIC_WHATSAPP_NUMBER`: same value as the old Vercel project.
 3b. **Cloudinary account** (Oscar, free plan, no card): needed for photo uploads in /admin.
-3c. **Database up to date:** GitHub → Actions → **Database (migrate + seed)** → Run workflow before the
-    first deploy, and again whenever `packages/db/migrations` changes. Today that applies migration 0001
-    (locations) and loads the 23 places. It's safe to repeat: applied migrations are skipped, and the seed
-    never overwrites edits.
 4. **Privacy notice text** (session 6) on `/aviso-de-privacidad`. The giveaway forms collect personal
    data (LFPDPPP), so the placeholder shouldn't go live.
 5. **Tracking** (session 4): Meta Pixel + GA4 scripts on the new site, Conversions API in
    `submitLead` (`after()`), events verified (PageView, Lead on giveaway submit, Contact on WhatsApp clicks).
 6. **Prices** entered in `/admin/paquetes` (production DB). Until then `/bodas` shows "Inversión a consultar".
-7. **Database up to date:** run GitHub Actions → "Database (migrate + seed)" on `main` after the merge
-   (applies migration 0001 `locations` and seeds the 23 places). Run it before the new app's first deploy.
+7. **Database up to date:** after the merge, GitHub → Actions → **Database (migrate + seed)** → Run
+   workflow, with "Branch with the database code" = `main` (the default once session 3's branch is
+   merged). Run it before the new app's first deploy, and again whenever `packages/db/migrations` changes.
+   Today it applies migration 0001 (`locations`) and seeds the 23 places. It's safe to repeat: applied
+   migrations are skipped, and the seed never overwrites edits.
 
 ## Not blocking (can follow the launch)
 

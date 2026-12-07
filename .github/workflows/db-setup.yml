@@ -14,7 +14,7 @@ on:
       ref:
         description: "Branch with the database code"
         required: true
-        default: "claude/03-backend-admin"
+        default: "main"
       seed:
         description: "Also load starter content (campaigns, wedding collections)"
         type: boolean
