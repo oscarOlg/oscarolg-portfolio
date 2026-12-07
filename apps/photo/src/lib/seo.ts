@@ -14,4 +14,4 @@ export function alternatesFor(href: Href, locale: Locale): Metadata["alternates"
   };
 }
 
-export const SITE_URL = "https://www.oscarolgphoto.com";
+export { SITE_URL } from "./site-config";

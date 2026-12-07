@@ -244,5 +244,11 @@
     ],
     "closingTitle": "Me encantaría conocer su historia",
     "cta": "Consultar disponibilidad"
+  },
+  "notFound": {
+    "title": "No encontramos esta página",
+    "body": "Puede que el enlace haya cambiado. Estas páginas les pueden servir:",
+    "home": "Ir al inicio",
+    "portfolio": "Ver portafolio"
   }
 }

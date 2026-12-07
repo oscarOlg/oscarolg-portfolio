@@ -244,5 +244,11 @@
     ],
     "closingTitle": "I'd love to hear your story",
     "cta": "Check my availability"
+  },
+  "notFound": {
+    "title": "We couldn't find this page",
+    "body": "The link may have changed. These pages might help:",
+    "home": "Go home",
+    "portfolio": "See the portfolio"
   }
 }
