@@ -136,7 +136,7 @@ export async function getWeddingOffer(locale: Locale): Promise<WeddingOffer> {
   };
 }
 
-/** "$12,900 MXN" style, per locale. */
+/** "$10,000 MXN" style, per locale. */
 export function formatMxn(amount: number, locale: Locale): string {
   return new Intl.NumberFormat(locale === "en" ? "en-US" : "es-MX", {
     style: "currency",

@@ -13,7 +13,7 @@ describe("wedding offer", () => {
   });
 
   it("formats pesos without decimals", () => {
-    expect(formatMxn(12900, "es")).toBe("$12,900");
-    expect(formatMxn(12900, "en")).toMatch(/12,900/);
+    expect(formatMxn(10000, "es")).toBe("$10,000");
+    expect(formatMxn(10000, "en")).toMatch(/10,000/);
   });
 });
