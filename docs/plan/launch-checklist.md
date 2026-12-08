@@ -83,7 +83,8 @@ notice). Status as of 2026-12-08. Tick items as they're done.
        password and it prints the three values to copy into Cloudflare. Redeploy, and the screen becomes the
        normal login. The password itself is never stored.
      - `NEXT_PUBLIC_WHATSAPP_NUMBER`: same value as the old Vercel project.
-3a. **Move the domain's DNS to Cloudflare** (no downtime, any time before switch day). The domain is
+3a. **Move the domain's DNS to Cloudflare** (no downtime). **Only during launch-day prep, and only with
+   Oscar's explicit OK for each step**: it changes his Porkbun and Cloudflare accounts. The domain is
    registered at **Porkbun**, which runs its DNS today and points it at Vercel.
    - Cloudflare → Add a domain → `oscarolgphoto.com` → Free plan. Cloudflare copies the existing records.
    - Check the copied records match Porkbun's (the apex `A` → Vercel `216.198.79.1` today, `www`, and any
