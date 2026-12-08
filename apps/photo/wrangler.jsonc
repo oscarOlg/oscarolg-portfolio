@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Photo site on Cloudflare Workers, free plan (ADR 0007). Build: `pnpm cf:build`. Setup and
+  // deploy steps: docs/plan/launch-checklist.md. Secrets are set with `wrangler secret put`, never here.
+  "name": "oscarolg-photo",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-20",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  // ISR cache (pages) and tag cache (revalidatePath from /admin). Both on Cloudflare's free tier.
+  "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "oscarolg-photo-cache" }],
+  "d1_databases": [
+    {
+      "binding": "NEXT_TAG_CACHE_D1",
+      "database_name": "oscarolg-photo-tags",
+      // Replace with the id printed by `wrangler d1 create oscarolg-photo-tags` (launch checklist).
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  // The memory queue revalidates pages by calling this same worker.
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "oscarolg-photo" }]
+  // Settings: NEXT_PUBLIC_* values are baked in at BUILD time, so they're build variables (Workers
+  // Builds → Settings → Build → Variables), not runtime vars. Server-only secrets (DATABASE_URL,
+  // AUTH_SECRET, META_CAPI_ACCESS_TOKEN…) are runtime secrets (`wrangler secret put` or the dashboard).
+  // See docs/plan/launch-checklist.md.
+}

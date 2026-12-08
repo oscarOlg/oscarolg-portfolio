@@ -19,8 +19,8 @@ import { formatMxn, getWeddingOffer, type WeddingCollection } from "@/lib/weddin
 type Props = PageProps<"/[locale]/bodas">;
 
 
-// Prices and collections are edited in /admin: re-read at most once a minute.
-export const revalidate = 60;
+// Safety net: re-read hourly. Saves in /admin/paquetes refresh this page right away (revalidatePath).
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };

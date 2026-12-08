@@ -23,7 +23,7 @@ type Props = PageProps<"/[locale]">;
 /** The campaign promoted on the home page while it's active. */
 const FEATURED_CAMPAIGN = "engagement-giveaway";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };

@@ -1,7 +1,10 @@
 # Photo site launch checklist (`apps/photo` → www.oscarolgphoto.com)
 
 Owner: session 2, with session 3 (DB, admin, media), session 4 (tracking) and session 6 (privacy
-notice). Status as of 2026-12-07. Tick items as they're done.
+notice). Status as of 2026-12-08. Tick items as they're done.
+
+**Hosting: Cloudflare Workers, free plan** (Oscar, 2026-12-08, ADR 0007), via the OpenNext adapter.
+`legacy/` stays on Vercel (project `oscarolg-portfolio`) as the rollback target.
 
 ## Already in place (code, on `claude/02-photo-site`)
 
@@ -27,41 +30,74 @@ notice). Status as of 2026-12-07. Tick items as they're done.
       `noindex` (meta + `X-Robots-Tag`) and disallowed in robots.
 - [x] Lighthouse (mobile, local, photos blocked in the sandbox): accessibility 100 on every page,
       performance 92–97, SEO 92 (only the canonical-domain check, which fails on localhost by design), CLS 0.
-      Mobile LCP ≈ 3 s on text here; to be measured with real photos on the Vercel preview.
+      Mobile LCP ≈ 3 s on text here; to be measured with real photos on the Cloudflare preview.
 - [x] Lighthouse CI on every PR touching the photo site (`.github/workflows/photo-lighthouse.yml`):
       fails on accessibility < 90 or CLS > 0.1, warns on the rest.
 - [x] No internal broken links; every WhatsApp link has a pre-written message.
+- [x] **Runs on Cloudflare Workers** (OpenNext 1.20.18, Next 16.4.6, `wrangler.jsonc`, `open-next.config.ts`).
+      Tested locally on Cloudflare's runtime: all pages, redirects, i18n, giveaway submit, favourites,
+      lightbox, `/admin` gate, robots/sitemap. Worker size **1.8 MiB gzip** (free plan limit 3 MiB);
+      `.github/workflows/photo-cloudflare.yml` fails any PR that would exceed it.
+      Request middleware is `src/middleware.ts` (edge), not Next 16's `proxy.ts`: the adapter's Node
+      middleware crashed on any request with a cookie.
+- [x] Caching on the free tier: pages cached in **R2**, `revalidatePath` from /admin via a **D1** tag cache,
+      background refresh in-worker; cached pages are served before Next.js loads (low CPU). Pages re-read
+      hourly as a safety net; admin saves refresh them right away.
+- [x] `oscarolgphoto.com` redirects to `www.oscarolgphoto.com` (308) in the middleware.
 
 ## Blocking: decide or do before the switch
 
-1. **Hosting plan (Oscar, ADR 0007).** Vercel Hobby is for non-commercial use. Choose **Vercel Pro**
-   or **Cloudflare** before the business site moves to the new app.
+1. **Cloudflare account** (Oscar, free, phone-friendly steps given in chat). Same account R2 needs later (ADR 0010).
+   Note: Cloudflare may ask for a payment method to enable R2 even on the free tier; nothing is charged
+   within the free limits. If Oscar prefers no card, switch the page cache to KV (one line in
+   `open-next.config.ts`).
+   **CPU check (free plan = 10 ms CPU per request):** after the first deploy, Workers → oscarolg-photo →
+   Observability → CPU time. If requests regularly exceed 10 ms, the fallback is Workers Paid (~US$5/month),
+   which **Oscar must approve**.
 2. **Merge to `main`:** PRs for `claude/02-photo-site` and `claude/03-backend-admin` (the branches are
    in sync; either can go first). CI green.
-3. **Vercel project for `apps/photo`** (recommended: a *new* project, so the old one stays as an instant
-   rollback):
-   - Root Directory `apps/photo`, framework Next.js, Node 24, install `pnpm install --frozen-lockfile`.
-   - Env vars (Production + Preview, names from `apps/photo/.env.local.example`):
-     `DATABASE_URL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `LEAD_IP_SALT`, `ADMIN_PASSWORD_HASH`, `AUTH_SECRET`,
-     `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`.
-     `DATABASE_URL_UNPOOLED` is only for migrations (GitHub workflow), not needed in Vercel.
-   - `SITE_INDEXING=on`: **Production only**, added on switch day (step 5 below).
+3. **Cloudflare setup for `apps/photo`** (once, in the Cloudflare dashboard):
+   - **Storage (free tier):** R2 → Create bucket `oscarolg-photo-cache`. D1 → Create database
+     `oscarolg-photo-tags`, then copy its **Database ID** into `apps/photo/wrangler.jsonc`
+     (`database_id`, replacing the zeros) in a small PR.
+   - **Workers & Pages → Create → Import a repository** (Workers Builds, GitHub app) → repo
+     `oscarolg-portfolio`, project name **`oscarolg-photo`** (must match `wrangler.jsonc`).
+     Root directory `apps/photo`; build command `pnpm install --frozen-lockfile && pnpm cf:build`;
+     deploy command `pnpm exec opennextjs-cloudflare deploy`. Production branch `main`.
+     Non-production branch builds **on**: every branch gets a preview URL (replaces Vercel previews).
+   - **Build variables** (Settings → Build → Variables; baked in at build time, so set them here):
+     `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `NEXT_PUBLIC_FB_PIXEL_ID`,
+     `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NODE_VERSION=24`. `SITE_INDEXING=on` is added on switch day (production only).
+   - **Runtime secrets** (Settings → Variables and Secrets → type *Secret*): `DATABASE_URL`, `AUTH_SECRET`,
+     `ADMIN_PASSWORD_HASH`, `LEAD_IP_SALT`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`,
+     `META_CAPI_ACCESS_TOKEN`. Preview-only for verification: `META_TEST_EVENT_CODE`, `TRACKING_PREVIEW=on`.
+     `DATABASE_URL_UNPOOLED` is only for migrations (GitHub workflow), not needed in Cloudflare.
+   - **Database driver** (session 3): on Workers, use Neon's serverless driver per request instead of a
+     shared `pg` pool (a pool can't be shared across Workers requests).
    - Where each value comes from (session 3):
      - `DATABASE_URL`: Neon → Connect → **Connection pooling on** (host contains `-pooler`).
      - `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`: Cloudinary
        dashboard (free account, see 3b). Without them the site still works, but uploads in /admin fail.
      - `ADMIN_PASSWORD_HASH`, `AUTH_SECRET`, `LEAD_IP_SALT`: no terminal needed. Deploy once without them,
        open `<preview>/admin/login`. While they're missing it shows a **setup screen**: choose the admin
-       password and it prints the three values to copy into Vercel. Redeploy, and the screen becomes the
+       password and it prints the three values to copy into Cloudflare. Redeploy, and the screen becomes the
        normal login. The password itself is never stored.
      - `NEXT_PUBLIC_WHATSAPP_NUMBER`: same value as the old Vercel project.
+3a. **Move the domain's DNS to Cloudflare** (no downtime, any time before switch day). The domain is
+   registered at **Porkbun**, which runs its DNS today and points it at Vercel.
+   - Cloudflare → Add a domain → `oscarolgphoto.com` → Free plan. Cloudflare copies the existing records.
+   - Check the copied records match Porkbun's (the apex `A` → Vercel `216.198.79.1` today, `www`, and any
+     `MX`/`TXT`, e.g. email or Google verification). **Screenshot the apex and `www` records**: they're the rollback. Set the Vercel records to **DNS only** (grey cloud), so Vercel keeps serving
+     the old site exactly as today.
+   - Porkbun → Domain → Nameservers → replace with the two Cloudflare nameservers. Wait for Cloudflare to
+     say "Active" (usually under an hour, up to 24 h). The old site keeps working throughout.
 3b. **Cloudinary account** (Oscar, free plan, no card): needed for photo uploads in /admin.
 4. **Privacy notice text** (session 6) on `/aviso-de-privacidad`. The giveaway forms collect personal
    data (LFPDPPP), so the placeholder shouldn't go live.
 5. **Tracking** (built by session 2, verified by session 4 + Oscar; spec
    `docs/marketing/tracking-plan.md` on `claude/04-marketing`):
-   - Vercel env: `NEXT_PUBLIC_FB_PIXEL_ID`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` (public IDs, same names as
-     the old site), `META_CAPI_ACCESS_TOKEN` (secret: Oscar pastes it into Vercel himself).
+   - Cloudflare: `NEXT_PUBLIC_FB_PIXEL_ID`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` (build variables, public IDs,
+     same names as the old site), `META_CAPI_ACCESS_TOKEN` (secret: Oscar pastes it into Cloudflare himself).
      For preview verification only: `META_TEST_EVENT_CODE`, and `TRACKING_PREVIEW=on` (or open the preview
      with `?debug_tracking=1`). Scripts load in Production only otherwise, and never on `/admin`.
    - Browser: PageView (every page), ViewContent (landings, `/bodas`), Lead (giveaway stored, shares
@@ -78,7 +114,7 @@ notice). Status as of 2026-12-07. Tick items as they're done.
 8. **Photos moved from Sanity** (session 3): the site's built-in photo lists now use Cloudinary ids
    (`sanity/<id>`), so the photos must be copied **before the first deploy**:
    - GitHub → Settings → Secrets and variables → Actions: add `CLOUDINARY_CLOUD_NAME`,
-     `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (same values as in Vercel).
+     `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` (same values as in Cloudflare).
    - Run **Database (migrate + seed)** with **Import Sanity photos** ticked. Cloudinary copies the 39
      site photos (max 2560 px) and archives the other Sanity portfolio photos in hidden galleries.
      Empty "Fotos del sitio" spots get today's photos, and spots Oscar already chose are kept. The
@@ -94,27 +130,32 @@ notice). Status as of 2026-12-07. Tick items as they're done.
 
 ## Switch day
 
-1. Deploy `main` to the new Vercel project. Open the **preview URL**.
-2. Run `/prelaunch-check <preview-url>` and fix anything blocking.
-3. On the preview: submit a **test giveaway entry**. It must show in `/admin/leads`, WhatsApp must
-   open with the message, and the Pixel `Lead` and CAPI events must fire. Then delete the test lead.
-4. Check the Lighthouse numbers on the preview with real photos (target LCP < 2.5 s).
-5. Add `SITE_INDEXING=on` to **Production** env and redeploy.
-6. Move the domains `www.oscarolgphoto.com` and `oscarolgphoto.com` from the old Vercel project to the
-   new one (Vercel → Project → Domains). Keep the old project as is.
+1. Merge to `main`; Workers Builds deploys it. Open the latest **preview URL** (a non-production branch
+   build) or the `oscarolg-photo.<account>.workers.dev` URL.
+2. Run `/prelaunch-check <url>` and fix anything blocking.
+3. On that URL: submit a **test giveaway entry**. It must show in `/admin/leads`, WhatsApp must open with
+   the message, and the Pixel `Lead` and CAPI events must fire. Then delete the test lead ("Borrar lead").
+4. Check Lighthouse with real photos (target LCP < 2.5 s) and **Observability → CPU time** (free plan 10 ms).
+5. Add the build variable `SITE_INDEXING=on` (production) and redeploy (Deployments → Retry build).
+6. Worker `oscarolg-photo` → Settings → Domains & Routes → **Add custom domain** `www.oscarolgphoto.com`,
+   then `oscarolgphoto.com`. Cloudflare replaces the Vercel DNS records with the Worker. Keep the old
+   Vercel project untouched.
 7. On the live domain, check:
    - `/landing/engagement-giveaway` loads and submits;
-   - each old URL in the table above redirects;
+   - each old URL in the table above redirects, and `oscarolgphoto.com` → `www`;
    - `/robots.txt` allows, `/sitemap.xml` lists pages;
    - `/admin` asks for login.
 8. Google Search Console: submit `https://www.oscarolgphoto.com/sitemap.xml`; inspect `/` and the giveaway URL.
-9. Watch for 48 h: Vercel runtime errors, `/admin/leads` (entries arriving), Meta Events Manager.
+9. Watch for 48 h: Workers Observability (errors, CPU), `/admin/leads` (entries arriving), Meta Events Manager.
 
 ## Rollback (minutes)
 
-Move the domains back to the old Vercel project (Root Directory `legacy/`). Nothing in `legacy/`
-changes, so the old site comes back exactly as it was. Ads keep pointing at the same URL either way.
+Cloudflare → Worker `oscarolg-photo` → Domains & Routes → remove both custom domains. Then DNS →
+re-add the apex and `www` records exactly as in the step 3a screenshot (apex `A` was `216.198.79.1`), DNS only.
+The Vercel project `oscarolg-portfolio` (Root Directory `legacy/`) still has the domain, so the old site
+comes back exactly as it was. Ads keep pointing at the same URL either way.
 
 ## After a stable week
 
 - Retire `legacy/` and the old Vercel project (ADR 0004), then remove Sanity once the photos are in Cloudinary.
+- Vercel branch previews for `apps/photo` can be turned off once Cloudflare previews are used for review.

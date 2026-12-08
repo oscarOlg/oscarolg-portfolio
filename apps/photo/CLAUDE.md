@@ -18,8 +18,11 @@ Brief: `docs/plan/sessions/02-photo-site.md` (UX) and `03-backend-admin.md` (adm
 - Copy: Spanish first, tone in `docs/brand/guidelines.md`. Use the `copywriter-es` subagent for new copy.
 - `/admin` is private (single admin user) and must never be indexed.
 
-## Launch
-- Indexing is off until `SITE_INDEXING=on` (Vercel Production, read at build time). Steps and rollback:
+## Hosting & launch
+- Cloudflare Workers (free plan) via OpenNext: `pnpm cf:build`, `pnpm cf:preview` (local, port 8787).
+  Keep request middleware in `src/middleware.ts` (edge), not `proxy.ts`: the adapter's Node middleware
+  breaks on cookies. Keep the worker under 3 MiB gzip (CI checks it). `NEXT_PUBLIC_*` are build-time vars.
+- Indexing is off until `SITE_INDEXING=on` (Cloudflare production build variable, read at build time). Steps and rollback:
   `docs/plan/launch-checklist.md`. Old-site redirects live in `next.config.ts`.
 
 ## Checks before a PR

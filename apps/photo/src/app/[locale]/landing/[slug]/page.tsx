@@ -19,8 +19,8 @@ const HERO_ID = "inicio";
 
 type Props = PageProps<"/[locale]/landing/[slug]">;
 
-// Campaigns are edited in /admin: re-read them at most once a minute without a redeploy.
-export const revalidate = 60;
+// Safety net: re-read hourly. Saves in /admin refresh the affected pages right away (revalidatePath).
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   return (await getCampaignSlugs()).map((slug) => ({ slug }));
