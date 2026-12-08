@@ -1,5 +1,6 @@
 import { and, asc, eq } from "drizzle-orm";
 import type { Db } from "./client";
+import { setPositions, swapped } from "./order";
 import { type NewPackage, type Package, packages } from "./schema";
 
 /** Visible packages of a service (e.g. "wedding"), collections and extras, in display order. */
@@ -77,20 +78,13 @@ export async function createPackage(
  * renumbers the list 0..n-1, so the order stays clean even after deletes or imports.
  */
 export async function movePackage(db: Db, id: string, direction: "up" | "down"): Promise<void> {
-  await db.transaction(async (tx) => {
-    const [target] = await tx.select().from(packages).where(eq(packages.id, id)).limit(1);
-    if (!target) return;
-    const list = await tx
-      .select({ id: packages.id })
-      .from(packages)
-      .where(and(eq(packages.service, target.service), eq(packages.kind, target.kind)))
-      .orderBy(asc(packages.position), asc(packages.createdAt));
-    const i = list.findIndex((p) => p.id === id);
-    const j = direction === "up" ? i - 1 : i + 1;
-    if (j < 0 || j >= list.length) return;
-    [list[i], list[j]] = [list[j]!, list[i]!];
-    for (const [position, p] of list.entries()) {
-      await tx.update(packages).set({ position }).where(eq(packages.id, p.id));
-    }
-  });
+  const [target] = await db.select().from(packages).where(eq(packages.id, id)).limit(1);
+  if (!target) return;
+  const list = await db
+    .select({ id: packages.id })
+    .from(packages)
+    .where(and(eq(packages.service, target.service), eq(packages.kind, target.kind)))
+    .orderBy(asc(packages.position), asc(packages.createdAt));
+  const next = swapped(list.map((p) => p.id), id, direction);
+  if (next) await setPositions(db, packages, next);
 }

@@ -23,7 +23,7 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
       return { error: "too_many_attempts" };
     }
   } catch {
-    // Database unavailable: scrypt is still slow enough to make guessing impractical.
+    // Database unavailable: login still works; the slow hash still makes each guess cost something.
   }
 
   const password = formData.get("password");

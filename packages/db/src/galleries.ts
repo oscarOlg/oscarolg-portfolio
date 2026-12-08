@@ -1,5 +1,6 @@
 import { and, asc, count, desc, eq, inArray, max } from "drizzle-orm";
 import type { Db } from "./client";
+import { setPositions, swapped } from "./order";
 import { type Gallery, type GalleryType, type Photo, galleries, photos } from "./schema";
 
 export type NewGalleryInput = { slug: string; type: GalleryType; titleEs: string };
@@ -108,22 +109,15 @@ export async function setGalleryCover(db: Db, galleryId: string, photoId: string
 
 /** Moves a photo one place up or down in its gallery and renumbers 0..n-1. */
 export async function movePhoto(db: Db, id: string, direction: "up" | "down"): Promise<void> {
-  await db.transaction(async (tx) => {
-    const [target] = await tx.select().from(photos).where(eq(photos.id, id)).limit(1);
-    if (!target) return;
-    const list = await tx
-      .select({ id: photos.id })
-      .from(photos)
-      .where(eq(photos.galleryId, target.galleryId))
-      .orderBy(asc(photos.position), asc(photos.createdAt));
-    const i = list.findIndex((p) => p.id === id);
-    const j = direction === "up" ? i - 1 : i + 1;
-    if (j < 0 || j >= list.length) return;
-    [list[i], list[j]] = [list[j]!, list[i]!];
-    for (const [position, p] of list.entries()) {
-      await tx.update(photos).set({ position }).where(eq(photos.id, p.id));
-    }
-  });
+  const [target] = await db.select().from(photos).where(eq(photos.id, id)).limit(1);
+  if (!target) return;
+  const list = await db
+    .select({ id: photos.id })
+    .from(photos)
+    .where(eq(photos.galleryId, target.galleryId))
+    .orderBy(asc(photos.position), asc(photos.createdAt));
+  const next = swapped(list.map((p) => p.id), id, direction);
+  if (next) await setPositions(db, photos, next);
 }
 
 /**
@@ -132,21 +126,17 @@ export async function movePhoto(db: Db, id: string, direction: "up" | "down"): P
  * (Lightroom's export order).
  */
 export async function placePhotosAtEnd(db: Db, galleryId: string, cloudinaryIds: string[]): Promise<void> {
-  await db.transaction(async (tx) => {
-    const list = await tx
-      .select({ id: photos.id, cloudinaryId: photos.cloudinaryId })
-      .from(photos)
-      .where(eq(photos.galleryId, galleryId))
-      .orderBy(asc(photos.position), asc(photos.createdAt));
-    const batch = new Set(cloudinaryIds);
-    const rest = list.filter((p) => !batch.has(p.cloudinaryId));
-    const placed = cloudinaryIds
-      .map((cid) => list.find((p) => p.cloudinaryId === cid))
-      .filter((p): p is { id: string; cloudinaryId: string } => p !== undefined);
-    for (const [position, p] of [...rest, ...placed].entries()) {
-      await tx.update(photos).set({ position }).where(eq(photos.id, p.id));
-    }
-  });
+  const list = await db
+    .select({ id: photos.id, cloudinaryId: photos.cloudinaryId })
+    .from(photos)
+    .where(eq(photos.galleryId, galleryId))
+    .orderBy(asc(photos.position), asc(photos.createdAt));
+  const batch = new Set(cloudinaryIds);
+  const rest = list.filter((p) => !batch.has(p.cloudinaryId));
+  const placed = cloudinaryIds
+    .map((cid) => list.find((p) => p.cloudinaryId === cid))
+    .filter((p): p is { id: string; cloudinaryId: string } => p !== undefined);
+  await setPositions(db, photos, [...rest, ...placed].map((p) => p.id));
 }
 
 /** Every uploaded photo with its gallery name, newest galleries first (for photo pickers). */

@@ -35,7 +35,7 @@ describe("first-run admin setup", () => {
   });
 
   it("refuses once the admin is configured", async () => {
-    vi.stubEnv("ADMIN_PASSWORD_HASH", "scrypt:1:1:1:a:b");
+    vi.stubEnv("ADMIN_PASSWORD_HASH", "pbkdf2-sha256:20000:a:b");
     vi.stubEnv("AUTH_SECRET", "x".repeat(64));
     expect(await generateSetupValues(null, form("una contraseña larga"))).toEqual({ error: "already_configured" });
   });

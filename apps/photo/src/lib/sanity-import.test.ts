@@ -55,7 +55,9 @@ describe("helpers", () => {
   });
 });
 
-describe("runSanityImport", () => {
+// Each test builds Postgres in memory (PGlite) and runs ~40 imports: slow when turbo runs every
+// task in parallel, so these get a longer limit than Vitest's 5 s default.
+describe("runSanityImport", { timeout: 30_000 }, () => {
   const sitePhoto = manifest.photos[0]!;
   const archive: SanityImage[] = [
     { id: "a1", title: "Boda en jardín", category: "weddings", url: sitePhoto.source }, // already a site photo

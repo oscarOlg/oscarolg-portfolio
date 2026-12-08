@@ -1,4 +1,4 @@
-import { asc, eq, inArray } from "drizzle-orm";
+import { and, asc, eq, inArray, notInArray, sql } from "drizzle-orm";
 import type { Db } from "./client";
 import { type Photo, type PhotoRef, type PhotoSlot, photoPlacements, photos } from "./schema";
 
@@ -20,12 +20,21 @@ export async function getFeaturedPhotos(db: Db, slot: PhotoSlot): Promise<PhotoR
 
 /** Replaces a slot's photos with `photoIds`, in that order (what the admin saves). */
 export async function setSlotPhotos(db: Db, slot: PhotoSlot, photoIds: string[]): Promise<void> {
-  await db.transaction(async (tx) => {
-    await tx.delete(photoPlacements).where(eq(photoPlacements.slot, slot));
-    if (photoIds.length) {
-      await tx.insert(photoPlacements).values(photoIds.map((photoId, position) => ({ photoId, slot, position })));
-    }
-  });
+  // Two statements, no transaction (Neon's HTTP driver has none). Upsert first, then drop the rest,
+  // so the slot is never empty in between and a failure leaves the old photos in place.
+  if (photoIds.length) {
+    await db
+      .insert(photoPlacements)
+      .values(photoIds.map((photoId, position) => ({ photoId, slot, position })))
+      .onConflictDoUpdate({ target: [photoPlacements.slot, photoPlacements.photoId], set: { position: sql`excluded.position` } });
+  }
+  await db
+    .delete(photoPlacements)
+    .where(
+      photoIds.length
+        ? and(eq(photoPlacements.slot, slot), notInArray(photoPlacements.photoId, photoIds))
+        : eq(photoPlacements.slot, slot),
+    );
 }
 
 // ---- Managing slots from /admin ------------------------------------------------------------
