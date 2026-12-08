@@ -15,7 +15,7 @@ const lines = (fd: FormData, key: string) =>
     .map((l) => l.trim())
     .filter(Boolean);
 
-/** "12,900", "$12,900 MXN", "12900" → 12900. Empty → null ("Inversión a consultar"). */
+/** "10,000", "$10,000 MXN", "10000" → 10000. Empty → null ("Inversión a consultar"). */
 export function parsePrice(value: string): number | null | "invalid" {
   if (!value.trim()) return null;
   const cleaned = value.replace(/mxn|\$|,|\s/gi, "");
@@ -32,7 +32,7 @@ export function parsePackageForm(fd: FormData, kind: PackageKind): PackageFormRe
   if (!nameEs) errors.nameEs = "El nombre en español es obligatorio.";
 
   const price = parsePrice(text(fd, "priceMxn"));
-  if (price === "invalid") errors.priceMxn = "Escribe solo el número, por ejemplo 12900 o 12,900.";
+  if (price === "invalid") errors.priceMxn = "Escribe solo el número, por ejemplo 10000 o 10,000.";
 
   let hours: number | null = null;
   if (kind === "collection") {

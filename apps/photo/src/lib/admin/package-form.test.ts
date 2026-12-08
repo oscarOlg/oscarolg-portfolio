@@ -9,9 +9,9 @@ const form = (fields: Record<string, string>) => {
 
 describe("parsePrice", () => {
   it.each([
-    ["12900", 12900],
-    ["12,900", 12900],
-    ["$12,900 MXN", 12900],
+    ["10000", 10000],
+    ["10,000", 10000],
+    ["$10,000 MXN", 10000],
     ["", null],
     ["  ", null],
     ["doce mil", "invalid"],

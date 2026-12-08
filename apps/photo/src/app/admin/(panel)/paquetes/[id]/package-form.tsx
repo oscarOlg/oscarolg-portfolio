@@ -27,7 +27,7 @@ export function PackageForm({ pkg }: { pkg: Package }) {
 
       <div className="grid grid-cols-2 gap-3">
         <Field label="Precio (MXN)" hint="Vacío = «Inversión a consultar»." error={errors.priceMxn}>
-          <input name="priceMxn" inputMode="numeric" defaultValue={pkg.priceMxn ?? ""} placeholder="12900" className={input} />
+          <input name="priceMxn" inputMode="numeric" defaultValue={pkg.priceMxn ?? ""} placeholder="10000" className={input} />
         </Field>
         {isCollection && (
           <Field label="Horas" error={errors.hours}>
