@@ -72,8 +72,8 @@ notice). Status as of 2026-12-08. Tick items as they're done.
      `ADMIN_PASSWORD_HASH`, `LEAD_IP_SALT`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`,
      `META_CAPI_ACCESS_TOKEN`. Preview-only for verification: `META_TEST_EVENT_CODE`, `TRACKING_PREVIEW=on`.
      `DATABASE_URL_UNPOOLED` is only for migrations (GitHub workflow), not needed in Cloudflare.
-   - **Database driver** (session 3): on Workers, use Neon's serverless driver per request instead of a
-     shared `pg` pool (a pool can't be shared across Workers requests).
+   - **Database driver** (session 3, done): the app talks to Neon over HTTP (`@neondatabase/serverless`),
+     nothing shared between requests. The admin password hash fits the free plan's 10 ms CPU limit (ADR 0009).
    - Where each value comes from (session 3):
      - `DATABASE_URL`: Neon → Connect → **Connection pooling on** (host contains `-pooler`).
      - `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`: Cloudinary

@@ -9,7 +9,7 @@ export async function isAdmin(): Promise<boolean> {
 }
 
 /**
- * Call at the top of every admin page and admin Server Action. `proxy.ts` also checks, but
+ * Call at the top of every admin page and admin Server Action. `middleware.ts` also checks, but
  * Server Actions can be called directly, so each one must check for itself.
  */
 export async function requireAdmin(): Promise<void> {

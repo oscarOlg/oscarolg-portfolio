@@ -1,5 +1,5 @@
 // Signed session token for the admin cookie (ADR 0009). Uses Web Crypto only, so it runs in
-// `proxy.ts` as well as in Server Components.
+// `middleware.ts` (edge) as well as in Server Components.
 //
 // Format: `<payload>.<signature>`, both base64url. The payload is `{"exp":<unix seconds>}`.
 // The signature is HMAC-SHA256(payload, AUTH_SECRET): without the secret nobody can make a

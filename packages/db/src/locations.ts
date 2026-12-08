@@ -1,5 +1,6 @@
-import { and, asc, eq, max } from "drizzle-orm";
+import { asc, eq, max } from "drizzle-orm";
 import type { Db } from "./client";
+import { setPositions, swapped } from "./order";
 import { type Location, type NewLocation, type PhotoRef, locations, photos } from "./schema";
 
 export type LocationWithPhoto = Location & { photo: PhotoRef | null };
@@ -69,22 +70,15 @@ export async function deleteLocation(db: Db, id: string): Promise<void> {
 
 /** Moves a place one step within its category and renumbers 0..n-1. */
 export async function moveLocation(db: Db, id: string, direction: "up" | "down"): Promise<void> {
-  await db.transaction(async (tx) => {
-    const [target] = await tx.select().from(locations).where(eq(locations.id, id)).limit(1);
-    if (!target) return;
-    const list = await tx
-      .select({ id: locations.id })
-      .from(locations)
-      .where(eq(locations.category, target.category))
-      .orderBy(asc(locations.position), asc(locations.name));
-    const i = list.findIndex((l) => l.id === id);
-    const j = direction === "up" ? i - 1 : i + 1;
-    if (j < 0 || j >= list.length) return;
-    [list[i], list[j]] = [list[j]!, list[i]!];
-    for (const [position, l] of list.entries()) {
-      await tx.update(locations).set({ position }).where(and(eq(locations.id, l.id)));
-    }
-  });
+  const [target] = await db.select().from(locations).where(eq(locations.id, id)).limit(1);
+  if (!target) return;
+  const list = await db
+    .select({ id: locations.id })
+    .from(locations)
+    .where(eq(locations.category, target.category))
+    .orderBy(asc(locations.position), asc(locations.name));
+  const next = swapped(list.map((l) => l.id), id, direction);
+  if (next) await setPositions(db, locations, next);
 }
 
 /** Seed: inserts places whose slug isn't in the DB yet. Never overwrites edits. */

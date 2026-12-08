@@ -8,10 +8,26 @@ const SECRET = "test-secret-that-is-at-least-32-characters-long";
 describe("password", () => {
   it("verifies the right password and rejects others", async () => {
     const stored = await hashPassword("contraseña larga de prueba");
-    expect(stored).toMatch(/^scrypt:16384:8:1:[\w-]+:[\w-]+$/);
+    expect(stored).toMatch(/^pbkdf2-sha256:20000:[\w-]+:[\w-]+$/);
     expect(await verifyPassword("contraseña larga de prueba", stored)).toBe(true);
     expect(await verifyPassword("otra", stored)).toBe(false);
     expect(await verifyPassword("x", "not-a-hash")).toBe(false);
+  });
+
+  it("rejects tampered or unknown hashes without burning CPU", async () => {
+    const stored = await hashPassword("abc");
+    const [, , salt, hash] = stored.split(":");
+    expect(await verifyPassword("abc", `pbkdf2-sha256:999999999:${salt}:${hash}`)).toBe(false);
+    expect(await verifyPassword("abc", `scrypt:16384:8:1:${salt}:${hash}`)).toBe(false);
+    expect(await verifyPassword("abc", `pbkdf2-sha256:20000:!!!:${hash}`)).toBe(false);
+  });
+
+  it("stays well under Cloudflare's 10 ms CPU budget", async () => {
+    const stored = await hashPassword("una contraseña larga");
+    const start = process.cpuUsage();
+    await verifyPassword("una contraseña larga", stored);
+    const used = process.cpuUsage(start);
+    expect((used.user + used.system) / 1000).toBeLessThan(10);
   });
 
   it("uses a new salt each time", async () => {
