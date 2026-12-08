@@ -60,6 +60,9 @@ Node 24 (`.nvmrc`, same as Vercel), pnpm 10 (`packageManager` in package.json).
 - Ask before anything that costs money, touches external accounts, or changes the live site (`legacy/`).
 - **Pilots** (highlight film, photo booth) stay off the public site and packages until Oscar says otherwise.
 - Business decisions he gives you go to the private Drive docs (see Privacy). Technical decisions go in an ADR.
+- **Record a decision the moment Oscar makes it**, in the same turn: technical → ADR + the Decisions table in
+  `docs/plan/README.md` (pushed); business → the Drive doc. Then message the planning session so other
+  sessions don't ask him again. Before asking Oscar anything, check the Decisions table first.
 - When you finish a piece of work, run `/session-wrapup`. Before a PR is merged, run `/ready-to-merge`.
 - Status of every workstream: `docs/plan/STATUS.md`. Keep your row current.
 
