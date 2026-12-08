@@ -52,6 +52,20 @@ Node 24 (`.nvmrc`, same as Vercel), pnpm 10 (`packageManager` in package.json).
 - Commit messages: Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `ci:`).
 - Branches: one per session/task. PRs go into `main`. CI must be green (`.github/workflows/`).
 
+## Working with Oscar
+- Oscar runs the business alone and often reads on his **phone**. He can't review diffs there.
+- Summaries: plain language, short, no jargon (or explain it in a few words). Use English, unless he writes in Spanish.
+- **Always include the Vercel preview link** for the branch you worked on (see `/session-wrapup`), and
+  end with a **"Waiting on you"** list, or "Nothing waiting on you".
+- Ask before anything that costs money, touches external accounts, or changes the live site (`legacy/`).
+- **Pilots** (highlight film, photo booth) stay off the public site and packages until Oscar says otherwise.
+- Business decisions he gives you go to the private Drive docs (see Privacy). Technical decisions go in an ADR.
+- **Record a decision the moment Oscar makes it**, in the same turn: technical → ADR + the Decisions table in
+  `docs/plan/README.md` (pushed); business → the Drive doc. Then message the planning session so other
+  sessions don't ask him again. Before asking Oscar anything, check the Decisions table first.
+- When you finish a piece of work, run `/session-wrapup`. Before a PR is merged, run `/ready-to-merge`.
+- Status of every workstream: `docs/plan/STATUS.md`. Keep your row current.
+
 ## Privacy: this repo is public
 - No secrets in code. Env vars go in Vercel (and `.env.local`, which is git-ignored).
 - No pricing strategy, sales scripts, client data or contracts in the repo. Public brand rules live
@@ -68,6 +82,8 @@ Node 24 (`.nvmrc`, same as Vercel), pnpm 10 (`packageManager` in package.json).
   `copywriter-es` (Spanish copy in brand voice, with English variant).
 - Skills (`.claude/skills/`):
   - `/prelaunch-check`: before merging a release or switching the domain.
+  - `/session-wrapup`: at the end of a piece of work. Updates `docs/plan/STATUS.md` and writes Oscar's summary with the preview link.
+  - `/ready-to-merge`: before Oscar merges a PR. Checks, review, preview link, and a plain summary on the PR.
   - `vercel-react-best-practices`: when writing or reviewing React/Next.js code (performance rules).
   - `web-design-guidelines`: when reviewing UI code for accessibility/UX (project overrides at the end of it).
   - `turborepo`: when changing `turbo.json`, workspace scripts or CI.

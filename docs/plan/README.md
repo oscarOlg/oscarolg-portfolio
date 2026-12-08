@@ -136,7 +136,7 @@ Session 1 should finish before 2, 3 and the code part of 5.
 | [0004](../adr/0004-monorepo-layout-and-legacy-cutover.md) | Live site moves unchanged to `legacy/` (npm, outside the workspace); Vercel Root Directory → `legacy` at merge | Accepted |
 | [0005](../adr/0005-ci-pipeline.md) | GitHub Actions + Turborepo `--affected`; legacy lint/tests non-blocking | Accepted |
 | [0006](../adr/0006-claude-code-setup.md) | CLAUDE.md files for knowledge; 2 subagents + `/prelaunch-check`; Copilot agents removed | Accepted |
-| [0007](../adr/0007-hosting-plan.md) | Stay on Vercel Hobby for now; choose Pro or Cloudflare before launch | Proposed |
+| [0007](../adr/0007-hosting-plan.md) | Photo site on Cloudflare Workers (free, OpenNext); `apps/dev` stays on Vercel Hobby | Accepted |
 | [0008](../adr/0008-photo-site-contracts.md) | Photo site ↔ backend contracts: Cloudinary `next/image` loader, one `submitLead` Server Action, campaign config shape | Accepted |
 | [0009](../adr/0009-admin-auth.md) | Admin login: one scrypt-hashed password + signed cookie, no auth library | Accepted |
 | [0010](../adr/0010-client-galleries.md) | Client galleries: replace Pixieset with own galleries on Cloudflare R2 (session 3, phase 2) | Accepted |
@@ -153,8 +153,8 @@ Session 1 should finish before 2, 3 and the code part of 5.
 - [x] The repo **stays public** (Oscar's decision, Dec 2026), so recruiters can see the code, history and CI.
       Real business figures and the business docs live in Google Drive. The old git history still
       contains the April 2026 docs, and Oscar accepted that (low risk).
-- [x] Vercel plan: on **Hobby** (free), keeping costs low for now → [ADR 0007](../adr/0007-hosting-plan.md)
-      (decide Pro vs Cloudflare before the photo-site launch).
+- [x] Hosting: the photo site goes to **Cloudflare Workers, free plan** (Oscar, 2026-12-08);
+      the dev portfolio stays on Vercel Hobby → [ADR 0007](../adr/0007-hosting-plan.md).
 - [x] Private business docs → **Google Drive**: `Recursos para negocio / Estrategia y docs del sitio
       (antes en GitHub)`. These are archived old versions. Sessions 4 and 6 review them with Oscar and
       write current versions there. Old technical/analytics notes → `legacy/docs/archive/`.
