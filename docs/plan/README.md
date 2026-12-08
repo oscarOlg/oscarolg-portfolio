@@ -149,7 +149,9 @@ Session 1 should finish before 2, 3 and the code part of 5.
 - [x] Google Drive is connected (sessions can read contracts and private docs).
 - [x] The repo **stays public** (Oscar's decision, Dec 2026), so recruiters can see the code, history and CI.
       Real business figures and the business docs live in Google Drive. The old git history still
-      contains the April 2026 docs, and Oscar accepted that (low risk).
+      contains the April 2026 docs and the early December 2026 plan drafts with figures. Oscar accepted
+      both (2026-12-08): low risk, figures go stale, and rewriting history would disrupt every branch.
+      Don't rewrite history for this.
 - [x] Hosting: the photo site goes to **Cloudflare Workers, free plan** (Oscar, 2026-12-08);
       the dev portfolio stays on Vercel Hobby → [ADR 0007](../adr/0007-hosting-plan.md).
 - [x] Private business docs → **Google Drive**: `Recursos para negocio / Estrategia y docs del sitio
