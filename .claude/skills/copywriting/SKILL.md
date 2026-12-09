@@ -341,3 +341,6 @@ For headlines and CTAs, provide 2-3 options:
 **If the [designskills](https://github.com/zstvns/design-skills) library is installed**, hand off the visual work:
 
 - **web-design**: For designing and building the page from the finished copy
+
+---
+_Vendored from coreyhaines31/marketingskills@68882ca (MIT, see `.claude/skills/LICENSE-marketingskills`). Reviewed 2026-12-03. Update on purpose and review the diff._

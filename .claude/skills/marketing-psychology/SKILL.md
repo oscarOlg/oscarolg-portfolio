@@ -453,3 +453,6 @@ When facing a marketing challenge, consider:
 - **popups**: Use triggers and psychology in popups
 - **pricing-page optimization**: See cro for pricing psychology
 - **ab-testing**: Test psychological hypotheses
+
+---
+_Vendored from coreyhaines31/marketingskills@68882ca (MIT, see `.claude/skills/LICENSE-marketingskills`). Reviewed 2026-12-03. Update on purpose and review the diff._

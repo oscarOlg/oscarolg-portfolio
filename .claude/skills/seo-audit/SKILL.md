@@ -496,3 +496,6 @@ Same format as above
 - **schema**: For implementing structured data
 - **cro**: For optimizing pages for conversion (not just ranking)
 - **analytics**: For measuring SEO performance
+
+---
+_Vendored from coreyhaines31/marketingskills@68882ca (MIT, see `.claude/skills/LICENSE-marketingskills`). Reviewed 2026-12-03. Update on purpose and review the diff._
