@@ -84,6 +84,7 @@ Node 24 (`.nvmrc`, same as Vercel), pnpm 10 (`packageManager` in package.json).
   - `/prelaunch-check`: before merging a release or switching the domain.
   - `/session-wrapup`: at the end of a piece of work. Updates `docs/plan/STATUS.md` and writes Oscar's summary with the preview link.
   - `/ready-to-merge`: before Oscar merges a PR. Checks, review, preview link, and a plain summary on the PR.
+  - `/audit`: audit session only. Checks other sessions for rule breaks, unrecorded decisions, scope creep and wasted work.
   - `vercel-react-best-practices`: when writing or reviewing React/Next.js code (performance rules).
   - `web-design-guidelines`: when reviewing UI code for accessibility/UX (project overrides at the end of it).
   - `turborepo`: when changing `turbo.json`, workspace scripts or CI.
