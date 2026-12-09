@@ -32,3 +32,16 @@ Early: no SAT registration or T&C yet; a few contracts exist in Google Drive. Or
 
 ## Output
 Templates and checklists stored privately (decision pending: private repo / Drive / Claude Project).
+
+## Carried over from the old `business-strategy` agent (removed in session 1)
+Questions to keep asking when reviewing the business:
+- Who is the ideal client, and are we reaching them?
+- Where in the funnel do we lose leads?
+- Are prices positioned well for the perceived value? Are add-ons/upsells clear?
+- Does the site communicate the promise and what makes Oscar different?
+- Does the about/services/portfolio content support the sales conversation?
+
+## Review business rules and prices (with Oscar)
+`BUSINESS_RULES` and `PACKAGES` are now in Google Drive (same folder as session 4's docs). Their prices
+disagree with the live site. Confirm the current collections and prices with Oscar, update the Drive
+docs, and then (session 2/3) put the confirmed prices in the DB/admin. Never put the sales tactics in the repo.

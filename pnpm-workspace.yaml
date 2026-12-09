@@ -1,0 +1,9 @@
+# legacy/ is intentionally NOT a workspace: it keeps its own npm lockfile
+# and keeps serving www.oscarolgphoto.com until apps/photo replaces it.
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Packages allowed to run install scripts (pnpm blocks them by default).
+onlyBuiltDependencies:
+  - sharp

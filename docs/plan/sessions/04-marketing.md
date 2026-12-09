@@ -7,8 +7,9 @@ Know exactly which ads and channels produce **booked weddings**, and open a paid
 channel. Mostly strategy and content; code parts are coordinated with sessions 2–3.
 
 ## Reality check
-Budget is 250–500 MXN/month. Don't design a big-budget ads system. Priority order:
-1. **The giveaway funnel is the proven channel** (most of the 7 bookings). Measure it:
+The ad budget is very small (real figures in the private Drive doc "Números del negocio").
+Don't design a big-budget ads system. Priority order:
+1. **The giveaway funnel is the proven channel** (most bookings come from it). Measure it:
    ad spend → entries → free sessions → bookings; improve the ad, page and follow-up.
    Then design new dynamics with the same mechanics (portrait minis, XV, San Valentín).
 2. Local SEO + Google Business Profile + reviews (Track D) — free, compounding.
@@ -16,13 +17,10 @@ Budget is 250–500 MXN/month. Don't design a big-budget ads system. Priority or
 4. Instagram/Reels content plan.
 5. Small, focused Meta campaigns (click-to-WhatsApp) with a clear test per month.
 
-## Giveaway baseline (per 1-week campaign, Oscar's estimate)
-| Step | Count | Drop |
-|---|---|---|
-| Entries | 5–10 | — |
-| Offered a session ("winners") | almost all | ~0% |
-| Reply to congratulations + book video call | 4–5 | **~30–50% lost here** |
-| Free session → wedding booked | ? | to measure |
+## Giveaway baseline
+Steps: entries → offered a session ("winners", almost all) → reply to the congratulations and book
+the video call → free session → wedding booked. Oscar's per-campaign counts are in the private Drive
+doc "Números del negocio". The biggest drop is at the congratulations reply.
 
 Ideas to test:
 - **Biggest leak = the congratulations reply.** Reply within minutes, send a voice note,
@@ -66,3 +64,18 @@ Ideas to test:
   before connecting an ad account; CSV exports are enough to start.
 - A monthly scheduled Claude session can produce a report from the exports you drop in the repo
   (private folder) or share in chat.
+
+## Carried over from the old `marketing-analytics` agent (removed in session 1)
+Events the live site actually sends today (`legacy/src/lib/analytics.ts`), used by the giveaway funnel.
+Start from these, not from the old 40+ event plan:
+`trackCampaignLandingView`, `trackLeadFormView`, `trackLeadFormStarted`, `trackLeadFormFieldFilled`,
+`trackLeadFormCompleted`, `trackLeadFormSubmitted`, `trackLeadFormWhatsAppOpened`, `trackLeadFormError`,
+`trackCTAClick`, `trackCampaignSignup`. UTM parameters (`utm_source/medium/campaign/content/term`) are captured.
+Persona and tone notes now live in `docs/brand/guidelines.md`.
+
+## Review the old campaign docs (with Oscar)
+The old giveaway playbook and the WhatsApp/call templates are in Google Drive
+(`Recursos para negocio / Estrategia y docs del sitio (antes en GitHub)`, files starting with `ARCHIVO –`).
+They were written in April 2026 for a much bigger ad budget than the real one, so their projections are unrealistic.
+Keep what matches what Oscar really does (free session as the sales meeting, fast WhatsApp reply)
+and write a current one-page playbook in the same Drive folder.

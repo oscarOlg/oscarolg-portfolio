@@ -1,0 +1,69 @@
+name: Database (migrate + seed)
+
+# Run by hand from GitHub → Actions → "Database (migrate + seed)" → Run workflow.
+# Applies the SQL migrations in packages/db/migrations to the Neon database and, if asked,
+# loads the starter content (campaigns + wedding collections without prices). Both steps are
+# safe to repeat: applied migrations are skipped and the seed never overwrites existing rows.
+#
+# Needs the repository secret DATABASE_URL_UNPOOLED: Neon's *direct* connection string
+# (Neon → Connect → "Connection pooling" off). Secrets are hidden in logs and never in the repo.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch with the database code"
+        required: true
+        default: "claude/03-backend-admin"
+      seed:
+        description: "Also load starter content (campaigns, wedding collections)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: db-setup
+  cancel-in-progress: false # never stop a migration halfway
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    name: Migrate${{ inputs.seed && ' + seed' || '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Check the secret is set
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: |
+          if [ -z "$DATABASE_URL_UNPOOLED" ]; then
+            echo "::error::Add the repository secret DATABASE_URL_UNPOOLED first (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+
+      - name: Apply migrations
+        working-directory: packages/db
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: pnpm db:migrate
+
+      - name: Load starter content
+        if: ${{ inputs.seed }}
+        working-directory: apps/photo
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL_UNPOOLED }}
+        run: pnpm db:seed

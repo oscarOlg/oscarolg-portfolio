@@ -20,10 +20,14 @@ session** with a brief in [`sessions/`](./sessions). This file and the ADRs in
 ## Business snapshot (Dec 2026)
 
 - Live site: **www.oscarolgphoto.com**
-- Meta ad spend: **250–500 MXN / month** (cost per lead unknown).
-- Weddings: **4 in 2026**, **3 already booked for 2027**. Portraits: collaborations only.
-- Average wedding: **~10,000 MXN** → ~70,000 MXN booked from ~3,000–6,000 MXN/year of ads.
-- Early stage: no SAT registration or terms & conditions yet; some contracts exist in Google Drive.
+- Small one-person business: a handful of weddings a year, booked well ahead. Portraits are
+  collaborations only so far (no paid portrait leads yet).
+- Very small monthly Meta Ads budget. It's tiny, but the return on it is high, because one booked
+  wedding pays for years of ads.
+- Early stage: legal/admin basics (contracts, terms) are still being set up (session 6).
+
+> Real figures (revenue, ad spend, bookings, conversion rates) are private:
+> Google Drive → `Recursos para negocio / Estrategia y docs del sitio (antes en GitHub) / Números del negocio (privado)`. Sessions read them with the Google Drive connector. Don't copy them into this repo.
 
 ### The funnel that works (protect it!)
 ```
@@ -129,23 +133,28 @@ Session 1 should finish before 2, 3 and the code part of 5.
 | [0001](../adr/0001-rebuild-as-monorepo.md) | Rebuild in this repo as a pnpm/Turborepo monorepo | Accepted |
 | [0002](../adr/0002-content-and-media.md) | Drop Sanity; Postgres + Cloudinary + in-repo copy; own `/admin` | Proposed |
 | [0003](../adr/0003-dev-portfolio-location.md) | Dev portfolio = `apps/dev` on a free subdomain | Proposed |
+| [0004](../adr/0004-monorepo-layout-and-legacy-cutover.md) | Live site moves unchanged to `legacy/` (npm, outside the workspace); Vercel Root Directory → `legacy` at merge | Accepted |
+| [0005](../adr/0005-ci-pipeline.md) | GitHub Actions + Turborepo `--affected`; legacy lint/tests non-blocking | Accepted |
+| [0006](../adr/0006-claude-code-setup.md) | CLAUDE.md files for knowledge; 2 subagents + `/prelaunch-check`; Copilot agents removed | Accepted |
+| [0007](../adr/0007-hosting-plan.md) | Photo site on Cloudflare Workers (free, OpenNext); `apps/dev` stays on Vercel Hobby | Accepted |
 
 ## Open questions (for Oscar)
 
 - [x] Live domain: www.oscarolgphoto.com
-- [x] Bookings come mostly from the giveaway landing page; average ~10,000 MXN.
-- [x] Giveaway numbers (per 1-week campaign): 5–10 entries → almost all "win" → 4–5 reply and
-      book the video call → free session → some book a wedding.
-- [x] Giveaway campaigns run about every 2 months (~6/year), ad copy already "5 winning couples…".
-      Rough math: ~6 × 4–5 calls ≈ 25–30 calls/year → most of 7 weddings ≈ **~1 in 4 calls books**.
+- [x] Bookings come mostly from the giveaway landing page.
+- [x] Giveaway funnel: entries → almost all "win" → some reply and book the video call → free
+      session → a good share book a wedding. Campaigns run about every 2 months.
+      Real counts and conversion rates: private Drive doc (see Business snapshot).
 - [ ] Oscar has his own leads → conversion method for the giveaway; share it in session 4.
-- [ ] Connect Google Drive so sessions can read the existing contracts.
-- [ ] Is the repo public today? (Recruiters need it public → see "private business docs" below.)
-- [ ] Vercel plan: the free **Hobby** plan is meant for non-commercial use. A business site
-      should be checked against Vercel's current terms (Pro plan, or Cloudflare/Netlify free tiers).
-- [ ] Private business docs: pricing psychology (`BUISNESS_RULES.md`, packages, campaign docs)
-      should **not** be in a public repo. Where should they live? (Private repo, Google Drive,
-      or a Claude Project.)
+- [x] Google Drive is connected (sessions can read contracts and private docs).
+- [x] The repo **stays public** (Oscar's decision, Dec 2026), so recruiters can see the code, history and CI.
+      Real business figures and the business docs live in Google Drive. The old git history still
+      contains the April 2026 docs, and Oscar accepted that (low risk).
+- [x] Hosting: the photo site goes to **Cloudflare Workers, free plan** (Oscar, 2026-12-08);
+      the dev portfolio stays on Vercel Hobby → [ADR 0007](../adr/0007-hosting-plan.md).
+- [x] Private business docs → **Google Drive**: `Recursos para negocio / Estrategia y docs del sitio
+      (antes en GitHub)`. These are archived old versions. Sessions 4 and 6 review them with Oscar and
+      write current versions there. Old technical/analytics notes → `legacy/docs/archive/`.
 
 ## Explainers (plain-language)
 
