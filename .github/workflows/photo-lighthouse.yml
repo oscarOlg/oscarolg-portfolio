@@ -1,0 +1,48 @@
+name: Photo site · Lighthouse
+
+# Mobile Lighthouse on the key pages of apps/photo for every PR that touches it.
+# Accessibility < 90 or layout shift > 0.1 fails the check; performance/SEO/best-practices
+# below 90 (and LCP > 2.5 s) are warnings. Reports are attached to the run as an artifact.
+on:
+  pull_request:
+    paths:
+      - "apps/photo/**"
+      - "packages/ui/**"
+      - "packages/db/**"
+      - ".github/workflows/photo-lighthouse.yml"
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: Lighthouse (mobile)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Public business number is not needed for the audit; any digits work.
+      NEXT_PUBLIC_WHATSAPP_NUMBER: "520000000000"
+      # Audit the site as it will be indexed after launch.
+      SITE_INDEXING: "on"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm turbo run build --filter photo
+      - name: Run Lighthouse CI
+        working-directory: apps/photo
+        run: npx -y @lhci/cli@0.16.1 autorun
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: apps/photo/.lighthouseci
+          retention-days: 14

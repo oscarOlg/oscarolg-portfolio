@@ -1,9 +1,26 @@
 /*
- * Shared design tokens (Tailwind v4 @theme). Placeholder values — session 2 sets the real brand.
+ * Shared design tokens (Tailwind v4 @theme). Brand: docs/brand/guidelines.md.
  * Apps import this after `@import "tailwindcss";` and add `@source` for this package.
+ * Fonts: apps load Playfair Display + Lato with next/font and expose them as
+ * --font-playfair and --font-lato on <html>.
  */
 @theme {
-  --color-paper: #f9f8f6;
-  --color-ink: #2c2c2c;
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  /* Surfaces */
+  --color-paper: #f9f8f6; /* warm off-white page background */
+  --color-sand: #f1eee9; /* alternate section background */
+  --color-line: #ddd7cf; /* borders, dividers, input underline */
+
+  /* Text */
+  --color-ink: #2c2c2c; /* headings and body (13.4:1 on paper) */
+  --color-muted: #5c5752; /* secondary text (6.9:1 on paper) */
+
+  /* Accent: light steel blue from the current site */
+  --color-accent: #9cb4c4; /* backgrounds/decoration only, ink text on it is 6.6:1 */
+  --color-accent-ink: #3f5b6e; /* accent for text and links (6.8:1 on paper) */
+
+  /* Feedback */
+  --color-error: #a32d2d; /* 6.6:1 on paper */
+
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
 }

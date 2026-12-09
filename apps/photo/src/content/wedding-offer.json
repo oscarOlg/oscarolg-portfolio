@@ -1,0 +1,193 @@
+{
+  "$comment": "Wedding collections and extras WITHOUT prices. Real prices live only in the production DB (packages table, session 3) and are edited in /admin. Until then the page shows 'Inversión a consultar'.",
+  "hero": {
+    "mobile": {
+      "cloudinaryId": "sanity/7b8aa89dbdf48b714d7ef4f18b0ff77f92fcc151",
+      "width": 1365,
+      "height": 2048,
+      "altEs": "Primer baile bajo luces colgantes",
+      "altEn": "First dance under hanging lights"
+    },
+    "desktop": {
+      "cloudinaryId": "sanity/0b9a06ae684cf1533efefac01b66f74612356579",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios besándose frente a una puerta de herrería",
+      "altEn": "Bride and groom kissing in front of a wrought-iron door"
+    }
+  },
+  "strip": [
+    {
+      "cloudinaryId": "sanity/c00eac56dc0562ddf7400a587c2e00e4681bc5a1",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios con sus damas y padrinos en el jardín",
+      "altEn": "Bride and groom with their wedding party in the garden"
+    },
+    {
+      "cloudinaryId": "sanity/84612ecf9b72c30bb6dc43cfea09702477b30d19",
+      "width": 1366,
+      "height": 2048,
+      "altEs": "Novios besándose, él de saco blanco",
+      "altEn": "Bride and groom kissing, he is wearing a white jacket"
+    },
+    {
+      "cloudinaryId": "sanity/80a08cad7c9b61c92ce7d6163314085eb0521a18",
+      "width": 1365,
+      "height": 2048,
+      "altEs": "Novia sonriendo a la cámara abrazada del novio",
+      "altEn": "Bride smiling at the camera in the groom's arms"
+    }
+  ],
+  "collections": [
+    {
+      "slug": "esencial",
+      "name": {
+        "es": "Esencial",
+        "en": "Essential"
+      },
+      "tagline": {
+        "es": "Enfoque ágil",
+        "en": "Agile focus"
+      },
+      "hours": 6,
+      "priceMxn": null,
+      "highlighted": false,
+      "engagementIncluded": false,
+      "features": {
+        "es": [
+          "Ceremonia",
+          "Sesión de pareja el día de la boda",
+          "Momentos importantes de la recepción",
+          "Galería digital privada en alta resolución"
+        ],
+        "en": [
+          "Ceremony",
+          "Couple portraits on the wedding day",
+          "Key reception moments",
+          "Private high-resolution digital gallery"
+        ]
+      }
+    },
+    {
+      "slug": "clasica",
+      "name": {
+        "es": "Clásica",
+        "en": "Classic"
+      },
+      "tagline": {
+        "es": "La inversión inteligente",
+        "en": "The smart investment"
+      },
+      "hours": 8,
+      "priceMxn": null,
+      "highlighted": true,
+      "engagementIncluded": true,
+      "features": {
+        "es": [
+          "Últimos detalles del arreglo",
+          "Ceremonia",
+          "Sesión de pareja el día de la boda",
+          "Cobertura principal de la recepción",
+          "50 fotos impresas (4×6″) y 2 ampliaciones (8×10″)",
+          "Galería digital privada en alta resolución"
+        ],
+        "en": [
+          "Final getting-ready details",
+          "Ceremony",
+          "Couple portraits on the wedding day",
+          "Main reception coverage",
+          "50 printed photos (4×6″) and 2 enlargements (8×10″)",
+          "Private high-resolution digital gallery"
+        ]
+      }
+    },
+    {
+      "slug": "signature",
+      "name": {
+        "es": "Signature",
+        "en": "Signature"
+      },
+      "tagline": {
+        "es": "El legado completo",
+        "en": "The complete legacy"
+      },
+      "hours": 10,
+      "priceMxn": null,
+      "highlighted": false,
+      "engagementIncluded": true,
+      "features": {
+        "es": [
+          "Preparativos completos",
+          "Ceremonia",
+          "Sesión de pareja el día de la boda",
+          "Cobertura total de la recepción",
+          "50 fotos impresas (4×6″) y 2 ampliaciones (8×10″)",
+          "Photobook premium 10×10",
+          "Adelanto de 30 fotos al día siguiente",
+          "Galería digital privada en alta resolución"
+        ],
+        "en": [
+          "Full getting-ready coverage",
+          "Ceremony",
+          "Couple portraits on the wedding day",
+          "Complete reception coverage",
+          "50 printed photos (4×6″) and 2 enlargements (8×10″)",
+          "Premium 10×10 photobook",
+          "30-photo sneak peek the next day",
+          "Private high-resolution digital gallery"
+        ]
+      }
+    }
+  ],
+  "extras": [
+    {
+      "slug": "hora-extra",
+      "name": {
+        "es": "Hora extra",
+        "en": "Extra hour"
+      },
+      "note": {
+        "es": "Para que nada se quede fuera.",
+        "en": "So nothing gets left out."
+      },
+      "priceMxn": null
+    },
+    {
+      "slug": "photobook",
+      "name": {
+        "es": "Photobook",
+        "en": "Photobook"
+      },
+      "note": {
+        "es": "En 10×10 o 10×12.",
+        "en": "In 10×10 or 10×12."
+      },
+      "priceMxn": null
+    },
+    {
+      "slug": "album-papas",
+      "name": {
+        "es": "Álbum para papás",
+        "en": "Parents' album"
+      },
+      "note": {
+        "es": "Un álbum de recuerdos para su familia.",
+        "en": "A keepsake album for your family."
+      },
+      "priceMxn": null
+    },
+    {
+      "slug": "sesion-compromiso",
+      "name": {
+        "es": "Sesión de compromiso",
+        "en": "Engagement session"
+      },
+      "note": {
+        "es": "Para Esencial. Ya viene incluida en Clásica y Signature.",
+        "en": "For Essential. Already included in Classic and Signature."
+      },
+      "priceMxn": null
+    }
+  ]
+}
