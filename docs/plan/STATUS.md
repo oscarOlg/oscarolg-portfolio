@@ -9,7 +9,7 @@ _Last full update: 2026-12-08 (planning session)_
 ## Overall
 - **Next milestone:** launch the new photo site (`apps/photo`) in place of `legacy/`.
 - **Hosting decided:** photo site → Cloudflare Workers, free plan (ADR 0007). Session 2 adapts it.
-- **Blocking launch:** Cloudflare adaptation + account, prices in `/admin/paquetes`, privacy notice text,
+- **Blocking launch:** Cloudflare project setup (account, KV + D1 done), prices in `/admin/paquetes`, privacy notice text,
   tracking on the new site, then merging branches 02 + 03 after `/ready-to-merge`.
 - **Pilots (not public):** highlight film, editorial photo booth (first pilot at a wedding on 21 Dec 2026).
 
@@ -19,8 +19,8 @@ _Last full update: 2026-12-08 (planning session)_
 |---|---|---|---|---|---|---|---|
 | 0 | Planning | `claude/photography-business-portfolio-e04y96` | Active | 2026-12-08 | Relay decisions, keep plan in sync | — | — |
 | 1 | Platform & AI setup | `claude/01-platform-setup` | ✅ Done (PR #20 merged) | 2026-12-03 | — | GitHub ruleset target → default branch (if not done) | — |
-| 2 | Photo site | `claude/02-photo-site` | Feature-complete for launch | 2026-12-07 | Adapt `apps/photo` to Cloudflare (ADR 0007), update launch checklist | Cloudflare account (free); locations list (if still open) | [photo preview](https://oscarolg-photo-git-claude-02-photo-site-oscarolgs-projects.vercel.app) |
-| 3 | Backend & admin | `claude/03-backend-admin` | In progress, in sync with 02 | 2026-12-04 | Leads/campaigns, then site galleries; client galleries = phase 2 (ADR 0010) | Prices in `/admin/paquetes`; Cloudflare account when phase 2 starts | [photo preview](https://oscarolg-photo-git-claude-03-backend-admin-oscarolgs-projects.vercel.app) |
+| 2 | Photo site | `claude/02-photo-site` | Feature-complete; runs on Cloudflare Workers (tested locally, 1.8 MiB < 3 MiB free limit); tracking built; in PR #23 via 03 | 2026-12-08 | Measure CPU on first Cloudflare deploy; help with launch prep (checklist) | Cloudflare account (free); approve DNS move step by step at launch prep; location photos + Sobre mí photos (in admin) | [photo preview](https://oscarolg-photo-git-claude-02-photo-site-oscarolgs-projects.vercel.app) |
+| 3 | Backend & admin | `claude/03-backend-admin` | Admin done (leads, packages, galleries + iPad upload, site photos, locations, Sanity import); Neon prod DB up; Cloudflare KV + D1 created (no card, ADR 0007); in PR #23 | 2026-12-09 | "Resultados" dashboard after PR #23 merges; client galleries = phase 2 (ADR 0010) | Merge PR #23, then run the Database workflow; Cloudinary account + secrets | [photo preview](https://oscarolg-photo-git-claude-03-backend-admin-oscarolgs-projects.vercel.app) |
 | 4 | Marketing | `claude/04-marketing` | Skills `/new-campaign` + `/campaign-report` done; tracking implemented by 02/03; PR open | 2026-12-09 | Verify Pixel/CAPI/GA4 on a preview with Oscar; review `/admin` Resultados (session 3) | Pixel ID, GA4 ID, CAPI token on the new host; photo booth pilot photos (21 Dec) | docs only |
 | 5 | Dev portfolio | — | Not started | — | Start after the photo site launches | — | — |
 | 6 | Business ops | `claude/06-business-ops` | Packages, pricing, contracts in progress | 2026-12-07 | Privacy notice text; pilot terms for 21 Dec | Photobook cost (Signature reward); confirm booking rewards | docs only |

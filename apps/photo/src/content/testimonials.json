@@ -1,0 +1,28 @@
+{
+  "$comment": "Fixture until testimonials live in the DB (session 3).",
+  "items": [
+    {
+      "id": "analaura-job",
+      "names": "Analaura & Job",
+      "quote": {
+        "es": "No queríamos las típicas fotos posadas y aburridas. Oscar entendió perfecto lo que buscábamos. Las fotos del arreglo y de la fiesta parecen sacadas de una película. ¡100% recomendado!",
+        "en": "We didn't want typical boring posed photos. Oscar understood perfectly what we were looking for. Our photos from the prep and the party look like they came straight out of a movie. Highly recommended!"
+      },
+      "photo": {
+        "cloudinaryId": "sanity/56276d4ead77c6bf1a56ba8a5a1282f2cf306581",
+        "width": 1365,
+        "height": 2048,
+        "altEs": "Analaura y Job sonriendo frente a frente",
+        "altEn": "Analaura and Job smiling face to face"
+      }
+    },
+    {
+      "id": "ketzia-marcos",
+      "names": "Ketzia & Marcos",
+      "quote": {
+        "es": "Oscar logró captar momentos que ni siquiera nos dimos cuenta que estaban pasando. Ver nuestras fotos fue revivir la boda completa. Su estilo es súper natural y nos hizo sentir muy cómodos.",
+        "en": "Oscar captured moments we didn't even notice were happening. Seeing our photos was like reliving our whole wedding. His style is so natural and he made us feel really comfortable."
+      }
+    }
+  ]
+}

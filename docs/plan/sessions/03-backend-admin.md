@@ -34,6 +34,21 @@ real database. This is also the main **full-stack** showcase for the dev portfol
 You can publish a new wedding gallery from your iPad in under 5 minutes, and every form
 submission appears in `/admin/leads`.
 
+## Phase 2: private client galleries (replaces Pixieset), see [ADR 0010](../../adr/0010-client-galleries.md)
+Start only after phase 1 (campaigns/leads, then website galleries) is done. Oscar keeps Pixieset until
+2–3 pilot deliveries have gone well. Ask Oscar before creating any Cloudflare resources.
+1. **Storage:** private Cloudflare R2 bucket; Postgres keeps metadata only. Signed, short-lived URLs.
+2. **Upload from iPad:** presigned multipart uploads straight to R2; the browser also makes a ~2048 px
+   viewing copy and a ~400 px thumbnail.
+3. **Client gallery:** private link + password, mobile-first, single-photo download, "download all" as
+   ZIP(s) Oscar uploads, 6-month expiry (daily job deletes R2 objects; Drive is the backup).
+4. **Favorites:** couple selects and submits; Oscar copies the file-name list into a Lightroom filter.
+5. **Then:** activity log (views/downloads), emails (ready / favorites submitted / 2-week expiry
+   reminder), highlight-film section (MP4 on R2).
+6. **Later, not phase 2:** live photo-booth gallery (QR code, photos within minutes).
+
+Estimate: 3–4 weeks (must-haves 2–3, extras ~1), plus pilots.
+
 ## Notes
-- Keep Pixieset for delivering galleries to clients; the website only shows curated selects.
+- Until phase 2 replaces it, Pixieset delivers galleries to clients; the website only shows curated selects.
 - Integration tests against a test database (Neon branch) in CI.

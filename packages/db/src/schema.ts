@@ -1,0 +1,327 @@
+// Database schema (Drizzle). One file on purpose: the whole data model fits on one screen.
+// After changing it, run `pnpm --filter @oscarolg/db db:generate` to write a new SQL migration.
+import { sql } from "drizzle-orm";
+import {
+  type AnyPgColumn,
+  boolean,
+  date,
+  index,
+  integer,
+  jsonb,
+  pgEnum,
+  pgTable,
+  primaryKey,
+  unique,
+  smallint,
+  text,
+  timestamp,
+  uuid,
+} from "drizzle-orm/pg-core";
+
+// Shared timestamp columns. `timestamptz` stores an exact moment; the UI formats it per time zone.
+const timestamps = {
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+};
+
+/** Text in both site languages. Spanish is required, English may be filled in later. */
+export type Localized<T = string> = { es: T; en?: T };
+
+/** A photo reference stored inside JSON (campaigns). Same fields as a `photos` row (ADR 0008). */
+export type PhotoRef = {
+  cloudinaryId: string;
+  width: number;
+  height: number;
+  altEs: string;
+  altEn: string;
+};
+
+// ---------------------------------------------------------------------------------------------
+// Campaigns + leads: the giveaway funnel (top priority)
+// ---------------------------------------------------------------------------------------------
+
+/** Built-in form fields (same list as `CORE_FIELDS` in apps/photo). `name` is always shown and required. */
+export const CORE_LEAD_FIELDS = ["name", "partnerName", "phone", "weddingDate", "venue", "message"] as const;
+export type CoreLeadField = (typeof CORE_LEAD_FIELDS)[number];
+
+export const CAMPAIGN_FIELD_KINDS = ["text", "textarea", "date", "month", "tel", "select"] as const;
+export type CampaignFieldKind = (typeof CAMPAIGN_FIELD_KINDS)[number];
+
+/** One extra question in a campaign form. Stored as JSON; answers land in `leads.answers[id]`. */
+export type CampaignFieldConfig = {
+  id: string;
+  kind: CampaignFieldKind;
+  label: Localized;
+  required: boolean;
+  options?: Localized<string[]>;
+};
+
+/** Landing-page text for one language. Shape owned by the photo site (session 2, ADR 0008). */
+export type CampaignCopy = {
+  metaTitle: string;
+  /** Default: the intro. */
+  metaDescription?: string;
+  eyebrow?: string;
+  title: string;
+  intro: string;
+  /** Short line under the intro, e.g. what they win. */
+  prize?: string;
+  /** Button text. Default comes from the site's messages ("Quiero participar"). */
+  cta?: string;
+  stepsTitle: string;
+  steps: string[];
+  formTitle: string;
+  formIntro: string;
+  aboutTitle: string;
+  about: string[];
+  rules?: string;
+};
+
+export const campaigns = pgTable("campaigns", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  slug: text("slug").notNull().unique(),
+  // Free text instead of an enum: a new kind of dynamic must not need a migration.
+  type: text("type").notNull(),
+  active: boolean("active").notNull().default(false),
+  startsAt: timestamp("starts_at", { withTimezone: true }),
+  endsAt: timestamp("ends_at", { withTimezone: true }),
+  copy: jsonb("copy").$type<Localized<CampaignCopy>>().notNull(),
+  images: jsonb("images").$type<{ hero: PhotoRef | null; gallery: PhotoRef[] }>().notNull().default({ hero: null, gallery: [] }),
+  fields: jsonb("fields").$type<CampaignFieldConfig[]>().notNull().default([]),
+  /** Core fields the form shows, in order (a portrait mini-session hides weddingDate). */
+  coreFields: text("core_fields").array().$type<CoreLeadField[]>().notNull().default(sql`'{}'::text[]`),
+  requiredCoreFields: text("required_core_fields").array().$type<CoreLeadField[]>().notNull().default(sql`'{}'::text[]`),
+  whatsappTemplate: jsonb("whatsapp_template").$type<Localized>().notNull(),
+  ...timestamps,
+});
+
+export const LEAD_STATUSES = ["new", "session_offered", "session_done", "booked", "lost"] as const;
+export type LeadStatus = (typeof LEAD_STATUSES)[number];
+export const leadStatus = pgEnum("lead_status", LEAD_STATUSES);
+
+export const leads = pgTable(
+  "leads",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    // Null for the general contact form. Kept if the campaign is deleted (set null) so numbers survive.
+    campaignId: uuid("campaign_id").references(() => campaigns.id, { onDelete: "set null" }),
+    /** "contact" or the campaign slug at the time of the submission. */
+    source: text("source").notNull(),
+    locale: text("locale").notNull(),
+    name: text("name").notNull(),
+    partnerName: text("partner_name"),
+    /** Normalized to E.164 (+52…/+1…) when we could tell the country, else null. */
+    phone: text("phone"),
+    /** Exactly what they typed. */
+    phoneRaw: text("phone_raw"),
+    /** First day of the month when they only knew the month (see `weddingDatePrecision`). */
+    weddingDate: date("wedding_date"),
+    weddingDatePrecision: text("wedding_date_precision").$type<"day" | "month">(),
+    venue: text("venue"),
+    message: text("message"),
+    answers: jsonb("answers").$type<Record<string, string>>().notNull().default({}),
+    status: leadStatus("status").notNull().default("new"),
+    statusChangedAt: timestamp("status_changed_at", { withTimezone: true }).notNull().defaultNow(),
+    /** Oscar's private notes (from /admin). */
+    notes: text("notes"),
+    // Attribution: which ad / link brought them.
+    utmSource: text("utm_source"),
+    utmMedium: text("utm_medium"),
+    utmCampaign: text("utm_campaign"),
+    utmTerm: text("utm_term"),
+    utmContent: text("utm_content"),
+    fbclid: text("fbclid"),
+    // Meta cookies, kept so later events (e.g. "booked") can be sent to the Conversions API.
+    fbp: text("fbp"),
+    fbc: text("fbc"),
+    /** Browser-made UUID shared by Pixel + CAPI. Unique, so a double-tap on "Enviar" saves one lead. */
+    eventId: uuid("event_id").notNull().unique(),
+    /** SHA-256 of IP + secret salt. Only for rate limiting; the raw IP is never stored. */
+    ipHash: text("ip_hash"),
+    ...timestamps,
+  },
+  (t) => [
+    index("leads_created_at_idx").on(t.createdAt),
+    index("leads_status_idx").on(t.status),
+    index("leads_campaign_idx").on(t.campaignId),
+    index("leads_ip_hash_created_at_idx").on(t.ipHash, t.createdAt),
+  ],
+);
+
+/** Generic "this key did something at this time" log, for rate limits (e.g. admin login attempts). */
+export const rateLimitHits = pgTable(
+  "rate_limit_hits",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    key: text("key").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("rate_limit_hits_key_created_at_idx").on(t.key, t.createdAt)],
+);
+
+// ---------------------------------------------------------------------------------------------
+// Portfolio content (managed in /admin)
+// ---------------------------------------------------------------------------------------------
+
+export const GALLERY_TYPES = ["wedding", "portrait", "collab"] as const;
+export type GalleryType = (typeof GALLERY_TYPES)[number];
+export const galleryType = pgEnum("gallery_type", GALLERY_TYPES);
+
+export const galleries = pgTable("galleries", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  slug: text("slug").notNull().unique(),
+  type: galleryType("type").notNull(),
+  titleEs: text("title_es").notNull(),
+  titleEn: text("title_en"),
+  descriptionEs: text("description_es"),
+  descriptionEn: text("description_en"),
+  venue: text("venue"),
+  date: date("date"),
+  // Points at one of this gallery's photos. `AnyPgColumn` breaks the galleries ↔ photos type cycle.
+  coverPhotoId: uuid("cover_photo_id").references((): AnyPgColumn => photos.id, { onDelete: "set null" }),
+  published: boolean("published").notNull().default(false),
+  position: integer("position").notNull().default(0),
+  ...timestamps,
+});
+
+export const photos = pgTable(
+  "photos",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    galleryId: uuid("gallery_id")
+      .notNull()
+      .references(() => galleries.id, { onDelete: "cascade" }),
+    /** Cloudinary public_id, no extension (ADR 0008). */
+    cloudinaryId: text("cloudinary_id").notNull().unique(),
+    /** Size of the asset as stored in Cloudinary (after the 2560 px cap). */
+    width: integer("width").notNull(),
+    height: integer("height").notNull(),
+    altEs: text("alt_es").notNull().default(""),
+    altEn: text("alt_en").notNull().default(""),
+    position: integer("position").notNull().default(0),
+    ...timestamps,
+  },
+  (t) => [index("photos_gallery_position_idx").on(t.galleryId, t.position)],
+);
+
+/** Named places on the site where a hand-picked set of photos appears (ADR 0008). */
+export const PHOTO_SLOTS = [
+  "home-hero-mobile",
+  "home-hero-desktop",
+  "home-gallery",
+  "home-approach",
+  "portfolio",
+  "weddings-hero-mobile",
+  "weddings-hero-desktop",
+  "weddings-strip",
+] as const;
+export type PhotoSlot = (typeof PHOTO_SLOTS)[number];
+
+/**
+ * Which photos appear in which slot, in which order. A separate table (not a column on photos)
+ * because the order is per slot: the home gallery mixes photos from different galleries.
+ */
+export const photoPlacements = pgTable(
+  "photo_placements",
+  {
+    photoId: uuid("photo_id")
+      .notNull()
+      .references(() => photos.id, { onDelete: "cascade" }),
+    slot: text("slot").$type<PhotoSlot>().notNull(),
+    position: integer("position").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.slot, t.photoId] }), index("photo_placements_slot_position_idx").on(t.slot, t.position)],
+);
+
+export const testimonials = pgTable("testimonials", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  names: text("names").notNull(),
+  textEs: text("text_es").notNull(),
+  textEn: text("text_en"),
+  galleryId: uuid("gallery_id").references(() => galleries.id, { onDelete: "set null" }),
+  rating: smallint("rating"),
+  published: boolean("published").notNull().default(false),
+  position: integer("position").notNull().default(0),
+  ...timestamps,
+});
+
+export const PACKAGE_KINDS = ["collection", "extra"] as const;
+export type PackageKind = (typeof PACKAGE_KINDS)[number];
+
+/** What a couple can book: collections (Esencial, Clásica…) and extras (hora extra, photobook…). */
+export const packages = pgTable(
+  "packages",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    /** "wedding" today; "portrait" etc. later. */
+    service: text("service").notNull(),
+    kind: text("kind").$type<PackageKind>().notNull(),
+    slug: text("slug").notNull(),
+    nameEs: text("name_es").notNull(),
+    nameEn: text("name_en"),
+    /** Collections: one short line under the name. */
+    taglineEs: text("tagline_es"),
+    taglineEn: text("tagline_en"),
+    /** Extras: one short line of explanation. */
+    noteEs: text("note_es"),
+    noteEn: text("note_en"),
+    /** Hours of coverage (collections). */
+    hours: smallint("hours"),
+    /** Whole pesos. Null shows "Inversión a consultar". Real prices live only in the production DB. */
+    priceMxn: integer("price_mxn"),
+    /** The "La más elegida" card. */
+    highlighted: boolean("highlighted").notNull().default(false),
+    engagementIncluded: boolean("engagement_included").notNull().default(false),
+    featuresEs: text("features_es").array().notNull().default(sql`'{}'::text[]`),
+    featuresEn: text("features_en").array().notNull().default(sql`'{}'::text[]`),
+    visible: boolean("visible").notNull().default(false),
+    position: integer("position").notNull().default(0),
+    ...timestamps,
+  },
+  (t) => [unique("packages_service_slug_unique").on(t.service, t.slug)],
+);
+
+// ---------------------------------------------------------------------------------------------
+// Photo locations (/locaciones). Category names live in the site's JSON; the DB stores the id.
+// ---------------------------------------------------------------------------------------------
+
+export const LOCATION_COSTS = ["free", "paid_or_permit"] as const;
+export type LocationCost = (typeof LOCATION_COSTS)[number];
+export const BEST_TIMES = ["morning", "midday", "sunset", "any"] as const;
+export type BestTime = (typeof BEST_TIMES)[number];
+
+export const locations = pgTable(
+  "locations",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    slug: text("slug").notNull().unique(),
+    /** Category id from apps/photo/src/content/locations.json (e.g. "naturaleza"). */
+    category: text("category").notNull(),
+    name: text("name").notNull(),
+    mapsUrl: text("maps_url").notNull(),
+    cost: text("cost").$type<LocationCost>(),
+    bestTime: text("best_time").$type<BestTime>(),
+    noteEs: text("note_es"),
+    noteEn: text("note_en"),
+    /** One of Oscar's uploaded photos. Deleting the photo just removes it here. */
+    photoId: uuid("photo_id").references(() => photos.id, { onDelete: "set null" }),
+    visible: boolean("visible").notNull().default(true),
+    position: integer("position").notNull().default(0),
+    ...timestamps,
+  },
+  (t) => [index("locations_category_position_idx").on(t.category, t.position)],
+);
+
+export type CampaignRow = typeof campaigns.$inferSelect;
+export type NewCampaign = typeof campaigns.$inferInsert;
+export type Lead = typeof leads.$inferSelect;
+export type NewLead = typeof leads.$inferInsert;
+export type Gallery = typeof galleries.$inferSelect;
+export type Photo = typeof photos.$inferSelect;
+export type Package = typeof packages.$inferSelect;
+export type Location = typeof locations.$inferSelect;
+export type NewLocation = typeof locations.$inferInsert;
+export type NewPackage = typeof packages.$inferInsert;

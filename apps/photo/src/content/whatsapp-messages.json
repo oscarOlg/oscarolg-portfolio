@@ -1,0 +1,19 @@
+{
+  "$comment": "Pre-written WhatsApp messages for every 'Consultar disponibilidad' button (Oscar + session 4, 2026-12-07). Edit freely; {collection} and {location} are filled in by the page.",
+  "general": {
+    "es": "Hola Oscar, vi tu página y quiero consultar disponibilidad para mi boda 💍\nFecha: __\nLugar: __",
+    "en": "Hi Oscar, I saw your website and I'd like to check your availability for my wedding 💍\nDate: __\nVenue: __"
+  },
+  "collection": {
+    "es": "Hola Oscar, vi tu página y me interesa la colección {collection} 💍\nFecha: __\nLugar: __",
+    "en": "Hi Oscar, I saw your website and I'm interested in the {collection} collection 💍\nDate: __\nVenue: __"
+  },
+  "portfolio": {
+    "es": "Hola Oscar, vi tu portafolio y me encantó. Quiero consultar disponibilidad.\nFecha: __\nLugar: __",
+    "en": "Hi Oscar, I saw your portfolio and loved it. I'd like to check your availability.\nDate: __\nVenue: __"
+  },
+  "location": {
+    "es": "Hola Oscar, vi tus locaciones y me interesa una sesión en {location}.",
+    "en": "Hi Oscar, I saw your locations page and I'm interested in a session at {location}."
+  }
+}
