@@ -8,7 +8,8 @@ this public repo (Oscar's decision, Dec 2026):
 | Topic | Drive doc | Status |
 |---|---|---|
 | Packages and pricing | "Packages and pricing 2027 — proposal (draft) · film + booth are INTERNAL PILOTS" | Draft, waiting for Oscar |
-| Wedding contract, photo booth terms, deposit flow | "Contrato de boda v2 + Photo booth (BORRADOR)" | Draft, needs review by a local lawyer |
+| Wedding contract, photo booth terms (incl. free pilot agreement), deposit flow | "Contrato de boda v2 + Photo booth editorial (BORRADOR)" | Draft, needs review by a local lawyer |
+| Privacy notice for the website (aviso de privacidad, ES/EN) | "Aviso de privacidad (sitio web) — BORRADOR ES/EN" | Draft: Oscar fills placeholders, lawyer reviews, then session 2 puts it on `/aviso-de-privacidad` |
 
 ## Decisions that affect other sessions (no figures)
 
