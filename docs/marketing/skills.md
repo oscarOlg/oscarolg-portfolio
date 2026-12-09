@@ -16,7 +16,9 @@ no hidden characters, no embedded instructions). `evals/` folders were left out.
 
 Notes
 - The skills look for `.agents/product-marketing.md` or `.claude/product-marketing.md` for business
-  context. A marketing session can write that file from `docs/plan/README.md` + Oscar's answers.
+  context. **Never commit that file** (the repo is public; both paths are in `.gitignore`). Keep the
+  business context in Drive and paste what a task needs into the chat, or create the file locally
+  for one session only.
 - They mention other skills from the same library (copy-editing, cro, schema…) that are not
   installed; that's harmless.
 - To update: re-read the new upstream version before copying it over. Don't auto-update.
