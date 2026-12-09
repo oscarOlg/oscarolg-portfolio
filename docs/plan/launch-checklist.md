@@ -40,31 +40,31 @@ notice). Status as of 2026-12-08. Tick items as they're done.
       `.github/workflows/photo-cloudflare.yml` fails any PR that would exceed it.
       Request middleware is `src/middleware.ts` (edge), not Next 16's `proxy.ts`: the adapter's Node
       middleware crashed on any request with a cookie.
-- [x] Caching on the free tier: pages cached in **R2**, `revalidatePath` from /admin via a **D1** tag cache,
+- [x] Caching on the free tier: pages cached in **Workers KV** (no card needed, ADR 0007), `revalidatePath` from /admin via a **D1** tag cache,
       background refresh in-worker; cached pages are served before Next.js loads (low CPU). Pages re-read
-      hourly as a safety net; admin saves refresh them right away.
+      hourly (campaign pages) or daily (`/bodas`, `/portafolio`) as a safety net; admin saves refresh them
+      right away. Tested on Cloudflare's local runtime: every page served from the KV copy.
 - [x] `oscarolgphoto.com` redirects to `www.oscarolgphoto.com` (308) in the middleware.
 
 ## Blocking: decide or do before the switch
 
-1. **Cloudflare account** (Oscar, free, phone-friendly steps given in chat). Same account R2 needs later (ADR 0010).
-   Note: Cloudflare may ask for a payment method to enable R2 even on the free tier; nothing is charged
-   within the free limits. If Oscar prefers no card, switch the page cache to KV (one line in
-   `open-next.config.ts`).
+1. [x] **Cloudflare account** (Oscar, free). No payment card: the page cache uses KV, not R2 (ADR 0007).
+   R2 (needs a card) only when client galleries start (ADR 0010).
    **CPU check (free plan = 10 ms CPU per request):** after the first deploy, Workers → oscarolg-photo →
    Observability → CPU time. If requests regularly exceed 10 ms, the fallback is Workers Paid (~US$5/month),
    which **Oscar must approve**.
 2. **Merge to `main`:** PRs for `claude/02-photo-site` and `claude/03-backend-admin` (the branches are
    in sync; either can go first). CI green.
 3. **Cloudflare setup for `apps/photo`** (once, in the Cloudflare dashboard):
-   - **Storage (free tier):** R2 → Create bucket `oscarolg-photo-cache`. D1 → Create database
-     `oscarolg-photo-tags`, then copy its **Database ID** into `apps/photo/wrangler.jsonc`
-     (`database_id`, replacing the zeros) in a small PR.
+   - [x] **Storage (free tier, done 2026-12-09 by session 3):** KV namespace `oscarolg-photo-cache` and
+     D1 database `oscarolg-photo-tags` (table `revalidations` created). IDs are in `apps/photo/wrangler.jsonc`.
    - **Workers & Pages → Create → Import a repository** (Workers Builds, GitHub app) → repo
      `oscarolg-portfolio`, project name **`oscarolg-photo`** (must match `wrangler.jsonc`).
      Root directory `apps/photo`; build command `pnpm install --frozen-lockfile && pnpm cf:build`;
      deploy command `pnpm exec opennextjs-cloudflare deploy`. Production branch `main`.
      Non-production branch builds **on**: every branch gets a preview URL (replaces Vercel previews).
+     Non-production deploy command: `pnpm exec wrangler versions upload` (default; it skips filling the
+     page cache, so pushes don't use KV's 1,000 writes/day).
    - **Build variables** (Settings → Build → Variables; baked in at build time, so set them here):
      `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `NEXT_PUBLIC_FB_PIXEL_ID`,
      `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NODE_VERSION=24`. `SITE_INDEXING=on` is added on switch day (production only).

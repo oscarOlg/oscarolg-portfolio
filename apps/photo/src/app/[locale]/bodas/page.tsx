@@ -19,8 +19,9 @@ import { formatMxn, getWeddingOffer, type WeddingCollection } from "@/lib/weddin
 type Props = PageProps<"/[locale]/bodas">;
 
 
-// Safety net: re-read hourly. Saves in /admin/paquetes refresh this page right away (revalidatePath).
-export const revalidate = 3600;
+// Safety net: re-read daily (keeps KV cache writes low, ADR 0007). Saves in /admin/paquetes refresh this
+// page right away (revalidatePath).
+export const revalidate = 86400;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };

@@ -17,8 +17,9 @@ import { getFeaturedTestimonial } from "@/lib/testimonials";
 
 type Props = PageProps<"/[locale]/portafolio">;
 
-// Photos are chosen and ordered in /admin ("Mostrar en: Portafolio"); saves refresh right away, hourly as a safety net.
-export const revalidate = 3600;
+// Photos are chosen and ordered in /admin ("Mostrar en: Portafolio"); saves refresh right away, daily as a
+// safety net (keeps KV cache writes low, ADR 0007).
+export const revalidate = 86400;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };

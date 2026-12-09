@@ -8,14 +8,14 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true },
-  // ISR cache (pages) and tag cache (revalidatePath from /admin). Both on Cloudflare's free tier.
-  "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "oscarolg-photo-cache" }],
+  // ISR cache (pages, Workers KV) and tag cache (revalidatePath from /admin, D1). Both on Cloudflare's
+  // free tier, no payment method needed (ADR 0007). IDs are not secrets.
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "cc4a551c929c4ff1bfae85ca27f48f16" }],
   "d1_databases": [
     {
       "binding": "NEXT_TAG_CACHE_D1",
       "database_name": "oscarolg-photo-tags",
-      // Replace with the id printed by `wrangler d1 create oscarolg-photo-tags` (launch checklist).
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_id": "a1135ad8-b46b-4334-a7a3-d179f4d8017a"
     }
   ],
   // The memory queue revalidates pages by calling this same worker.
