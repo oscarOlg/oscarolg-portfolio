@@ -25,4 +25,4 @@ _Last full update: 2026-12-08 (planning session)_
 | 5 | Dev portfolio | — | Not started | — | Start after the photo site launches | — | — |
 | 6 | Business ops | `claude/06-business-ops` | Packages, pricing, contracts in progress | 2026-12-07 | Privacy notice text; pilot terms for 21 Dec | Photobook cost (Signature reward); confirm booking rewards | docs only |
 | R | Code review | `claude/review-2026-12` | First review done (2026-12-04) | 2026-12-04 | Re-review 02 + 03 before merge (`/ready-to-merge`) | — | — |
-| A | Audit (process, rules, scope) | `claude/audit` | Starting | 2026-12-09 | First `/audit` of all active sessions | — | docs only |
+| A | Audit (process, rules, scope) | `claude/audit` | First audit done (`docs/audits/2026-12-09.md`) | 2026-12-09 | Re-audit before the launch PR | — | docs only |
