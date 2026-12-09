@@ -1,0 +1,15 @@
+{
+  "$comment": "Shared site content. The WhatsApp number comes from NEXT_PUBLIC_WHATSAPP_NUMBER.",
+  "instagram": "https://www.instagram.com/oscar.olg/",
+  "facebook": "https://www.facebook.com/profile.php?id=100088045982178",
+  "email": "oscar.olg.photo@gmail.com",
+  "oscarPhotos": [
+    {
+      "cloudinaryId": "sanity/96b8e07cb4b5238ce8a73eec562132b66cfa431e",
+      "width": 1707,
+      "height": 2560,
+      "altEs": "Oscar con su cámara frente al rostro",
+      "altEn": "Oscar holding his camera up to his face"
+    }
+  ]
+}

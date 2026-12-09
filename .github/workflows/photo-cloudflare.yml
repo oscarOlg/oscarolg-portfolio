@@ -1,0 +1,46 @@
+name: Photo site · Cloudflare build
+
+# Builds apps/photo for Cloudflare Workers (OpenNext) on every PR that touches it, and fails if the
+# compressed worker grows past the Workers FREE plan limit (3 MiB). ADR 0007. Nothing is deployed
+# here: production deploys come from Cloudflare Workers Builds (docs/plan/launch-checklist.md).
+on:
+  pull_request:
+    paths:
+      - "apps/photo/**"
+      - "packages/ui/**"
+      - "packages/db/**"
+      - ".github/workflows/photo-cloudflare.yml"
+
+concurrency:
+  group: cloudflare-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  worker-size:
+    name: OpenNext build + free-plan size check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_WHATSAPP_NUMBER: "520000000000"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: OpenNext build
+        working-directory: apps/photo
+        run: pnpm cf:build
+      - name: Worker size (free plan max 3 MiB gzip)
+        working-directory: apps/photo
+        run: |
+          out=$(pnpm exec wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker" 2>&1)
+          echo "$out" | grep "Total Upload"
+          kib=$(echo "$out" | sed -n 's/.*gzip: \([0-9.]*\) KiB.*/\1/p')
+          echo "gzip KiB: $kib"
+          awk -v k="$kib" 'BEGIN { if (k == "" || k > 3000) { print "Worker over 3000 KiB gzip (free plan limit is 3 MiB)"; exit 1 } }'

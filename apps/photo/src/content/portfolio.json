@@ -1,0 +1,215 @@
+{
+  "$comment": "Curated portfolio grid (Oscar: best photos, not per wedding). Fixture for the 'portfolio' photo slot until it's set in /admin. Temporarily on the old Sanity CDN.",
+  "photos": [
+    {
+      "cloudinaryId": "sanity/aeff4cb1492cf92bb6db535ee504d0baa1fb25d5",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Amiga de la novia acomodándole el velo junto a la ventana",
+      "altEn": "Bridesmaid adjusting the bride's veil by the window"
+    },
+    {
+      "cloudinaryId": "sanity/f77c297bb8f3d24627b33fa7f69dec7a4aa5c603",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "La mamá de la novia tomándola de las manos antes de la boda",
+      "altEn": "The bride's mother holding her hands before the wedding"
+    },
+    {
+      "cloudinaryId": "sanity/e997aee16c8a87c5641d3fbd7f6f5770883d884f",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novia con las manos juntas, reflejada en un espejo redondo",
+      "altEn": "Bride with her hands together, reflected in a round mirror"
+    },
+    {
+      "cloudinaryId": "sanity/2a7ee30a26fde7f0c264f6553c60f8f41ba1839f",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novio arreglándose, reflejado en un espejo, en blanco y negro",
+      "altEn": "Groom getting ready, reflected in a mirror, black and white"
+    },
+    {
+      "cloudinaryId": "sanity/c909b71c1ff3ef3ad6b19eb5abc79626ae28a2a6",
+      "width": 1365,
+      "height": 2048,
+      "altEs": "Novio ajustándose las mancuernillas, en blanco y negro",
+      "altEn": "Groom adjusting his cufflinks, black and white"
+    },
+    {
+      "cloudinaryId": "sanity/a0fa5f369d2cefc4e8a666c9173d97527f0b54a3",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Argollas sobre el itinerario de la boda",
+      "altEn": "Wedding rings resting on the wedding-day timeline"
+    },
+    {
+      "cloudinaryId": "sanity/8a67ab066b51d8b701822b217d0b9878a1e61c5f",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novia sonriendo en su vestido bajo un arco",
+      "altEn": "Bride smiling in her gown under an archway"
+    },
+    {
+      "cloudinaryId": "sanity/5defc24e3ceddfecfcb43b7ea34496b506085ef7",
+      "width": 1365,
+      "height": 2048,
+      "altEs": "Novia tocando su vestido colgado junto a la ventana",
+      "altEn": "Bride touching her gown hanging by the window"
+    },
+    {
+      "cloudinaryId": "sanity/c981ecc377498c0aef81c004f44df36a3928ead6",
+      "width": 2048,
+      "height": 1366,
+      "altEs": "Papás de la novia besándola en las mejillas",
+      "altEn": "The bride's parents kissing her on the cheeks"
+    },
+    {
+      "cloudinaryId": "sanity/991ee9f6d176a9bb09fac74ff1fc537107a6d483",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Ceremonia en la iglesia vista desde el pasillo",
+      "altEn": "Church ceremony seen from the aisle"
+    },
+    {
+      "cloudinaryId": "sanity/2f665216696a5e3add23974f908e56fb33eb4b1a",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios besándose en el altar",
+      "altEn": "Bride and groom kissing at the altar"
+    },
+    {
+      "cloudinaryId": "sanity/9fefb16d5a6a9355241f019746bbff7a6a8a782f",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novio sonriendo a la novia en el altar",
+      "altEn": "Groom smiling at the bride at the altar"
+    },
+    {
+      "cloudinaryId": "sanity/2631f9437f327a4569dea6b1fcc7696e255a58c5",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios saliendo de la iglesia entre listones e invitados",
+      "altEn": "Bride and groom leaving the church through ribbons and guests"
+    },
+    {
+      "cloudinaryId": "sanity/cf25be71eee9e0d82d01e22cd3686f9c582eafac",
+      "width": 2560,
+      "height": 1707,
+      "altEs": "Novios besándose al salir de la iglesia entre sus invitados",
+      "altEn": "Bride and groom kissing as they leave the church among their guests"
+    },
+    {
+      "cloudinaryId": "sanity/53558e0a1f54b0effd1ff9ed95627ce262c6f8aa",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Damas de honor riendo con la novia",
+      "altEn": "Bridesmaids laughing with the bride"
+    },
+    {
+      "cloudinaryId": "sanity/92799e6e69884d16a949364bdefa3afd9694c85b",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios con sus padrinos y damas en el jardín",
+      "altEn": "Bride and groom with their wedding party in the garden"
+    },
+    {
+      "cloudinaryId": "sanity/7a0b7cdcdee7c42357621fc71fb6e4c414669b8e",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios sonriéndose de cerca en el jardín",
+      "altEn": "Bride and groom smiling at each other up close in the garden"
+    },
+    {
+      "cloudinaryId": "sanity/c36595305a7777057ef78532c03a298408be3699",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Mano de la novia sobre el boutonnière del novio",
+      "altEn": "The bride's hand on the groom's boutonniere"
+    },
+    {
+      "cloudinaryId": "sanity/ab4f08042c7935ea7659431a58595e2ac4390c1d",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios sonriendo dentro de un auto clásico, en blanco y negro",
+      "altEn": "Bride and groom smiling inside a vintage car, black and white"
+    },
+    {
+      "cloudinaryId": "sanity/b323c7dff0addf6fb2bd469157e306c141c6600f",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios tomados de la mano al atardecer",
+      "altEn": "Bride and groom holding hands at sunset"
+    },
+    {
+      "cloudinaryId": "sanity/518a8b993447f163894663d0fc254b811ffa3cd3",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novio inclinando a la novia para besarla al atardecer",
+      "altEn": "Groom dipping the bride for a kiss at sunset"
+    },
+    {
+      "cloudinaryId": "sanity/c3a2451dd84da24fcbff44db7cfbce82579ce12e",
+      "width": 2560,
+      "height": 1707,
+      "altEs": "Novios caminando de la mano por el jardín",
+      "altEn": "Bride and groom walking hand in hand across the lawn"
+    },
+    {
+      "cloudinaryId": "sanity/ee89dc4fcf2f990b1963392db2ef933f60476d37",
+      "width": 1365,
+      "height": 2048,
+      "altEs": "Novios besándose junto a un árbol",
+      "altEn": "Bride and groom kissing beside a tree"
+    },
+    {
+      "cloudinaryId": "sanity/4b65a7efd49e87553b3e6007c3bd67dc24affefd",
+      "width": 2560,
+      "height": 1707,
+      "altEs": "Novio con sus padrinos frente a la iglesia",
+      "altEn": "Groom with his groomsmen outside the church"
+    },
+    {
+      "cloudinaryId": "sanity/7b8aa89dbdf48b714d7ef4f18b0ff77f92fcc151",
+      "width": 1365,
+      "height": 2048,
+      "altEs": "Primer baile bajo luces colgantes",
+      "altEn": "First dance under hanging lights"
+    },
+    {
+      "cloudinaryId": "sanity/db8eac4308f94c33623370a3b6a3784da0bd7aca",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios bailando entre chispas, en blanco y negro",
+      "altEn": "Bride and groom dancing among sparklers, black and white"
+    },
+    {
+      "cloudinaryId": "sanity/b627246cda5f9d0742a673d8defbda1474581af4",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novios abrazados en la pista bajo un reflector, en blanco y negro",
+      "altEn": "Bride and groom embracing on the dance floor under a spotlight, black and white"
+    },
+    {
+      "cloudinaryId": "sanity/4141678e910ba57011f7b8fb7c84a6dbeea2217f",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Novia lanzando el ramo frente a sus invitadas",
+      "altEn": "Bride tossing the bouquet to her guests"
+    },
+    {
+      "cloudinaryId": "sanity/6e6eba92a7882fbc369fb35af74cc0904b745788",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Invitados tomándose una selfie en la fiesta, en blanco y negro",
+      "altEn": "Guests taking a selfie at the party, black and white"
+    },
+    {
+      "cloudinaryId": "sanity/55a9cb9332f00eae43c37356bdd85ed2fa34d54b",
+      "width": 2048,
+      "height": 1365,
+      "altEs": "Pareja riendo recargada en una pared blanca durante su sesión",
+      "altEn": "Couple laughing against a white wall during their session"
+    }
+  ]
+}
