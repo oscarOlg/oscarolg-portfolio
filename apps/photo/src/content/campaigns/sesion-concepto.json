@@ -102,6 +102,27 @@
       }
     },
     {
+      "id": "wantsOscar",
+      "kind": "select",
+      "required": true,
+      "label": {
+        "es": "¿Les gustaría que fuera su fotógrafo?",
+        "en": "Would you like me to be your wedding photographer?"
+      },
+      "options": {
+        "es": [
+          "Sí, nos encantaría",
+          "Nos gustaría conocer más",
+          "Por ahora solo la sesión"
+        ],
+        "en": [
+          "Yes, we'd love that",
+          "We'd like to know more",
+          "Just the session for now"
+        ]
+      }
+    },
+    {
       "id": "budget",
       "kind": "select",
       "required": true,
@@ -123,27 +144,6 @@
           "$8,000 to $12,000 MXN",
           "$12,000 to $18,000 MXN",
           "Over $18,000 MXN"
-        ]
-      }
-    },
-    {
-      "id": "videoInterest",
-      "kind": "select",
-      "required": false,
-      "label": {
-        "es": "¿Les interesaría un video corto con sus mejores momentos de la boda?",
-        "en": "Would you like a short video of the best moments of your wedding?"
-      },
-      "options": {
-        "es": [
-          "Sí, nos encantaría",
-          "Tal vez",
-          "No por ahora"
-        ],
-        "en": [
-          "Yes, we'd love that",
-          "Maybe",
-          "Not for now"
         ]
       }
     }
