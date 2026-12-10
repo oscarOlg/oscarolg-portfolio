@@ -31,7 +31,9 @@ lead to bookings. That status tap is the only bridge, since the booking happens 
 
 **Form (2026-12-10).** Multiple-choice only beyond the core fields. The highlight-film interest question
 is removed (it's a pilot). After "¿Ya tienen fotógrafo?" the form asks "¿Les gustaría que fuera su
-fotógrafo?" with the options *Sí, nos encantaría* / *Nos gustaría conocer más* / *Por ahora solo la sesión*.
+fotógrafo?" with the options *Sí, nos encantaría* / *Nos gustaría conocer más* / *Por ahora solo la sesión*. Two more one-tap questions (Oscar,
+2026-12-10): "¿Qué tipo de boda planean?" (Civil · Religiosa · Civil y religiosa · Aún no sabemos) and
+"¿Cuándo les acomoda más la videollamada?" (Entre semana en la tarde · Entre semana en la noche · Fin de semana).
 
 **Privacy notice:** short, sole-trader version. It keeps the WhatsApp mention, contact is via WhatsApp,
 and the responsible party is Oscar Ernesto Sanchez Olguin (no accents, as he asked).
