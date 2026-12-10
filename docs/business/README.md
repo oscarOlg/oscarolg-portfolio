@@ -9,7 +9,7 @@ this public repo (Oscar's decision, Dec 2026):
 |---|---|---|
 | Packages and pricing | "Packages and pricing 2027 — proposal (draft) · film + booth are INTERNAL PILOTS" | Draft, waiting for Oscar |
 | Wedding contract, photo booth terms (incl. free pilot agreement), deposit flow | "Contrato de boda v2 + Photo booth editorial (BORRADOR)" | Draft, needs review by a local lawyer |
-| Privacy notice for the website (aviso de privacidad, ES/EN) | "Aviso de privacidad (sitio web) — BORRADOR ES/EN" | Short version for a sole trader. Oscar fills 2 blanks (name, privacy email), then session 2 publishes it on `/aviso-de-privacidad`. Cookie banner and legal review: later |
+| Privacy notice for the website (aviso de privacidad, ES/EN) | "Aviso de privacidad (sitio web) — BORRADOR ES/EN" | Short version for a sole trader. Oscar fills 1 blank (full name); contact channel is WhatsApp, then session 2 publishes it on `/aviso-de-privacidad`. Cookie banner and legal review: later |
 
 ## Decisions that affect other sessions (no figures)
 
