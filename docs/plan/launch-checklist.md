@@ -93,8 +93,10 @@ notice). Status as of 2026-12-08. Tick items as they're done.
    - Porkbun → Domain → Nameservers → replace with the two Cloudflare nameservers. Wait for Cloudflare to
      say "Active" (usually under an hour, up to 24 h). The old site keeps working throughout.
 3b. **Cloudinary account** (Oscar, free plan, no card): needed for photo uploads in /admin.
-4. **Privacy notice text** (session 6) on `/aviso-de-privacidad`. The giveaway forms collect personal
-   data (LFPDPPP), so the placeholder shouldn't go live.
+4. **Privacy notice** on `/aviso-de-privacidad` (LFPDPPP). Text by session 6, published by session 2
+   (`apps/photo/src/content/privacy-notice.json`); the giveaway form links to it. Still blocking:
+   Oscar's **full legal name** and a **privacy email** (`responsibleName`, `privacyEmail` in that file).
+   Until then the page shows them as marked placeholders. A cookie banner is not a launch blocker.
 5. **Tracking** (built by session 2, verified by session 4 + Oscar; spec
    `docs/marketing/tracking-plan.md` on `claude/04-marketing`):
    - Cloudflare: `NEXT_PUBLIC_FB_PIXEL_ID`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` (build variables, public IDs,

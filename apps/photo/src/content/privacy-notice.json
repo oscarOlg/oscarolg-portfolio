@@ -1,0 +1,105 @@
+{
+  "$comment": "Aviso de privacidad (LFPDPPP), text from session 6 (Drive: 'Aviso de privacidad (sitio web)', 2026-12-10). responsibleName and privacyEmail are filled by Oscar; while null the page shows a marked placeholder. {name} and {email} are replaced in the text.",
+  "responsibleName": null,
+  "privacyEmail": null,
+  "es": {
+    "updated": "Última actualización: diciembre de 2026.",
+    "placeholders": { "name": "[NOMBRE COMPLETO]", "email": "[CORREO DE PRIVACIDAD]" },
+    "intro": "{name}, fotógrafo con domicilio en Ciudad Juárez, Chihuahua, México, que ofrece sus servicios como \"Oscar Olg Photo\", es responsable de los datos personales que usted nos da en este sitio y por WhatsApp. Contacto para temas de privacidad: {email}.",
+    "sections": [
+      {
+        "heading": "Qué datos recabamos",
+        "paragraphs": [
+          "Cuando llena un formulario (dinámicas o contacto) o nos escribe por WhatsApp: su nombre, el nombre de su pareja, su teléfono, la fecha y el lugar de su evento, y lo que quiera contarnos. También datos técnicos de su visita: de qué anuncio o página llegó, su dirección IP, su navegador y cookies. No pedimos datos sensibles."
+        ]
+      },
+      {
+        "heading": "Para qué los usamos",
+        "list": [
+          "Contactarle y responder su solicitud.",
+          "Registrar su participación en dinámicas y avisarle el resultado.",
+          "Cotizar, agendar y dar el servicio que contrate.",
+          "Medir qué anuncios funcionan y mostrar anuncios en Facebook e Instagram. Este uso es opcional: puede pedirnos que no usemos sus datos para esto, sin que afecte el servicio."
+        ]
+      },
+      {
+        "heading": "Quién más trata sus datos",
+        "paragraphs": [
+          "No vendemos sus datos. Usamos estos proveedores: Meta (WhatsApp, Meta Pixel y la API de Conversiones, que recibe su nombre y teléfono cifrados para medir anuncios), Google Analytics, Cloudflare (alojamiento del sitio), Neon (base de datos) y Cloudinary (fotos). Algunos guardan datos fuera de México."
+        ]
+      },
+      {
+        "heading": "Cuánto tiempo los guardamos",
+        "paragraphs": [
+          "Si no contrata un servicio, borramos sus datos a más tardar 24 meses después de su último contacto. Si contrata, los guardamos mientras dure el servicio y el tiempo que exija la ley."
+        ]
+      },
+      {
+        "heading": "Sus derechos (ARCO)",
+        "paragraphs": [
+          "Puede pedir acceder a sus datos, corregirlos, borrarlos u oponerse a su uso, y retirar su consentimiento. Escriba a {email} con su nombre y lo que pide. Le respondemos en un máximo de 20 días hábiles."
+        ]
+      },
+      {
+        "heading": "Cookies",
+        "paragraphs": [
+          "Meta Pixel y Google Analytics usan cookies. Puede bloquearlas o borrarlas en la configuración de su navegador; el sitio sigue funcionando sin ellas."
+        ]
+      },
+      {
+        "heading": "Cambios a este aviso",
+        "paragraphs": ["Publicaremos cualquier cambio en esta página."]
+      }
+    ]
+  },
+  "en": {
+    "updated": "Last updated: December 2026.",
+    "placeholders": { "name": "[FULL NAME]", "email": "[PRIVACY EMAIL]" },
+    "intro": "{name}, a photographer based in Ciudad Juárez, Chihuahua, Mexico, doing business as \"Oscar Olg Photo\", is responsible for the personal data you give us on this site and on WhatsApp. Privacy contact: {email}.",
+    "sections": [
+      {
+        "heading": "What data we collect",
+        "paragraphs": [
+          "When you fill in a form (giveaways or contact) or message us on WhatsApp: your name, your partner's name, your phone number, the date and place of your event, and anything you want to tell us. Also technical data about your visit: which ad or page you came from, your IP address, your browser and cookies. We don't ask for sensitive data."
+        ]
+      },
+      {
+        "heading": "How we use it",
+        "list": [
+          "To contact you and answer your request.",
+          "To record your giveaway entry and tell you the result.",
+          "To quote, schedule and provide the service you book.",
+          "To measure which ads work and show ads on Facebook and Instagram. This use is optional: you can ask us not to use your data for it, and it won't affect the service."
+        ]
+      },
+      {
+        "heading": "Who else handles your data",
+        "paragraphs": [
+          "We don't sell your data. We use these providers: Meta (WhatsApp, Meta Pixel and the Conversions API, which receives your name and phone number in hashed form to measure ads), Google Analytics, Cloudflare (site hosting), Neon (database) and Cloudinary (photos). Some of them store data outside Mexico."
+        ]
+      },
+      {
+        "heading": "How long we keep it",
+        "paragraphs": [
+          "If you don't book a service, we delete your data no later than 24 months after your last contact. If you book, we keep it while the service lasts and for as long as the law requires."
+        ]
+      },
+      {
+        "heading": "Your rights (ARCO)",
+        "paragraphs": [
+          "You can ask to access, correct or delete your data, object to its use, and withdraw your consent. Email {email} with your name and your request. We reply within 20 business days."
+        ]
+      },
+      {
+        "heading": "Cookies",
+        "paragraphs": [
+          "Meta Pixel and Google Analytics use cookies. You can block or delete them in your browser settings; the site still works without them."
+        ]
+      },
+      {
+        "heading": "Changes to this notice",
+        "paragraphs": ["We'll publish any change on this page."]
+      }
+    ]
+  }
+}

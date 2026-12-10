@@ -9,8 +9,7 @@
     "rights": "All rights reserved."
   },
   "privacy": {
-    "title": "Privacy notice",
-    "pending": "We're preparing this notice. Your details are only used to reply to you on WhatsApp about your wedding or session, and they're never sold or shared."
+    "title": "Privacy notice"
   },
   "landing": {
     "galleryTitle": "A few real moments",
@@ -33,7 +32,7 @@
     "select": "Choose an option",
     "submit": "Send and open WhatsApp",
     "submitting": "Sending…",
-    "privacyNote": "By sending this you accept our <link>privacy notice</link>.",
+    "privacyNote": "By sending this form you accept our <link>privacy notice</link>.",
     "errorSummary": "Please check the highlighted fields.",
     "successTitle": "Thank you! Almost done.",
     "successBody": "WhatsApp is opening with your message. Just press send.",
