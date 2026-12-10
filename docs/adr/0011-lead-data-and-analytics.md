@@ -24,6 +24,15 @@ benefit. Oscar uses Meta Ads Manager but does not use Google Analytics.
 - **Google Analytics (GA4): removed** from `apps/photo`.
 - **Cloudflare Web Analytics: added.** It's cookieless, free, and collects no personal data.
 
+**Bookings back to Meta (option a, Oscar 2026-12-10).** Each lead row keeps Meta's own `fbp`/`fbc`
+cookie IDs (pseudonymous), never IP or user agent in clear. When Oscar marks a code as booked in
+`/admin`, the server sends a CAPI `Schedule`/`Purchase` event with those IDs, so Meta learns which ads
+lead to bookings. That status tap is the only bridge, since the booking happens in WhatsApp.
+
+**Form (2026-12-10).** Multiple-choice only beyond the core fields. The highlight-film interest question
+is removed (it's a pilot). After "¿Ya tienen fotógrafo?" the form asks "¿Les gustaría que fuera su
+fotógrafo?" with the options *Sí, nos encantaría* / *Nos gustaría conocer más* / *Por ahora solo la sesión*.
+
 **Privacy notice:** short, sole-trader version. It keeps the WhatsApp mention, contact is via WhatsApp,
 and the responsible party is Oscar Ernesto Sanchez Olguin (no accents, as he asked).
 
