@@ -72,6 +72,9 @@ Node 24 (`.nvmrc`, same as Vercel), pnpm 10 (`packageManager` in package.json).
 - Every other session sends its results, questions and "Waiting on Oscar" items to the planning session with
   `send_message` (`/session-wrapup` does this). Put the options and your recommendation in the question, so it
   can be passed on as is. Don't wait in `AskUserQuestion` for him unless he is chatting in your session.
+- **Exception:** if it's strictly necessary and important that Oscar checks something directly in your session
+  (e.g. he must see it live, approve a sensitive step, or answer something only he can see), tell the planning
+  session what and why. It will ask Oscar to open your session. Keep it rare.
 - The planning session collects them, removes duplicates, asks Oscar, and sends his answers back.
 - The **audit session (A)** works next to the planning session: it sends audit and review results there, and
   they reach Oscar unchanged.
