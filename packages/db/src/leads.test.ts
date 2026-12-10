@@ -12,7 +12,9 @@ import {
   deleteLead,
   getLead,
   insertLead,
+  claimCapiEvent,
   getLeadByCode,
+  releaseCapiEvent,
   listLeads,
   newLeadCode,
   parseLeadCode,
@@ -161,6 +163,17 @@ describe("leads", () => {
     const row = (await listLeadsForResults(db, { from })).find((r) => r.id === id)!;
     expect(row.statuses.sort()).toEqual(["nuevo", "perdido", "sesion_hecha"]);
     expect(await listLeadsForResults(db, { to: from })).not.toContainEqual(expect.objectContaining({ id }));
+  });
+});
+
+describe("Conversions API booking events", () => {
+  it("are claimed once, and can be released to retry", async () => {
+    const { id } = await insertLead(db, lead({ fbp: "fb.1.1.1" }));
+    expect(await claimCapiEvent(db, id, "purchase")).toBe(true);
+    expect(await claimCapiEvent(db, id, "purchase")).toBe(false);
+    expect(await claimCapiEvent(db, id, "schedule")).toBe(true);
+    await releaseCapiEvent(db, id, "purchase");
+    expect(await claimCapiEvent(db, id, "purchase")).toBe(true);
   });
 });
 

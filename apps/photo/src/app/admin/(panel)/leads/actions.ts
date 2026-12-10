@@ -14,9 +14,11 @@ import {
   updateLead,
 } from "@oscarolg/db";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/server";
 import { parsePrice } from "@/lib/admin/package-form";
+import { syncFunnelEvents } from "@/lib/server/funnel-events";
 
 const isStatus = (v: unknown): v is LeadStatus => typeof v === "string" && (LEAD_STATUSES as readonly string[]).includes(v);
 const isLostReason = (v: unknown): v is LostReason => typeof v === "string" && (LOST_REASONS as readonly string[]).includes(v);
@@ -36,6 +38,8 @@ export async function setLeadStatus(formData: FormData): Promise<void> {
   if (!isUuid(id) || !isStatus(status)) return;
   await updateLead(getDb(), id, { status });
   refresh(id);
+  // Tell Meta about a booked session / booking, once (ADR 0011). After the response: never slows the tap.
+  after(() => syncFunnelEvents(id));
 }
 
 export type FollowUpState = { ok?: boolean; error?: string };
@@ -56,6 +60,7 @@ export async function saveLeadFollowUp(_prev: FollowUpState, formData: FormData)
     bookedValueMxn: value,
   });
   refresh(id);
+  after(() => syncFunnelEvents(id)); // the booked value may complete a Purchase event
   return { ok: true };
 }
 

@@ -31,8 +31,10 @@ export type ResultsRow = {
   costPerEntryMxn: number | null;
   costPerBookingMxn: number | null;
   bookedValueMxn: number;
-  /** Share of those who answered the video question with "Sí…"/"Yes…", 0–1. Null when nobody answered. */
-  videoYesRate: number | null;
+  /** Share of those who answered "¿Les gustaría que yo fotografiara su boda?" (`wantsOscar`) with "Sí…", 0–1. */
+  wantsOscarYesRate: number | null;
+  /** Per multiple-choice question and option: how many entered and how many booked. */
+  answers: Record<string, Record<string, { entries: number; booked: number }>>;
   topLostReason: LostReason | null;
 };
 
@@ -67,13 +69,15 @@ export function reachedStep(statuses: readonly LeadStatus[]): number {
 }
 
 const STEP = Object.fromEntries(FUNNEL_STEPS.map((s, i) => [s, i])) as Record<FunnelStep, number>;
-const VIDEO_FIELD = "videoInterest";
+/** The giveaway question "would you like me to photograph your wedding?" (session 2, 2026-12-10). */
+export const WANTS_OSCAR_FIELD = "wantsOscar";
 // No \b here: JavaScript doesn't treat "í" as a letter, so /sí\b/ wouldn't match "Sí, nos encantaría".
 const isYes = (answer: string) => /^(s[ií]|yes)(?![a-z])/i.test(answer.trim());
 
 function summarize(key: string, label: string, kind: ResultsRow["kind"], adSpendMxn: number | null, leads: readonly LeadForResults[]): ResultsRow {
   let winners = 0, replied = 0, calls = 0, sessions = 0, booked = 0, lost = 0, bookedValueMxn = 0;
-  let videoAnswers = 0, videoYes = 0;
+  let wantsAnswers = 0, wantsYes = 0;
+  const answers: ResultsRow["answers"] = {};
   const lostReasons = new Map<LostReason, number>();
   for (const lead of leads) {
     const step = reachedStep(lead.statuses);
@@ -89,10 +93,16 @@ function summarize(key: string, label: string, kind: ResultsRow["kind"], adSpend
       lost++;
       if (lead.lostReason) lostReasons.set(lead.lostReason, (lostReasons.get(lead.lostReason) ?? 0) + 1);
     }
-    const video = lead.answers[VIDEO_FIELD];
-    if (video) {
-      videoAnswers++;
-      if (isYes(video)) videoYes++;
+    const wants = lead.answers[WANTS_OSCAR_FIELD];
+    if (wants) {
+      wantsAnswers++;
+      if (isYes(wants)) wantsYes++;
+    }
+    for (const [field, option] of Object.entries(lead.answers)) {
+      const byOption = (answers[field] ??= {});
+      const counts = (byOption[option] ??= { entries: 0, booked: 0 });
+      counts.entries++;
+      if (step >= STEP.apartado) counts.booked++;
     }
   }
   const entries = leads.length;
@@ -118,7 +128,8 @@ function summarize(key: string, label: string, kind: ResultsRow["kind"], adSpend
     costPerEntryMxn: spend !== null && entries ? Math.round(spend / entries) : null,
     costPerBookingMxn: spend !== null && booked ? Math.round(spend / booked) : null,
     bookedValueMxn,
-    videoYesRate: videoAnswers ? videoYes / videoAnswers : null,
+    wantsOscarYesRate: wantsAnswers ? wantsYes / wantsAnswers : null,
+    answers,
     topLostReason,
   };
 }
@@ -167,7 +178,7 @@ const CSV_COLUMNS: [string, (r: ResultsRow) => string | number | null][] = [
   ["Costo por registro MXN", (r) => r.costPerEntryMxn],
   ["Costo por apartado MXN", (r) => r.costPerBookingMxn],
   ["Valor apartado MXN", (r) => r.bookedValueMxn],
-  ["% quieren video", (r) => (r.videoYesRate === null ? null : Math.round(r.videoYesRate * 1000) / 10)],
+  ["% quieren a Oscar", (r) => (r.wantsOscarYesRate === null ? null : Math.round(r.wantsOscarYesRate * 1000) / 10)],
   ["Perdidos", (r) => r.lost],
   ["Razón principal de pérdida", (r) => (r.topLostReason ? LOST_REASON_LABELS[r.topLostReason] : null)],
 ];

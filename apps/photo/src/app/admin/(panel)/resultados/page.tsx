@@ -79,7 +79,7 @@ export default async function ResultsPage({ searchParams }: { searchParams: Sear
       <ul className="flex flex-col gap-4">
         {data.rows.map((row) => (
           <li key={row.key}>
-            <ResultCard row={row} campaignId={data.campaignIds[row.key]} />
+            <ResultCard row={row} campaignId={data.campaignIds[row.key]} questionLabels={data.questionLabels} />
           </li>
         ))}
       </ul>
@@ -95,7 +95,7 @@ function RangeLink({ href, active, children }: { href: string; active: boolean; 
   );
 }
 
-function ResultCard({ row, campaignId }: { row: ResultsRow; campaignId?: string }) {
+function ResultCard({ row, campaignId, questionLabels }: { row: ResultsRow; campaignId?: string; questionLabels: Record<string, string> }) {
   const steps: [string, number][] = [
     ["Registros", row.entries],
     ["Felicitados", row.winners],
@@ -129,12 +129,38 @@ function ResultCard({ row, campaignId }: { row: ResultsRow; campaignId?: string 
           </>
         )}
         <Stat label="Valor apartado">{mxn(row.bookedValueMxn)}</Stat>
-        {row.videoYesRate !== null && <Stat label="Quieren video">{pct(row.videoYesRate)}</Stat>}
+        {row.wantsOscarYesRate !== null && <Stat label="Quieren que Oscar fotografíe su boda">{pct(row.wantsOscarYesRate)}</Stat>}
         <Stat label="Perdidos">
           {row.lost}
           {row.topLostReason && ` · sobre todo: ${LOST_REASON_LABELS[row.topLostReason].toLowerCase()}`}
         </Stat>
       </dl>
+
+      {Object.keys(row.answers).length > 0 && (
+        <details className="mt-3 text-sm">
+          <summary className="flex min-h-11 cursor-pointer items-center font-medium">Respuestas del formulario</summary>
+          <div className="flex flex-col gap-3 pt-1">
+            {Object.entries(row.answers).map(([field, options]) => (
+              <div key={field}>
+                <p className="opacity-80">{questionLabels[field] ?? field}</p>
+                <ul>
+                  {Object.entries(options)
+                    .sort((a, b) => b[1].entries - a[1].entries)
+                    .map(([option, c]) => (
+                      <li key={option} className="flex justify-between gap-3 tabular-nums">
+                        <span>{option}</span>
+                        <span>
+                          {c.entries}
+                          {c.booked > 0 && ` · ${c.booked} apartaron`}
+                        </span>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
 
       {row.kind === "campaign" && campaignId && (
         // Keyed by the saved value so the box shows the new number after saving (React resets forms).

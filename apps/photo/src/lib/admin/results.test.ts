@@ -36,12 +36,12 @@ describe("reachedStep", () => {
 describe("computeResults", () => {
   const leads = [
     lead(["nuevo", "no_seleccionado"]),
-    lead(["nuevo", "felicitado"], { replied: true, answers: { videoInterest: "Sí, nos encantaría" } }),
-    lead(["nuevo", "felicitado", "perdido"], { lostReason: "presupuesto", answers: { videoInterest: "No por ahora" } }),
+    lead(["nuevo", "felicitado"], { replied: true, answers: { wantsOscar: "Sí, nos encantaría" } }),
+    lead(["nuevo", "felicitado", "perdido"], { lostReason: "presupuesto", answers: { wantsOscar: "Por ahora solo la sesión" } }),
     lead(["nuevo", "felicitado", "llamada_agendada", "perdido"], { lostReason: "presupuesto" }),
     lead(["nuevo", "felicitado", "llamada_agendada", "sesion_agendada", "sesion_hecha", "apartado"], {
       bookedValueMxn: 10_000,
-      answers: { videoInterest: "Yes, we'd love that" },
+      answers: { wantsOscar: "Sí, nos encantaría" },
     }),
     lead(["nuevo", "llamada_agendada"], { campaignId: null, source: "instagram" }),
     lead(["nuevo"], { campaignId: null, source: "contact" }),
@@ -68,11 +68,16 @@ describe("computeResults", () => {
     expect(r.bookedRate).toBeCloseTo(0.2);
     expect(r.costPerEntryMxn).toBe(600);
     expect(r.costPerBookingMxn).toBe(3000);
-    expect(r.videoYesRate).toBeCloseTo(2 / 3);
+    expect(r.wantsOscarYesRate).toBeCloseTo(2 / 3);
+    // Which answers turn into bookings.
+    expect(r.answers.wantsOscar).toEqual({
+      "Sí, nos encantaría": { entries: 2, booked: 1 },
+      "Por ahora solo la sesión": { entries: 1, booked: 0 },
+    });
   });
 
   it("keeps campaigns without leads or ad spend, with empty rates", () => {
-    expect(row("campaign:sesion-concepto")).toMatchObject({ entries: 0, bookedRate: null, costPerEntryMxn: null, videoYesRate: null });
+    expect(row("campaign:sesion-concepto")).toMatchObject({ entries: 0, bookedRate: null, costPerEntryMxn: null, wantsOscarYesRate: null, answers: {} });
   });
 
   it("groups leads without a campaign by source, in a fixed order", () => {

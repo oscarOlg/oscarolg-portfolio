@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, gte, inArray, lt, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, inArray, isNull, lt, type SQL } from "drizzle-orm";
 import type { Db } from "./client";
 import {
   LEAD_STATUSES,
@@ -132,6 +132,30 @@ export async function updateLead(db: Db, id: string, changes: LeadChanges): Prom
   if (statusChanged && changes.status) {
     await db.insert(leadStatusChanges).values({ leadId: id, status: changes.status, changedAt: now });
   }
+}
+
+export type CapiFunnelEvent = "schedule" | "purchase";
+const CAPI_COLUMN = { schedule: leads.capiScheduleSentAt, purchase: leads.capiPurchaseSentAt } as const;
+
+/**
+ * Marks a Conversions API event as sent for this lead, only if it wasn't already. Returns true when this
+ * call won (send the event), false when it was sent before. Atomic, so two taps can't send it twice.
+ */
+export async function claimCapiEvent(db: Db, id: string, event: CapiFunnelEvent): Promise<boolean> {
+  const column = CAPI_COLUMN[event];
+  const key = event === "schedule" ? "capiScheduleSentAt" : "capiPurchaseSentAt";
+  const rows = await db
+    .update(leads)
+    .set({ [key]: new Date() })
+    .where(and(eq(leads.id, id), isNull(column)))
+    .returning({ id: leads.id });
+  return rows.length > 0;
+}
+
+/** Undoes `claimCapiEvent` when sending failed, so the next status save tries again. */
+export async function releaseCapiEvent(db: Db, id: string, event: CapiFunnelEvent): Promise<void> {
+  const key = event === "schedule" ? "capiScheduleSentAt" : "capiPurchaseSentAt";
+  await db.update(leads).set({ [key]: null }).where(eq(leads.id, id));
 }
 
 /** A lead's status history, oldest first. */

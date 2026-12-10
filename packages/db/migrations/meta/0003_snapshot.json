@@ -455,6 +455,18 @@
           "primaryKey": false,
           "notNull": false
         },
+        "capi_schedule_sent_at": {
+          "name": "capi_schedule_sent_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "capi_purchase_sent_at": {
+          "name": "capi_purchase_sent_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
         "event_id": {
           "name": "event_id",
           "type": "uuid",

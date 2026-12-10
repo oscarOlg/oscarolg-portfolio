@@ -180,9 +180,13 @@ export const leads = pgTable(
     utmTerm: text("utm_term"),
     utmContent: text("utm_content"),
     fbclid: text("fbclid"),
-    // Meta cookies, kept so later events (e.g. "apartado") can be sent to the Conversions API.
+    // Meta's own pseudonymous cookie ids (ADR 0011 option a): the only way to tell Meta which ads led
+    // to a booking. Never the IP or user agent in clear.
     fbp: text("fbp"),
     fbc: text("fbc"),
+    /** When the Conversions API "Schedule" (free session booked) / "Purchase" (booked) went out. Sent once. */
+    capiScheduleSentAt: timestamp("capi_schedule_sent_at", { withTimezone: true }),
+    capiPurchaseSentAt: timestamp("capi_purchase_sent_at", { withTimezone: true }),
     /** Browser-made UUID shared by Pixel + CAPI. Unique, so a double-tap on "Enviar" saves one lead. */
     eventId: uuid("event_id").notNull().unique(),
     /** SHA-256 of IP + secret salt. Only for rate limiting; the raw IP is never stored. */

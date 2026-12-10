@@ -1,0 +1,61 @@
+import "server-only";
+import { FUNNEL_STEPS, type CapiFunnelEvent, claimCapiEvent, getDb, getLead, getLeadHistory, releaseCapiEvent } from "@oscarolg/db";
+import { buildFunnelEvent } from "@/lib/tracking/meta-funnel-event";
+
+/** Same Graph API version as the Lead event (lib/tracking/meta-capi.ts). */
+const GRAPH_VERSION = "v23.0";
+const reached = (statuses: string[], step: (typeof FUNNEL_STEPS)[number]) =>
+  statuses.some((s) => FUNNEL_STEPS.indexOf(s as (typeof FUNNEL_STEPS)[number]) >= FUNNEL_STEPS.indexOf(step));
+
+/**
+ * After Oscar updates a lead in /admin: tells Meta (once) when it reached "Sesión agendada" (Schedule)
+ * and when it was booked with a value (Purchase). Skips leads without Meta cookies (manual leads,
+ * ad blockers). Never throws; logs carry no personal data. No-op without the Meta env vars.
+ */
+export async function syncFunnelEvents(leadId: string): Promise<void> {
+  const pixelId = process.env.NEXT_PUBLIC_FB_PIXEL_ID;
+  const token = process.env.META_CAPI_ACCESS_TOKEN;
+  if (!pixelId || !token) return;
+  try {
+    const db = getDb();
+    const lead = await getLead(db, leadId);
+    if (!lead || (!lead.fbp && !lead.fbc)) return;
+    const statuses = [...(await getLeadHistory(db, leadId)).map((h) => h.status), lead.status];
+
+    const due: [CapiFunnelEvent, "Schedule" | "Purchase"][] = [];
+    if (!lead.capiScheduleSentAt && reached(statuses, "sesion_agendada")) due.push(["schedule", "Schedule"]);
+    if (!lead.capiPurchaseSentAt && reached(statuses, "apartado") && lead.bookedValueMxn != null) due.push(["purchase", "Purchase"]);
+
+    for (const [kind, name] of due) {
+      if (!(await claimCapiEvent(db, leadId, kind))) continue; // another request already sent it
+      const body: Record<string, unknown> = {
+        data: [
+          buildFunnelEvent({
+            name,
+            leadId,
+            eventTime: new Date(),
+            source: lead.source,
+            fbp: lead.fbp,
+            fbc: lead.fbc,
+            valueMxn: lead.bookedValueMxn,
+          }),
+        ],
+      };
+      if (process.env.META_TEST_EVENT_CODE) body.test_event_code = process.env.META_TEST_EVENT_CODE;
+      const ok = await fetch(`https://graph.facebook.com/${GRAPH_VERSION}/${pixelId}/events?access_token=${encodeURIComponent(token)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(5000),
+      })
+        .then((r) => r.ok)
+        .catch(() => false);
+      if (!ok) {
+        await releaseCapiEvent(db, leadId, kind);
+        console.error("[meta-capi] funnel event failed", { leadId, event: name });
+      }
+    }
+  } catch (error) {
+    console.error("[meta-capi] funnel events skipped", { leadId, name: (error as Error)?.name });
+  }
+}
