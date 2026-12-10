@@ -72,6 +72,9 @@ notice). Status as of 2026-12-08. Tick items as they're done.
      `ADMIN_PASSWORD_HASH`, `LEAD_IP_SALT`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`,
      `META_CAPI_ACCESS_TOKEN`. Preview-only for verification: `META_TEST_EVENT_CODE`, `TRACKING_PREVIEW=on`.
      `DATABASE_URL_UNPOOLED` is only for migrations (GitHub workflow), not needed in Cloudflare.
+     Also add `DATABASE_URL` as an encrypted **build** variable: pages are prerendered at build time, and
+     without it the landings use the repo's campaign files (e.g. their `active` flag) for up to an hour after
+     each deploy, until the hourly refresh reads the DB. Until then, keep the files' `active` in line with /admin.
    - **Database driver** (session 3, done): the app talks to Neon over HTTP (`@neondatabase/serverless`),
      nothing shared between requests. The admin password hash fits the free plan's 10 ms CPU limit (ADR 0009).
    - Where each value comes from (session 3):
@@ -117,6 +120,9 @@ notice). Status as of 2026-12-08. Tick items as they're done.
 7. **Database up to date:** after the merge, GitHub → Actions → **Database (migrate + seed)** → Run
    workflow, with "Branch with the database code" = `main` (the default once session 3's branch is
    merged). Run it before the new app's first deploy, and again whenever `packages/db/migrations` changes.
+   It also refreshes each campaign's questions and copy from `apps/photo/src/content/campaigns/*.json`
+   (session 3, `claude/03-lead-metrics`) and keeps what /admin controls (on/off, dates, photos, ad spend).
+   Run it after any campaign-file change, e.g. the new `wantsOscar` question.
    Today it applies migration 0001 (`locations`) and seeds the 23 places. It's safe to repeat: applied
    migrations are skipped, and the seed never overwrites edits.
 8. **Photos moved from Sanity** (session 3): the site's built-in photo lists now use Cloudinary ids
