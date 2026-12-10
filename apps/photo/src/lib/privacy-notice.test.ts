@@ -7,18 +7,19 @@ describe("privacy notice", () => {
     expect(getPrivacyNotice("es").sections).toHaveLength(getPrivacyNotice("en").sections.length);
   });
 
-  it("marks missing name and email as placeholders instead of inventing them", () => {
-    const parts = fillNotice("{name} · {email}.", "es");
+  it("marks a missing name as a placeholder and turns [[text]] into a WhatsApp link", () => {
+    const parts = fillNotice("{name}. Contacto: [[el WhatsApp de este sitio]].", "es");
     if (!notice.responsibleName) expect(parts[0]).toEqual({ placeholder: "[NOMBRE COMPLETO]" });
-    if (!notice.privacyEmail) expect(parts[2]).toEqual({ placeholder: "[CORREO DE PRIVACIDAD]" });
-    expect(parts[1]).toEqual({ text: " · " });
+    expect(parts[2]).toEqual({ whatsapp: "el WhatsApp de este sitio" });
+    expect(parts[3]).toEqual({ text: "." });
   });
 
-  it("uses only the {name} and {email} tokens", () => {
+  it("has a WhatsApp contact in both languages and no leftover email tokens", () => {
     for (const locale of ["es", "en"] as const) {
       const { intro, sections } = getPrivacyNotice(locale);
       const text = [intro, ...sections.flatMap((s) => [...(s.paragraphs ?? []), ...(s.list ?? [])])].join(" ");
-      expect(text.match(/\{[^}]*\}/g)?.every((t) => t === "{name}" || t === "{email}")).toBe(true);
+      expect(text).toContain("[[");
+      expect(text.match(/\{[^}]*\}/g)?.every((t) => t === "{name}")).toBe(true);
     }
   });
 });

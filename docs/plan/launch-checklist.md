@@ -94,9 +94,9 @@ notice). Status as of 2026-12-08. Tick items as they're done.
      say "Active" (usually under an hour, up to 24 h). The old site keeps working throughout.
 3b. **Cloudinary account** (Oscar, free plan, no card): needed for photo uploads in /admin.
 4. **Privacy notice** on `/aviso-de-privacidad` (LFPDPPP). Text by session 6, published by session 2
-   (`apps/photo/src/content/privacy-notice.json`); the giveaway form links to it. Still blocking:
-   Oscar's **full legal name** and a **privacy email** (`responsibleName`, `privacyEmail` in that file).
-   Until then the page shows them as marked placeholders. A cookie banner is not a launch blocker.
+   (`apps/photo/src/content/privacy-notice.json`); the giveaway form and a one-line cookie note in the footer
+   link to it. Privacy contact is WhatsApp. Still blocking: Oscar's **full legal name** (`responsibleName` in
+   that file); until then the page shows a marked placeholder. No consent banner (Oscar, 2026-12-10).
 5. **Tracking** (built by session 2, verified by session 4 + Oscar; spec
    `docs/marketing/tracking-plan.md` on `claude/04-marketing`):
    - Cloudflare: `NEXT_PUBLIC_FB_PIXEL_ID`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` (build variables, public IDs,

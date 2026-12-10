@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { alternatesFor } from "@/lib/seo";
 import { fillNotice, getPrivacyNotice } from "@/lib/privacy-notice";
+import { whatsappHref } from "@/lib/whatsapp-cta";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/aviso-de-privacidad">): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
@@ -18,9 +19,9 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/aviso
   const notice = getPrivacyNotice(locale);
   const fill = (text: string) =>
     fillNotice(text, locale).map((part, i) =>
-      "email" in part ? (
-        <a key={i} href={`mailto:${part.email}`} className="underline underline-offset-2">
-          {part.email}
+      "whatsapp" in part ? (
+        <a key={i} href={whatsappHref("privacy", locale)} className="text-accent-ink underline underline-offset-2">
+          {part.whatsapp}
         </a>
       ) : "placeholder" in part ? (
         <mark key={i} className="bg-accent/20 px-1 font-medium">

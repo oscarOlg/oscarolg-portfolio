@@ -20,8 +20,6 @@
     "optional": "optional",
     "name": "Your name",
     "partnerName": "Your partner's name",
-    "phone": "Your WhatsApp number",
-    "phoneHint": "In case the message doesn't come through.",
     "weddingDate": "When is the wedding?",
     "weddingMonth": "Month",
     "weddingYear": "Year",
@@ -110,7 +108,8 @@
   },
   "footer": {
     "followUs": "Follow along",
-    "location": "El Paso, Texas · Ciudad Juárez, Chihuahua"
+    "location": "El Paso, Texas · Ciudad Juárez, Chihuahua",
+    "cookieNote": "We use cookies to measure our ads. <link>Privacy notice</link>"
   },
   "weddings": {
     "metaTitle": "Wedding photography in El Paso and Ciudad Juárez",

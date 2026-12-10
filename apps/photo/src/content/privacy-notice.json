@@ -1,16 +1,17 @@
 {
-  "$comment": "Aviso de privacidad (LFPDPPP), text from session 6 (Drive: 'Aviso de privacidad (sitio web)', 2026-12-10). responsibleName and privacyEmail are filled by Oscar; while null the page shows a marked placeholder. {name} and {email} are replaced in the text.",
+  "$comment": "Aviso de privacidad (LFPDPPP), text from session 6 (Drive: 'Aviso de privacidad (sitio web)', 2026-12-10). Oscar fills responsibleName; while null the page shows a marked placeholder. {name} is replaced; [[text]] becomes a WhatsApp link with the 'privacy' message.",
   "responsibleName": null,
-  "privacyEmail": null,
   "es": {
     "updated": "Última actualización: diciembre de 2026.",
-    "placeholders": { "name": "[NOMBRE COMPLETO]", "email": "[CORREO DE PRIVACIDAD]" },
-    "intro": "{name}, fotógrafo con domicilio en Ciudad Juárez, Chihuahua, México, que ofrece sus servicios como \"Oscar Olg Photo\", es responsable de los datos personales que usted nos da en este sitio y por WhatsApp. Contacto para temas de privacidad: {email}.",
+    "placeholders": {
+      "name": "[NOMBRE COMPLETO]"
+    },
+    "intro": "{name}, fotógrafo con domicilio en Ciudad Juárez, Chihuahua, México, que ofrece sus servicios como \"Oscar Olg Photo\", es responsable de los datos personales que usted nos da en este sitio y por WhatsApp. Contacto para temas de privacidad: [[el WhatsApp de este sitio]].",
     "sections": [
       {
         "heading": "Qué datos recabamos",
         "paragraphs": [
-          "Cuando llena un formulario (dinámicas o contacto) o nos escribe por WhatsApp: su nombre, el nombre de su pareja, su teléfono, la fecha y el lugar de su evento, y lo que quiera contarnos. También datos técnicos de su visita: de qué anuncio o página llegó, su dirección IP, su navegador y cookies. No pedimos datos sensibles."
+          "Cuando llena un formulario de este sitio o nos escribe por WhatsApp: su nombre, el nombre de su pareja, la fecha y el lugar de su evento, su historia y sus respuestas al formulario, y lo que nos envíe por WhatsApp (incluido su número). También datos técnicos de su visita: de qué anuncio o página llegó, su dirección IP, su navegador y cookies. No pedimos datos sensibles."
         ]
       },
       {
@@ -25,7 +26,7 @@
       {
         "heading": "Quién más trata sus datos",
         "paragraphs": [
-          "No vendemos sus datos. Usamos estos proveedores: Meta (WhatsApp, Meta Pixel y la API de Conversiones, que recibe su nombre y teléfono cifrados para medir anuncios), Google Analytics, Cloudflare (alojamiento del sitio), Neon (base de datos) y Cloudinary (fotos). Algunos guardan datos fuera de México."
+          "No vendemos sus datos. Usamos estos proveedores: Meta (WhatsApp, Meta Pixel y la API de Conversiones, que recibe su nombre cifrado para medir anuncios), Google Analytics, Cloudflare (alojamiento del sitio), Neon (base de datos) y Cloudinary (fotos). Algunos guardan datos fuera de México."
         ]
       },
       {
@@ -37,7 +38,7 @@
       {
         "heading": "Sus derechos (ARCO)",
         "paragraphs": [
-          "Puede pedir acceder a sus datos, corregirlos, borrarlos u oponerse a su uso, y retirar su consentimiento. Escriba a {email} con su nombre y lo que pide. Le respondemos en un máximo de 20 días hábiles."
+          "Puede pedir acceder a sus datos, corregirlos, borrarlos u oponerse a su uso, y retirar su consentimiento. [[Escríbanos por WhatsApp]], al número de este sitio, con su nombre y lo que pide. Le respondemos en un máximo de 20 días hábiles."
         ]
       },
       {
@@ -48,19 +49,23 @@
       },
       {
         "heading": "Cambios a este aviso",
-        "paragraphs": ["Publicaremos cualquier cambio en esta página."]
+        "paragraphs": [
+          "Publicaremos cualquier cambio en esta página."
+        ]
       }
     ]
   },
   "en": {
     "updated": "Last updated: December 2026.",
-    "placeholders": { "name": "[FULL NAME]", "email": "[PRIVACY EMAIL]" },
-    "intro": "{name}, a photographer based in Ciudad Juárez, Chihuahua, Mexico, doing business as \"Oscar Olg Photo\", is responsible for the personal data you give us on this site and on WhatsApp. Privacy contact: {email}.",
+    "placeholders": {
+      "name": "[FULL NAME]"
+    },
+    "intro": "{name}, a photographer based in Ciudad Juárez, Chihuahua, Mexico, doing business as \"Oscar Olg Photo\", is responsible for the personal data you give us on this site and on WhatsApp. Privacy contact: [[the WhatsApp number on this site]].",
     "sections": [
       {
         "heading": "What data we collect",
         "paragraphs": [
-          "When you fill in a form (giveaways or contact) or message us on WhatsApp: your name, your partner's name, your phone number, the date and place of your event, and anything you want to tell us. Also technical data about your visit: which ad or page you came from, your IP address, your browser and cookies. We don't ask for sensitive data."
+          "When you fill in a form on this site or message us on WhatsApp: your name, your partner's name, the date and place of your event, your story and your form answers, and whatever you send us on WhatsApp (including your number). Also technical data about your visit: which ad or page you came from, your IP address, your browser and cookies. We don't ask for sensitive data."
         ]
       },
       {
@@ -75,7 +80,7 @@
       {
         "heading": "Who else handles your data",
         "paragraphs": [
-          "We don't sell your data. We use these providers: Meta (WhatsApp, Meta Pixel and the Conversions API, which receives your name and phone number in hashed form to measure ads), Google Analytics, Cloudflare (site hosting), Neon (database) and Cloudinary (photos). Some of them store data outside Mexico."
+          "We don't sell your data. We use these providers: Meta (WhatsApp, Meta Pixel and the Conversions API, which receives your name in hashed form to measure ads), Google Analytics, Cloudflare (site hosting), Neon (database) and Cloudinary (photos). Some of them store data outside Mexico."
         ]
       },
       {
@@ -87,7 +92,7 @@
       {
         "heading": "Your rights (ARCO)",
         "paragraphs": [
-          "You can ask to access, correct or delete your data, object to its use, and withdraw your consent. Email {email} with your name and your request. We reply within 20 business days."
+          "You can ask to access, correct or delete your data, object to its use, and withdraw your consent. [[Message us on WhatsApp]], at the number on this site, with your name and your request. We reply within 20 business days."
         ]
       },
       {
@@ -98,7 +103,9 @@
       },
       {
         "heading": "Changes to this notice",
-        "paragraphs": ["We'll publish any change on this page."]
+        "paragraphs": [
+          "We'll publish any change on this page."
+        ]
       }
     ]
   }

@@ -39,7 +39,6 @@
   },
   "coreFields": [
     "partnerName",
-    "phone",
     "weddingDate",
     "venue",
     "message"

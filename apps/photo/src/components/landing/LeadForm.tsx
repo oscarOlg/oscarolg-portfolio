@@ -108,11 +108,6 @@ export function LeadForm({ source, campaignType = "campaign", coreFields, requir
           {(p) => <input {...p} type="text" autoComplete="off" className={inputClass} />}
         </Field>
       )}
-      {shown.has("phone") && (
-        <Field name="phone" label={t("phone")} hint={t("phoneHint")} required={isRequired("phone")} error={errorFor("phone")}>
-          {(p) => <input {...p} type="tel" inputMode="tel" autoComplete="tel" className={inputClass} />}
-        </Field>
-      )}
       {shown.has("weddingDate") && (
         <WeddingDate required={isRequired("weddingDate")} error={errorFor("weddingDate")} />
       )}

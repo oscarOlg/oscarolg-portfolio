@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { whatsappHref } from "@/lib/whatsapp-cta";
 import site from "@/content/site.json";
 import { Link } from "@/i18n/navigation";
+import { CookieNote } from "./CookieNote";
 
 
 export async function SiteFooter() {
@@ -77,6 +78,7 @@ export async function SiteFooter() {
       <p className="mx-auto mt-8 max-w-6xl text-sm">
         © {new Date().getFullYear()} {s("name")}. {s("rights")}
       </p>
+      <CookieNote className="mx-auto max-w-6xl text-sm" />
     </footer>
   );
 }

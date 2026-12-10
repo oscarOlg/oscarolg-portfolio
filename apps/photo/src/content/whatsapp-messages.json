@@ -15,5 +15,9 @@
   "location": {
     "es": "Hola Oscar, vi tus locaciones y me interesa una sesión en {location}.",
     "en": "Hi Oscar, I saw your locations page and I'm interested in a session at {location}."
+  },
+  "privacy": {
+    "es": "Hola Oscar, tengo una solicitud sobre mis datos personales (aviso de privacidad).\nNombre: __\nSolicitud: __",
+    "en": "Hi Oscar, I have a request about my personal data (privacy notice).\nName: __\nRequest: __"
   }
 }

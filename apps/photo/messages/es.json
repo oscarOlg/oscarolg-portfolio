@@ -20,8 +20,6 @@
     "optional": "opcional",
     "name": "Tu nombre",
     "partnerName": "Nombre de tu pareja",
-    "phone": "Tu WhatsApp",
-    "phoneHint": "Por si el mensaje no llega.",
     "weddingDate": "¿Cuándo es la boda?",
     "weddingMonth": "Mes",
     "weddingYear": "Año",
@@ -110,7 +108,8 @@
   },
   "footer": {
     "followUs": "Síganos",
-    "location": "Ciudad Juárez, Chihuahua · El Paso, Texas"
+    "location": "Ciudad Juárez, Chihuahua · El Paso, Texas",
+    "cookieNote": "Usamos cookies para medir nuestros anuncios. <link>Aviso de privacidad</link>"
   },
   "weddings": {
     "metaTitle": "Fotografía de bodas en Ciudad Juárez y El Paso",
