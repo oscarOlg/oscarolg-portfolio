@@ -13,30 +13,54 @@ import {
   rateLimitHits,
 } from "./schema";
 
-/**
- * Saves a lead and returns its id. Saving the same `eventId` twice (double tap, retry) returns
- * the first lead's id instead of creating a duplicate.
- */
-export async function insertLead(db: Db, values: NewLead): Promise<string> {
-  const [inserted] = await db
-    .insert(leads)
-    .values(values)
-    .onConflictDoNothing({ target: leads.eventId })
-    .returning({ id: leads.id, status: leads.status, createdAt: leads.createdAt });
-  if (inserted) {
-    // First history entry. No transaction on the HTTP driver: if this fails, /admin/resultados
-    // still counts the lead from its current status.
-    await db.insert(leadStatusChanges).values({ leadId: inserted.id, status: inserted.status, changedAt: inserted.createdAt });
-    return inserted.id;
-  }
+// Lead codes: 4 characters, no look-alikes (0/O, 1/I/L), easy to read out of a WhatsApp message.
+const CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
 
-  const [existing] = await db
-    .select({ id: leads.id })
-    .from(leads)
-    .where(eq(leads.eventId, values.eventId))
-    .limit(1);
-  if (!existing) throw new Error("Lead insert conflicted but no existing row was found");
-  return existing.id;
+/** A random lead code like "K7M2" (31^4 ≈ 920k combinations; collisions are retried on insert). */
+export function newLeadCode(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(4));
+  return Array.from(bytes, (b) => CODE_ALPHABET[b % CODE_ALPHABET.length]).join("");
+}
+
+/** Normalizes what Oscar types ("#k7m2 ", "K7M2") to the stored form, or null if it can't be a code. */
+export function parseLeadCode(input: string): string | null {
+  const code = input.trim().replace(/^#/, "").toUpperCase();
+  return /^[0-9A-Z]{4,8}$/.test(code) ? code : null;
+}
+
+export type NewLeadInput = Omit<NewLead, "code">;
+
+/**
+ * Saves a lead with a fresh code and returns its id and code. Saving the same `eventId` twice
+ * (double tap, retry) returns the first lead instead of creating a duplicate.
+ */
+export async function insertLead(db: Db, values: NewLeadInput): Promise<{ id: string; code: string }> {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const [inserted] = await db
+      .insert(leads)
+      .values({ ...values, code: newLeadCode() })
+      .onConflictDoNothing()
+      .returning({ id: leads.id, code: leads.code, status: leads.status, createdAt: leads.createdAt });
+    if (inserted) {
+      // First history entry. No transaction on the HTTP driver: if this fails, /admin/resultados
+      // still counts the lead from its current status.
+      await db.insert(leadStatusChanges).values({ leadId: inserted.id, status: inserted.status, changedAt: inserted.createdAt });
+      return { id: inserted.id, code: inserted.code };
+    }
+    // Conflict: either the same eventId (a retry: return that lead) or, rarely, the code was taken.
+    const [existing] = await db
+      .select({ id: leads.id, code: leads.code })
+      .from(leads)
+      .where(eq(leads.eventId, values.eventId))
+      .limit(1);
+    if (existing) return existing;
+  }
+  throw new Error("Could not find a free lead code");
+}
+
+export async function getLeadByCode(db: Db, code: string): Promise<Lead | null> {
+  const [row] = await db.select().from(leads).where(eq(leads.code, code)).limit(1);
+  return row ?? null;
 }
 
 /** How many leads this (hashed) IP sent since `since`. Used to slow down spam. */
@@ -86,10 +110,8 @@ export async function countLeadsByStatus(db: Db, filter: Omit<LeadFilter, "statu
 
 export type LeadChanges = {
   status?: LeadStatus;
-  notes?: string | null;
   replied?: boolean;
   lostReason?: LostReason | null;
-  lostNote?: string | null;
   bookedPackageId?: string | null;
   bookedValueMxn?: number | null;
 };
@@ -101,7 +123,7 @@ export async function updateLead(db: Db, id: string, changes: LeadChanges): Prom
   const statusChanged = changes.status !== undefined && changes.status !== current.status;
   const now = new Date();
   const set: Partial<NewLead> = {};
-  for (const key of ["notes", "replied", "lostReason", "lostNote", "bookedPackageId", "bookedValueMxn"] as const) {
+  for (const key of ["replied", "lostReason", "bookedPackageId", "bookedValueMxn"] as const) {
     if (changes[key] !== undefined) Object.assign(set, { [key]: changes[key] });
   }
   if (statusChanged) Object.assign(set, { status: changes.status, statusChangedAt: now });
@@ -117,26 +139,14 @@ export async function getLeadHistory(db: Db, id: string): Promise<LeadStatusChan
   return db.select().from(leadStatusChanges).where(eq(leadStatusChanges.leadId, id)).orderBy(asc(leadStatusChanges.changedAt));
 }
 
-export type ManualLead = {
-  source: ManualLeadSource;
-  name: string;
-  partnerName?: string | null;
-  phone?: string | null;
-  phoneRaw?: string | null;
-  weddingDate?: string | null;
-  weddingDatePrecision?: "day" | "month" | null;
-  venue?: string | null;
-  message?: string | null;
-  notes?: string | null;
-  status?: LeadStatus;
-};
+export type ManualLead = { source: ManualLeadSource; status?: LeadStatus };
 
-/** A lead Oscar adds by hand (someone who wrote on Instagram, a referral…). No campaign, no tracking. */
-export async function createManualLead(db: Db, lead: ManualLead): Promise<string> {
-  const { status = "nuevo", ...rest } = lead;
-  const id = await insertLead(db, { ...rest, locale: "es", eventId: crypto.randomUUID() });
-  if (status !== "nuevo") await updateLead(db, id, { status });
-  return id;
+/** A lead Oscar adds by hand (Instagram, a referral…): just where it came from, plus a code. */
+export async function createManualLead(db: Db, lead: ManualLead): Promise<{ id: string; code: string }> {
+  const { status = "nuevo", source } = lead;
+  const created = await insertLead(db, { source, locale: "es", eventId: crypto.randomUUID() });
+  if (status !== "nuevo") await updateLead(db, created.id, { status });
+  return created;
 }
 
 /** What /admin/resultados needs per lead: the lead plus every status it ever had. */

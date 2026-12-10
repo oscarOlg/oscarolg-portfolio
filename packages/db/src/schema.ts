@@ -157,17 +157,12 @@ export const leads = pgTable(
     /** "contact", the campaign slug at the time of the submission, or a `MANUAL_LEAD_SOURCES` value. */
     source: text("source").notNull(),
     locale: text("locale").notNull(),
-    name: text("name").notNull(),
-    partnerName: text("partner_name"),
-    /** Normalized to E.164 (+52…/+1…) when we could tell the country, else null. */
-    phone: text("phone"),
-    /** Exactly what they typed. */
-    phoneRaw: text("phone_raw"),
-    /** First day of the month when they only knew the month (see `weddingDatePrecision`). */
-    weddingDate: date("wedding_date"),
-    weddingDatePrecision: text("wedding_date_precision").$type<"day" | "month">(),
-    venue: text("venue"),
-    message: text("message"),
+    /**
+     * Short code shown in the couple's WhatsApp message ("Código: #K7M2"). Oscar finds the lead by it in
+     * /admin. Leads are anonymous metrics (ADR 0011): no names, phones, venues or stories are stored.
+     */
+    code: text("code").notNull().unique(),
+    /** Answers to the campaign's multiple-choice questions only (never free text). */
     answers: jsonb("answers").$type<Record<string, string>>().notNull().default({}),
     status: leadStatus("status").notNull().default("nuevo"),
     statusChangedAt: timestamp("status_changed_at", { withTimezone: true }).notNull().defaultNow(),
@@ -175,12 +170,9 @@ export const leads = pgTable(
     replied: boolean("replied").notNull().default(false),
     /** Set when status = perdido. */
     lostReason: lostReason("lost_reason"),
-    lostNote: text("lost_note"),
     /** Set when status = apartado: which package and for how much (MXN, whole pesos). */
     bookedPackageId: uuid("booked_package_id").references((): AnyPgColumn => packages.id, { onDelete: "set null" }),
     bookedValueMxn: integer("booked_value_mxn"),
-    /** Oscar's private notes (from /admin). */
-    notes: text("notes"),
     // Attribution: which ad / link brought them.
     utmSource: text("utm_source"),
     utmMedium: text("utm_medium"),

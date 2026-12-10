@@ -34,7 +34,9 @@ wedding packages without prices).
 Never edit a migration that has already run in production. Add a new one instead.
 
 ## Notes
-- Leads are personal data. Use fake data in tests and branches; never copy production rows.
+- Leads are anonymous metrics (ADR 0011): a short code, campaign/source, language, time, multiple-choice
+  answers and funnel status. No names, phones, venues or free text. Still use fake data in tests and
+  never copy production rows.
 - Hosting is Cloudflare Workers (ADR 0007). Workers can't share an open connection between requests,
   so the app talks to Neon over HTTP (`@neondatabase/serverless`). That driver has **no interactive
   transactions**: write multi-row changes as single statements (`order.ts`) instead of `db.transaction()`.

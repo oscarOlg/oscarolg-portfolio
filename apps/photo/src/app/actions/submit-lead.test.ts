@@ -103,14 +103,12 @@ describe("submitLead", () => {
     expect(url.searchParams.get("text")).toContain("¿Ya tienen fotógrafo? No");
 
     const saved = await getLead(state.db as Db, result.leadId!);
+    // The message ends with the lead's code, so Oscar can find it in /admin.
+    expect(url.searchParams.get("text")).toMatch(new RegExp(`\n\nCódigo: #${saved!.code}$`));
+    // Anonymous metrics only (ADR 0011): no name, phone, date or story in the database.
     expect(saved).toMatchObject({
       source: "engagement-giveaway",
       status: "nuevo",
-      name: "Ana",
-      phone: "+526561234567",
-      phoneRaw: "656 123 4567",
-      weddingDate: "2027-10-01",
-      weddingDatePrecision: "month",
       answers: { hasPhotographer: "No" },
       utmSource: "facebook",
       fbp: "fb.1.1.111",
@@ -120,6 +118,28 @@ describe("submitLead", () => {
     expect(saved?.campaignId).not.toBeNull();
     expect(saved?.ipHash).toHaveLength(64); // hashed, never the raw IP
     expect(saved?.ipHash).not.toContain("203.0.113");
+  });
+
+  it("keeps only multiple-choice answers, never free text (ADR 0011)", async () => {
+    const result = await submitLead(
+      null,
+      form({
+        source: "sesion-concepto",
+        locale: "es",
+        name: "Ana",
+        eventId: randomUUID(),
+        "answers.conceptType": "Una película o serie",
+        "answers.concept": "Nuestra idea secreta de prueba",
+        "answers.hasPhotographer": "Todavía no",
+        "answers.budget": "Aún no lo sabemos",
+      }),
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(new URL(result.whatsappUrl).searchParams.get("text")).toContain("Nuestra idea secreta de prueba");
+    const saved = await getLead(state.db as Db, result.leadId!);
+    expect(saved?.answers).toEqual({ conceptType: "Una película o serie", hasPhotographer: "Todavía no", budget: "Aún no lo sabemos" });
+    expect(JSON.stringify(saved)).not.toContain("Ana");
   });
 
   it("applies the campaign's rules", async () => {
@@ -201,14 +221,14 @@ describe("submitLead", () => {
     expect(result.ok).toBe(true);
     expect(meta.events).toHaveLength(0); // nothing before the response
     await flushAfter();
+    expect(meta.events[0]).not.toHaveProperty("name"); // ADR 0011: no name or phone to Meta
+    expect(meta.events[0]).not.toHaveProperty("phone");
     expect(meta.events).toEqual([
       expect.objectContaining({
         eventId,
         eventSourceUrl: "https://www.oscarolgphoto.com/en/landing/engagement-giveaway",
         contentName: "engagement-giveaway",
         contentCategory: "giveaway",
-        name: "Ana",
-        phone: "+526561234567",
         ip: state.ip,
         userAgent: "TestBrowser/1.0",
         fbp: "fb.1.1.222",
@@ -236,8 +256,8 @@ describe("submitLead", () => {
     const result = await submitLead(null, form({ source: "contact", locale: "en", name: "Sam", eventId: randomUUID() }));
     expect(result.ok).toBe(true);
     if (result.ok) {
-      expect(new URL(result.whatsappUrl).searchParams.get("text")).toBe(
-        "Hi Oscar! I'd love to talk about photos for our wedding.\n\nNames: Sam",
+      expect(new URL(result.whatsappUrl).searchParams.get("text")).toMatch(
+        /^Hi Oscar! I'd love to talk about photos for our wedding\.\n\nNames: Sam\n\nCode: #[2-9A-Z]{4}$/,
       );
     }
   });

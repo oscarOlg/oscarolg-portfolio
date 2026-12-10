@@ -14,6 +14,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SOURCE_LABELS } from "@/lib/admin/results";
 import { requireAdmin } from "@/lib/auth/server";
+import { CodeSearch } from "./code-search";
 import { STATUS_LABELS, StatusBadge, formatDateTime } from "./status";
 
 export const metadata: Metadata = { title: "Leads" };
@@ -71,6 +72,12 @@ export default async function LeadsPage({ searchParams }: { searchParams: Search
         </Link>
       </div>
 
+      <p className="mb-3 text-sm text-neutral-600">
+        Los datos de cada pareja están solo en WhatsApp. Aquí se guarda el código que viene al final de su mensaje
+        (“Código: #K7M2”) para llevar el seguimiento y los resultados.
+      </p>
+      <CodeSearch />
+
       <div className="mb-4 flex gap-2 overflow-x-auto pb-1">
         <FilterChip href={href({ campaign: undefined, source: undefined })} active={!campaignId && !source}>
           Todos
@@ -103,17 +110,15 @@ export default async function LeadsPage({ searchParams }: { searchParams: Search
             <li key={lead.id}>
               <Link href={`/admin/leads/${lead.id}`} className="block rounded-lg bg-white p-4 shadow-sm active:bg-neutral-50">
                 <div className="flex items-start justify-between gap-3">
-                  <span className="font-medium">
-                    {lead.name}
-                    {lead.partnerName && ` & ${lead.partnerName}`}
-                  </span>
+                  <span className="font-mono text-lg font-semibold tracking-wider">#{lead.code}</span>
                   <StatusBadge status={lead.status} />
                 </div>
                 <div className="mt-1 text-sm text-neutral-600">
                   {formatDateTime(lead.createdAt)} · {SOURCE_LABELS[lead.source] ?? lead.source}
-                  {lead.weddingDate && ` · boda ${lead.weddingDatePrecision === "month" ? lead.weddingDate.slice(0, 7) : lead.weddingDate}`}
                 </div>
-                {lead.message && <p className="mt-2 line-clamp-2 text-sm">{lead.message}</p>}
+                {Object.keys(lead.answers).length > 0 && (
+                  <p className="mt-1 line-clamp-2 text-sm">{Object.values(lead.answers).join(" · ")}</p>
+                )}
               </Link>
             </li>
           ))}

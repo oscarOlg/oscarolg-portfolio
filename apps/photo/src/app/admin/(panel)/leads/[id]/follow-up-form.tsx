@@ -4,11 +4,12 @@ import { type FollowUpState, saveLeadFollowUp } from "../actions";
 
 type Props = {
   id: string;
+  /** Changes after each save (the lead's updatedAt): remounts the fields so they show the saved values. */
+  version: number;
   replied: boolean;
   showLost: boolean;
   showBooked: boolean;
   lostReason: string | null;
-  lostNote: string | null;
   bookedPackageId: string | null;
   bookedValueMxn: number | null;
   lostReasons: { value: string; label: string }[];
@@ -21,7 +22,8 @@ const field = "min-h-12 rounded-lg border border-neutral-300 bg-white px-3 text-
 export function FollowUpForm(props: Props) {
   const [state, action, pending] = useActionState<FollowUpState, FormData>(saveLeadFollowUp, {});
   return (
-    <form action={action} className="flex flex-col gap-3 rounded-lg bg-white p-4">
+    // Keyed on the form, not this component, so the "Guardado." message survives the remount.
+    <form key={props.version} action={action} className="flex flex-col gap-3 rounded-lg bg-white p-4">
       <input type="hidden" name="id" value={props.id} />
       <label className="flex min-h-12 items-center gap-3">
         <input type="checkbox" name="replied" defaultChecked={props.replied} className="size-5" />
@@ -41,15 +43,10 @@ export function FollowUpForm(props: Props) {
               ))}
             </select>
           </label>
-          <label className="flex flex-col gap-1 text-sm">
-            Nota (opcional)
-            <input name="lostNote" defaultValue={props.lostNote ?? ""} maxLength={1000} className={field} />
-          </label>
         </>
       ) : (
         <>
           <input type="hidden" name="lostReason" value={props.lostReason ?? ""} />
-          <input type="hidden" name="lostNote" value={props.lostNote ?? ""} />
         </>
       )}
 

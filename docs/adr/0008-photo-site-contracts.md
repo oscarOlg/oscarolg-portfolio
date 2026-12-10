@@ -130,6 +130,14 @@ Until the table exists, session 2 reads the same shape from a JSON fixture
 (`apps/photo/src/content/campaigns/engagement-giveaway.json`) behind `apps/photo/src/lib/campaigns.ts`,
 so swapping the source is one import.
 
+## Amendment (Oscar, 2026-12-10, ADR 0011): leads are stored as anonymous metrics
+- `submitLead` still validates the whole form and builds the WhatsApp message from it, but the database
+  keeps only: campaign/source, locale, time, the answers to **multiple-choice** (`select`) fields,
+  attribution (UTM, fbclid, Meta cookies), the hashed IP (rate limit) and a short **lead code**.
+- The message ends with "Código: #K7M2" (English: "Code: #K7M2"). Oscar finds the lead by that code in
+  `/admin/leads` ("Buscar") and tracks its status there. If the DB is down there's no code; WhatsApp still opens.
+- The Conversions API Lead carries no name or phone: Meta matches on fbp/fbc, IP and user agent + eventID.
+
 ## Consequences
 - + Both sessions can build in parallel against fixtures; the swap to real data is local.
 - + No Vercel image-optimization usage; Cloudinary transformations stay bounded by the size list.

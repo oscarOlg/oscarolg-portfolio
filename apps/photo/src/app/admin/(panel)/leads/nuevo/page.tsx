@@ -17,8 +17,8 @@ export default async function NewLeadPage() {
       </Link>
       <h1 className="mb-1 text-2xl font-semibold">Agregar lead</h1>
       <p className="mb-4 text-sm text-neutral-600">
-        Para parejas que te escribieron por WhatsApp, Instagram, Facebook o por recomendación. Cuentan en Resultados
-        por origen, sin inversión en anuncios.
+        Para parejas que te escribieron por WhatsApp, Instagram, Facebook o por recomendación. Se guarda solo de dónde
+        llegaron y un código (anótalo en su chat); cuentan en Resultados por origen, sin inversión en anuncios.
       </p>
       <ManualLeadForm
         sources={MANUAL_LEAD_SOURCES.map((s) => ({ value: s, label: SOURCE_LABELS[s] ?? s }))}

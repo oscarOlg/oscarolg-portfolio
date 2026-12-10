@@ -1,14 +1,15 @@
 "use server";
 // The one Server Action behind every lead form (ADR 0008 §2).
 // Order: validate → save → WhatsApp link → return. A database problem never blocks the couple.
+// Leads are anonymous metrics (ADR 0011): the DB keeps the campaign, language, time, multiple-choice
+// answers and a short code. Names, dates, venues and stories only travel in the WhatsApp message.
 import { type Locale, countLeadsFromIpSince, getDb, insertLead } from "@oscarolg/db";
 import { headers } from "next/headers";
 import { after } from "next/server";
 import { randomUUID } from "node:crypto";
 import { resolveCampaign } from "@/lib/campaigns";
-import { formDataToObject, type LeadResult, parseWeddingDate, validateLead } from "@/lib/leads/schema";
-import { normalizePhone } from "@/lib/leads/phone";
-import { DEFAULT_TEMPLATES, buildWhatsAppMessage, buildWhatsAppUrl } from "@/lib/leads/whatsapp";
+import { formDataToObject, type LeadResult, validateLead } from "@/lib/leads/schema";
+import { DEFAULT_TEMPLATES, buildWhatsAppMessage, buildWhatsAppUrl, withLeadCode } from "@/lib/leads/whatsapp";
 import { clientIp, hashIp, metaCookies } from "@/lib/server/request";
 import { SITE_URL } from "@/lib/site-config";
 import { sendMetaLeadEvent } from "@/lib/tracking/meta-capi";
@@ -36,13 +37,10 @@ export async function submitLead(_prev: LeadResult | null, formData: FormData): 
   const lead = result.data;
 
   const template = campaign?.whatsappTemplate || DEFAULT_TEMPLATES[locale];
-  const whatsappUrl = buildWhatsAppUrl(
-    whatsappNumber,
-    buildWhatsAppMessage(template, lead, locale, campaign?.fields, campaign ? "story" : "priorities"),
-  );
+  const message = buildWhatsAppMessage(template, lead, locale, campaign?.fields, campaign ? "story" : "priorities");
 
   // Honeypot: real people never see the "website" field. Pretend it worked, save nothing.
-  if (lead.website) return { ok: true, leadId: null, whatsappUrl, eventId };
+  if (lead.website) return { ok: true, leadId: null, whatsappUrl: buildWhatsAppUrl(whatsappNumber, message), eventId };
 
   // 3. Rate limit + save. Request details are read first: Meta needs them even if the DB is down.
   const ip = await clientIp();
@@ -50,6 +48,7 @@ export async function submitLead(_prev: LeadResult | null, formData: FormData): 
   const { fbp, fbc } = await metaCookies(lead.fbclid);
   const userAgent = (await headers()).get("user-agent");
   let leadId: string | null = null;
+  let code: string | null = null;
   try {
     const db = getDb();
     if (ipHash) {
@@ -57,20 +56,14 @@ export async function submitLead(_prev: LeadResult | null, formData: FormData): 
       if (recent >= RATE_LIMIT.max) return { ok: false, fieldErrors: {}, formError: "rate_limited" };
     }
 
-    const wedding = lead.weddingDate ? parseWeddingDate(lead.weddingDate) : null;
-    leadId = await insertLead(db, {
+    // Only multiple-choice answers are kept (never free text).
+    const choiceIds = new Set(campaign?.fields.filter((f) => f.kind === "select").map((f) => f.id) ?? []);
+    const answers = Object.fromEntries(Object.entries(lead.answers).filter(([id]) => choiceIds.has(id)));
+    ({ id: leadId, code } = await insertLead(db, {
       campaignId: resolved?.campaignId ?? null,
       source: lead.source,
       locale,
-      name: lead.name,
-      partnerName: lead.partnerName ?? null,
-      phone: lead.phone ? normalizePhone(lead.phone) : null,
-      phoneRaw: lead.phone ?? null,
-      weddingDate: wedding?.date ?? null,
-      weddingDatePrecision: wedding?.precision ?? null,
-      venue: lead.venue ?? null,
-      message: lead.message ?? null,
-      answers: lead.answers,
+      answers,
       utmSource: lead.utm_source ?? null,
       utmMedium: lead.utm_medium ?? null,
       utmCampaign: lead.utm_campaign ?? null,
@@ -81,7 +74,7 @@ export async function submitLead(_prev: LeadResult | null, formData: FormData): 
       fbc,
       eventId,
       ipHash,
-    });
+    }));
   } catch (error) {
     logDbError("insert", eventId, error);
   }
@@ -97,8 +90,7 @@ export async function submitLead(_prev: LeadResult | null, formData: FormData): 
       eventSourceUrl: `${SITE_URL}${locale === "en" ? "/en" : ""}${landingPath}`,
       contentName: source,
       contentCategory: campaign?.type ?? "contact",
-      name: lead.name,
-      phone: lead.phone ? normalizePhone(lead.phone) : null,
+      // No name or phone (ADR 0011): Meta matches on its cookies, IP and browser.
       ip,
       userAgent,
       fbp,
@@ -106,6 +98,9 @@ export async function submitLead(_prev: LeadResult | null, formData: FormData): 
     }),
   );
 
+  // The code goes at the end of their message so Oscar can find this lead in /admin. If the DB was
+  // down there's no code: the chat still works, it just isn't counted.
+  const whatsappUrl = buildWhatsAppUrl(whatsappNumber, code ? withLeadCode(message, code, locale) : message);
   return { ok: true, leadId, whatsappUrl, eventId };
 }
 
