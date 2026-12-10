@@ -38,7 +38,7 @@ produce **bookings**, not just entries). Not blocking for launch.
 ### CAPI payload for `Lead` (server, inside `after()`)
 - `event_name: "Lead"`, `event_time`, `event_id` (generated client-side, sent with the form),
   `action_source: "website"`, `event_source_url` (landing URL).
-- `user_data`: `ph` = SHA-256 of the phone normalized to digits with country code (52…), if collected;
+- `user_data` (the forms no longer ask for a phone, Oscar 2026-12-10, so no `ph`):
   `fn`/`ln` = SHA-256 of lowercase trimmed first/last name, if collected; `client_ip_address` and
   `client_user_agent` from the request; `fbp` / `fbc` from the `_fbp` / `_fbc` cookies (and build `fbc`
   from `fbclid` in the URL if the cookie is missing).
@@ -62,7 +62,7 @@ Done by session 4 with Oscar (he has the Events Manager access):
    `/admin` leads after the first week.
 
 ## What Oscar needs to do
-- Copy the **Pixel ID** and the **GA4 Measurement ID** (both public) into Vercel, or send them to
-  session 2.
-- Generate the **CAPI access token** and paste it into Vercel himself as `META_CAPI_ACCESS_TOKEN`.
+- Copy the **Pixel ID** and the **GA4 Measurement ID** (both public) into the host's settings
+  (Cloudflare, ADR 0007), or send them to session 2.
+- Generate the **CAPI access token** and paste it into the host's secrets himself as `META_CAPI_ACCESS_TOKEN`.
 - Be available ~20 minutes for the preview verification.
