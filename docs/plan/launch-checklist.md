@@ -124,7 +124,7 @@ notice). Status as of 2026-12-08. Tick items as they're done.
    (session 3, `claude/03-lead-metrics`) and keeps what /admin controls (on/off, dates, photos, ad spend).
    Run it after any campaign-file change, e.g. the new `wantsOscar` question.
    Today it applies migration 0001 (`locations`) and seeds the 23 places. It's safe to repeat: applied
-   migrations are skipped, and the seed never overwrites edits.
+   migrations are skipped, and the seed never overwrites what you edited in /admin.
 8. **Photos moved from Sanity** (session 3): the site's built-in photo lists now use Cloudinary ids
    (`sanity/<id>`), so the photos must be copied **before the first deploy**:
    - GitHub → Settings → Secrets and variables → Actions: add `CLOUDINARY_CLOUD_NAME`,
