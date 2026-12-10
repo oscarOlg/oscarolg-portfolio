@@ -16,6 +16,7 @@ import {
   type NewCampaign,
   getCampaignRow,
   getDb,
+  isCampaignOpen,
   listCampaigns,
   pick,
   toCampaign,
@@ -89,20 +90,28 @@ export async function resolveCampaign(
   return fixture ? { campaign: resolveFixture(fixture, locale), campaignId: null } : null;
 }
 
+/** On, and inside its start/end dates if it has them. */
+export function campaignIsOpen(c: Pick<Campaign, "active" | "startsAt" | "endsAt">, now = new Date()): boolean {
+  return isCampaignOpen(
+    { active: c.active, startsAt: c.startsAt ? new Date(c.startsAt) : null, endsAt: c.endsAt ? new Date(c.endsAt) : null },
+    now,
+  );
+}
+
 /**
- * For the landing page: the campaign even when it's switched off, plus whether it's open.
+ * For the landing page: the campaign even when it's switched off or past its end date, plus whether it's open.
  * Null only for a slug that never existed. Ads may keep pointing at an old campaign
  * (/landing/engagement-giveaway above all), so a closed campaign shows a "closed" page, never a 404.
  */
 export async function getCampaignPage(slug: string, locale: Locale): Promise<{ campaign: Campaign; open: boolean } | null> {
   const found = await resolveCampaign(slug, locale);
-  return found ? { campaign: found.campaign, open: found.campaign.active } : null;
+  return found ? { campaign: found.campaign, open: campaignIsOpen(found.campaign) } : null;
 }
 
 /** Active campaign by slug, or null (home and other pages then hide it). */
 export async function getCampaign(slug: string, locale: Locale): Promise<Campaign | null> {
   const found = await resolveCampaign(slug, locale);
-  return found?.campaign.active ? found.campaign : null;
+  return found && campaignIsOpen(found.campaign) ? found.campaign : null;
 }
 
 /** Slugs of active campaigns, from the DB plus fixtures not yet in the DB. */

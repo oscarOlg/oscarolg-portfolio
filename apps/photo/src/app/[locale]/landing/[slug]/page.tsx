@@ -10,7 +10,7 @@ import { TrackViewContent } from "@/components/tracking/TrackViewContent";
 import { getPathname, Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { WhatsAppCta } from "@/components/cta/WhatsAppCta";
-import { type Campaign, getCampaignPage, getCampaignSlugs } from "@/lib/campaigns";
+import { getCampaignPage, getCampaignSlugs } from "@/lib/campaigns";
 import cloudinaryLoader from "@/lib/cloudinary-loader";
 import { getFeaturedTestimonial } from "@/lib/testimonials";
 import { whatsappHref } from "@/lib/whatsapp-cta";
@@ -36,6 +36,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!found) return {};
   const { campaign } = found;
   const languages = Object.fromEntries(routing.locales.map((l) => [l, getPathname({ locale: l, href: href(slug) })]));
+  if (!found.open) {
+    // Closed: generic text only. Link previews shouldn't advertise a promotion that ended, and a draft
+    // that never launched mustn't leak its title or photo. Kept out of Google.
+    const t = await getTranslations({ locale, namespace: "landing" });
+    return {
+      title: t("closedTitle"),
+      description: t("closedText"),
+      robots: { index: false, follow: true },
+      openGraph: { title: t("closedTitle"), description: t("closedText"), locale, images: [{ url: "/og-image.jpg" }] },
+    };
+  }
   return {
     title: campaign.copy.metaTitle,
     description: campaign.copy.metaDescription ?? campaign.copy.intro,
@@ -43,8 +54,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: getPathname({ locale, href: href(slug) }),
       languages: { ...languages, "x-default": languages[routing.defaultLocale] },
     },
-    // A closed campaign keeps its URL working (ads) but shouldn't show up in Google.
-    ...(found.open ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: campaign.copy.metaTitle,
       description: campaign.copy.metaDescription ?? campaign.copy.intro,
@@ -61,7 +70,7 @@ export default async function CampaignLanding({ params }: Props) {
   const found = await getCampaignPage(slug, locale);
   if (!found) notFound();
   const { campaign } = found;
-  if (!found.open) return <CampaignClosed campaign={campaign} locale={locale} slug={slug} />;
+  if (!found.open) return <CampaignClosed locale={locale} slug={slug} />;
   const [t, siteT, testimonial] = await Promise.all([
     getTranslations("landing"),
     getTranslations("site"),
@@ -201,7 +210,7 @@ export default async function CampaignLanding({ params }: Props) {
  * (/landing/engagement-giveaway above all), so this page must never be a 404: it thanks them and
  * hands them to WhatsApp instead.
  */
-async function CampaignClosed({ campaign, locale, slug }: { campaign: Campaign; locale: Locale; slug: string }) {
+async function CampaignClosed({ locale, slug }: { locale: Locale; slug: string }) {
   const [t, siteT] = await Promise.all([getTranslations("landing"), getTranslations("site")]);
   const otherLocale: Locale = locale === "es" ? "en" : "es";
   return (
@@ -222,11 +231,8 @@ async function CampaignClosed({ campaign, locale, slug }: { campaign: Campaign; 
         </Link>
       </header>
       <main id="contenido">
+        {/* No campaign photo or copy here: generic, so a draft that never launched reveals nothing. */}
         <section className="relative flex min-h-[88svh] items-end overflow-hidden bg-ink">
-          {campaign.images.hero && (
-            <Photo photo={campaign.images.hero} locale={locale} fill priority sizes="100vw" className="object-cover" />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/60 to-ink/30" aria-hidden="true" />
           <div className="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-12 text-paper md:px-8 md:pb-16">
             <div className="max-w-xl">
               <p className="text-sm font-bold uppercase tracking-[0.2em] text-paper/85">{t("closedEyebrow")}</p>

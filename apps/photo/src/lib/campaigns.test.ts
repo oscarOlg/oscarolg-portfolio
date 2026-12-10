@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // Database mocked: each test says whether a campaign row exists and whether it's on.
 const db = vi.hoisted(() => ({ row: null as Record<string, unknown> | null, fail: false }));
@@ -14,10 +14,10 @@ vi.mock("@oscarolg/db", async (importOriginal) => {
   };
 });
 
-import { FIXTURES, getCampaign, getCampaignPage } from "./campaigns";
+import { FIXTURES, campaignIsOpen, getCampaign, getCampaignPage } from "./campaigns";
 
 const giveaway = FIXTURES.find((f) => f.slug === "engagement-giveaway")!;
-const row = (active: boolean) => ({ ...giveaway, id: "00000000-0000-0000-0000-000000000001", active, startsAt: null, endsAt: null, adSpendMxn: null, createdAt: new Date(), updatedAt: new Date() });
+const row = (active: boolean, endsAt: Date | null = null) => ({ ...giveaway, id: "00000000-0000-0000-0000-000000000001", active, startsAt: null, endsAt, adSpendMxn: null, createdAt: new Date(), updatedAt: new Date() });
 
 describe("campaign landing pages never 404 (ads link to them)", () => {
   beforeEach(() => {
@@ -25,6 +25,7 @@ describe("campaign landing pages never 404 (ads link to them)", () => {
     db.fail = false;
     vi.spyOn(console, "error").mockImplementation(() => {});
   });
+  afterEach(() => vi.restoreAllMocks());
 
   it("shows an open campaign", async () => {
     db.row = row(true);
@@ -38,6 +39,19 @@ describe("campaign landing pages never 404 (ads link to them)", () => {
     expect(page).toMatchObject({ open: false, campaign: { slug: "engagement-giveaway" } });
     // Other pages (home, locations) still hide it.
     expect(await getCampaign("engagement-giveaway", "es")).toBeNull();
+  });
+
+  it("closes a campaign past its end date, even if it's still switched on", async () => {
+    db.row = row(true, new Date(Date.now() - 60_000));
+    expect(await getCampaignPage("engagement-giveaway", "es")).toMatchObject({ open: false });
+    expect(await getCampaign("engagement-giveaway", "es")).toBeNull();
+  });
+
+  it("respects start and end dates", () => {
+    const now = new Date("2027-02-01T12:00:00Z");
+    expect(campaignIsOpen({ active: true, startsAt: "2027-02-02T00:00:00Z", endsAt: null }, now)).toBe(false);
+    expect(campaignIsOpen({ active: true, startsAt: "2027-01-01T00:00:00Z", endsAt: "2027-03-01T00:00:00Z" }, now)).toBe(true);
+    expect(campaignIsOpen({ active: false, startsAt: null, endsAt: null }, now)).toBe(false);
   });
 
   it("still finds the giveaway when the database is down (fixture fallback)", async () => {
