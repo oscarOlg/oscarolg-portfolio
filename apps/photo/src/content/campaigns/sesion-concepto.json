@@ -2,7 +2,7 @@
   "$comment": "Concept-session giveaway (Oscar, 2026-12-03). Same shape as a campaigns row (ADR 0008). Photos temporarily on the old Sanity CDN; Oscar may swap them.",
   "slug": "sesion-concepto",
   "type": "giveaway",
-  "active": true,
+  "active": false,
   "startsAt": null,
   "endsAt": null,
   "images": {

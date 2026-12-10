@@ -123,6 +123,21 @@ notice). Status as of 2026-12-08. Tick items as they're done.
    - If the log says the archive was skipped (private dataset), add `SANITY_API_TOKEN` as a secret
      (Sanity → API → Tokens, Viewer) and run it again. The site photos don't need it.
 
+9. **Code fixes from the December review** (`docs/reviews/2026-12-04-review.md` on `claude/review-2026-12`).
+   Checked against `main` at 384f37e on 2026-12-10:
+   - [ ] **P1** (session 3, in progress): when a campaign is switched off, its landing page returns a 404.
+     The ad URL `/landing/engagement-giveaway` must never 404. Show a "giveaway closed" page instead.
+   - [ ] **P4** (session 3): `src/lib/server/request.ts` falls back to `"dev-only-salt"` when
+     `LEAD_IP_SALT` is missing. In production it should fail loudly instead of hashing IPs with a public salt.
+   - [ ] **P5** (session 3): when `NEXT_PUBLIC_WHATSAPP_NUMBER` is missing, WhatsApp links have no number
+     (`submit-lead.ts` uses `?? ""`). Make the production build fail without it.
+   - [ ] **CF4** (session 3): `request.ts` reads `x-forwarded-for` first. On Cloudflare, read
+     `cf-connecting-ip` first (it can't be spoofed by the visitor), then fall back.
+   - [ ] **P7** (sessions 3 + 6): no retention rule for `leads` and `rate_limit_hits`. Decide how long each
+     is kept (privacy notice, step 4) and delete older rows automatically.
+   - [x] **P8** (session 2, fixed on `claude/02-photo-site`): `sesion-concepto` is now `active: false`.
+     It goes live when its first cycle starts (the giveaways alternate, never both at once).
+
 ## Not blocking (can follow the launch)
 
 - After a stable week, Sanity can be shut down: the new site no longer loads anything from it (step 8).
