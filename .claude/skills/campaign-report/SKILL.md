@@ -5,16 +5,18 @@ description: Report on a finished campaign (giveaway or dynamic). Takes a Meta A
 
 # Campaign report
 
-**Privacy: this repo is public.** Real figures (spend, entries, bookings, rates, names) never go
+**Privacy: this repo is public.** Leads are anonymous lead codes (ADR 0011); never ask for or write
+couples' names. Real figures (spend, entries, bookings, rates) never go
 into the repo, a commit, a PR or a public artifact. Read from and write to Drive only.
 
 ## Input
 1. **Meta Ads export** (CSV pasted or uploaded): campaign, ad set, ad, amount spent, results
    (leads), cost per result, impressions, link clicks.
 2. **Funnel counts** for the campaign: entries, winners, replied, video calls, sessions, booked,
-   booked value, lost reasons, % "Sí" on the video question. Best source: the `/admin`
-   Resultados CSV (spec in `docs/marketing/results-dashboard.md`). Otherwise Oscar's numbers.
-3. **Past campaigns**: read from the Drive doc "Números del negocio" (folder
+   booked value, lost reasons, % "Sí" on the video question, counted by lead code. Best source:
+   the `/admin` Resultados CSV (spec in `docs/marketing/results-dashboard.md`). Otherwise Oscar's numbers.
+3. **Visits** (optional): Cloudflare Web Analytics for the landing page (no Google Analytics).
+4. **Past campaigns**: read from the Drive doc "Números del negocio" (folder
    `Recursos para negocio / Estrategia y docs del sitio (antes en GitHub)`).
 
 If something is missing, ask once; then report with what exists and mark gaps.

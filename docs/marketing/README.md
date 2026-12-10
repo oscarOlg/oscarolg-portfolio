@@ -7,6 +7,6 @@ with "Marketing –". See CLAUDE.md "Privacy".
 
 | File | What |
 |---|---|
-| [tracking-plan.md](./tracking-plan.md) | Meta Pixel + Conversions API + GA4 event plan and verification checklist |
+| [tracking-plan.md](./tracking-plan.md) | Meta Pixel + Conversions API event plan (no Google Analytics, ADR 0011) and verification checklist |
 | [results-dashboard.md](./results-dashboard.md) | Spec for the `/admin` "Resultados" funnel screen |
 | [skills.md](./skills.md) | Third-party marketing skills reviewed and installed in `.claude/skills/` |

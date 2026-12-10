@@ -40,7 +40,7 @@ they alternate cycles.
 2. **Campaign config**: a JSON file in the fixture shape: `copy.es` / `copy.en` (metaTitle,
    metaDescription, eyebrow, title, intro, prize, cta, steps, formTitle, formIntro, about, rules),
    `coreFields`, `fields` (keep `hasPhotographer`, plus `budget` for giveaways, and the optional
-   `videoInterest` last for wedding campaigns), `whatsappTemplate` with `{details}`,
+   `videoInterest` last for wedding campaigns), `whatsappTemplate` with `{details}` (it carries the lead code; the form asks for no name or phone, ADR 0011),
    `startsAt`/`endsAt`, `active: false` until launch. Images: leave placeholders if not given.
    Deliver it as a file for session 2 or `/admin`; don't merge it yourself.
 3. **Meta ads**: 3–5 variants, each a different angle (story, scarcity of spots, the session
@@ -54,8 +54,8 @@ they alternate cycles.
 5. **Pre-launch checklist** (give as a list Oscar can tick):
    - [ ] Config reviewed by Oscar (spelling, accents, dates, prize).
    - [ ] Landing live on preview; form stores the lead and opens WhatsApp (iPhone + Android).
-   - [ ] Tracking: `ViewContent` on the landing, `Lead` (browser + server, deduplicated) on a test
-     entry in Events Manager → Test events (see `docs/marketing/tracking-plan.md`). Delete the test lead.
+   - [ ] Tracking (Meta only, no personal data): `ViewContent` on the landing, `Lead` (browser +
+     server, deduplicated) on a test entry in Events Manager → Test events (see `docs/marketing/tracking-plan.md`). Delete the test lead.
    - [ ] WhatsApp Business: greeting updated, quick replies for this campaign, labels ready.
    - [ ] Calendar booking page open for the call window.
    - [ ] Ad set: URL = the landing, UTM `utm_source=meta&utm_campaign=<slug>`, budget set,
