@@ -11,7 +11,7 @@
       {
         "heading": "Qué datos recabamos",
         "paragraphs": [
-          "Cuando llena un formulario de este sitio o nos escribe por WhatsApp: su nombre, el nombre de su pareja, la fecha y el lugar de su evento, su historia y sus respuestas al formulario, y lo que nos envíe por WhatsApp (incluido su número). También datos técnicos de su visita: de qué anuncio o página llegó, su dirección IP, su navegador y cookies. No pedimos datos sensibles."
+          "Lo que escribe en el formulario de este sitio (sus nombres, la fecha y el lugar de su evento, su historia) se envía directo a nuestro WhatsApp: el sitio no lo guarda. En el sitio solo guardamos datos para medir la campaña: de qué campaña llegó, la fecha, sus respuestas de opción múltiple y un código anónimo. Por WhatsApp recibimos lo que nos envíe, incluido su número. También usamos datos técnicos de su visita: de qué anuncio llegó, su dirección IP, su dispositivo y cookies de Meta. No pedimos datos sensibles."
         ]
       },
       {
@@ -26,7 +26,7 @@
       {
         "heading": "Quién más trata sus datos",
         "paragraphs": [
-          "No vendemos sus datos. Usamos estos proveedores: Meta (WhatsApp, Meta Pixel y la API de Conversiones, que recibe su nombre cifrado para medir anuncios), Cloudflare (alojamiento del sitio), Neon (base de datos) y Cloudinary (fotos). Algunos guardan datos fuera de México."
+          "No vendemos sus datos. Usamos estos proveedores: Meta (WhatsApp, y Meta Pixel y la API de Conversiones para medir anuncios: reciben cookies, su dirección IP y datos de su dispositivo, no su nombre ni su teléfono), Cloudflare (alojamiento del sitio y estadísticas de visitas sin cookies), Neon (base de datos) y Cloudinary (fotos). Algunos guardan datos fuera de México."
         ]
       },
       {
@@ -44,7 +44,7 @@
       {
         "heading": "Cookies",
         "paragraphs": [
-          "Meta Pixel usa cookies. Puede bloquearlas o borrarlas en la configuración de su navegador; el sitio sigue funcionando sin ellas."
+          "Meta Pixel usa cookies; las estadísticas de visitas de Cloudflare no. Puede bloquear o borrar las cookies en la configuración de su navegador; el sitio sigue funcionando sin ellas."
         ]
       },
       {
@@ -65,7 +65,7 @@
       {
         "heading": "What data we collect",
         "paragraphs": [
-          "When you fill in a form on this site or message us on WhatsApp: your name, your partner's name, the date and place of your event, your story and your form answers, and whatever you send us on WhatsApp (including your number). Also technical data about your visit: which ad or page you came from, your IP address, your browser and cookies. We don't ask for sensitive data."
+          "What you write in the form on this site (your names, the date and place of your event, your story) goes straight to our WhatsApp: the site doesn't store it. On the site we only store data to measure the campaign: which campaign you came from, the date, your multiple-choice answers and an anonymous code. On WhatsApp we receive whatever you send us, including your number. We also use technical data about your visit: which ad you came from, your IP address, your device and Meta cookies. We don't ask for sensitive data."
         ]
       },
       {
@@ -80,7 +80,7 @@
       {
         "heading": "Who else handles your data",
         "paragraphs": [
-          "We don't sell your data. We use these providers: Meta (WhatsApp, Meta Pixel and the Conversions API, which receives your name in hashed form to measure ads), Cloudflare (site hosting), Neon (database) and Cloudinary (photos). Some of them store data outside Mexico."
+          "We don't sell your data. We use these providers: Meta (WhatsApp, plus Meta Pixel and the Conversions API to measure ads: they receive cookies, your IP address and device data, not your name or phone number), Cloudflare (site hosting and cookie-free visit statistics), Neon (database) and Cloudinary (photos). Some of them store data outside Mexico."
         ]
       },
       {
@@ -98,7 +98,7 @@
       {
         "heading": "Cookies",
         "paragraphs": [
-          "Meta Pixel uses cookies. You can block or delete them in your browser settings; the site still works without them."
+          "Meta Pixel uses cookies; Cloudflare's visit statistics don't. You can block or delete cookies in your browser settings; the site still works without them."
         ]
       },
       {
