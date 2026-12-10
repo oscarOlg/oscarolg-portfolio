@@ -67,7 +67,7 @@ notice). Status as of 2026-12-08. Tick items as they're done.
      page cache, so pushes don't use KV's 1,000 writes/day).
    - **Build variables** (Settings → Build → Variables; baked in at build time, so set them here):
      `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `NEXT_PUBLIC_FB_PIXEL_ID`,
-     `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NODE_VERSION=24`. `SITE_INDEXING=on` is added on switch day (production only).
+     `NODE_VERSION=24`. `SITE_INDEXING=on` is added on switch day (production only).
    - **Runtime secrets** (Settings → Variables and Secrets → type *Secret*): `DATABASE_URL`, `AUTH_SECRET`,
      `ADMIN_PASSWORD_HASH`, `LEAD_IP_SALT`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`,
      `META_CAPI_ACCESS_TOKEN`. Preview-only for verification: `META_TEST_EVENT_CODE`, `TRACKING_PREVIEW=on`.
@@ -95,12 +95,13 @@ notice). Status as of 2026-12-08. Tick items as they're done.
 3b. **Cloudinary account** (Oscar, free plan, no card): needed for photo uploads in /admin.
 4. **Privacy notice** on `/aviso-de-privacidad` (LFPDPPP). Text by session 6, published by session 2
    (`apps/photo/src/content/privacy-notice.json`); the giveaway form and a one-line cookie note in the footer
-   link to it. Privacy contact is WhatsApp. Still blocking: Oscar's **full legal name** (`responsibleName` in
-   that file); until then the page shows a marked placeholder. No consent banner (Oscar, 2026-12-10).
+   link to it. Privacy contact is WhatsApp. Oscar's **full legal name** (`responsibleName` in
+   that file) is now filled in (Oscar Ernesto Sanchez Olguin, no accents). Waiting only on session 6's final
+   text after ADR 0011 (leads as anonymous metrics, no Google Analytics). No consent banner (Oscar, 2026-12-10).
 5. **Tracking** (built by session 2, verified by session 4 + Oscar; spec
    `docs/marketing/tracking-plan.md` on `claude/04-marketing`):
-   - Cloudflare: `NEXT_PUBLIC_FB_PIXEL_ID`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` (build variables, public IDs,
-     same names as the old site), `META_CAPI_ACCESS_TOKEN` (secret: Oscar pastes it into Cloudflare himself).
+   - Meta Pixel + Conversions API only; Google Analytics removed (ADR 0011).
+   - Cloudflare: `NEXT_PUBLIC_FB_PIXEL_ID` (build variable, public ID, same name as the old site), `META_CAPI_ACCESS_TOKEN` (secret: Oscar pastes it into Cloudflare himself).
      For preview verification only: `META_TEST_EVENT_CODE`, and `TRACKING_PREVIEW=on` (or open the preview
      with `?debug_tracking=1`). Scripts load in Production only otherwise, and never on `/admin`.
    - Browser: PageView (every page), ViewContent (landings, `/bodas`), Lead (giveaway stored, shares
@@ -108,6 +109,10 @@ notice). Status as of 2026-12-08. Tick items as they're done.
    - Server: CAPI `Lead` via `sendMetaLeadEvent()` (`src/lib/tracking/meta-capi.ts`), called by session 3's
      `submitLead` inside `after()`.
    - Verified on the preview (PageView, ViewContent, Lead deduplicated Browser + Server, Contact) before the switch.
+   - **Cloudflare Web Analytics** (cookieless, free, no code): once `www.oscarolgphoto.com` is on the Worker
+     (switch day step 6), Cloudflare dashboard → Analytics & Logs → Web Analytics → add the site with
+     automatic setup, so Cloudflare adds its beacon at the edge. No env var or script in the app. If automatic
+     setup isn't offered for the Worker, tell session 2: the fallback is the beacon script with a public token.
 6. **Prices** entered in `/admin/paquetes` (production DB). Until then `/bodas` shows "Inversión a consultar".
 7. **Database up to date:** after the merge, GitHub → Actions → **Database (migrate + seed)** → Run
    workflow, with "Branch with the database code" = `main` (the default once session 3's branch is

@@ -1,6 +1,6 @@
 {
   "$comment": "Aviso de privacidad (LFPDPPP), text from session 6 (Drive: 'Aviso de privacidad (sitio web)', 2026-12-10). Oscar fills responsibleName; while null the page shows a marked placeholder. {name} is replaced; [[text]] becomes a WhatsApp link with the 'privacy' message.",
-  "responsibleName": null,
+  "responsibleName": "Oscar Ernesto Sanchez Olguin",
   "es": {
     "updated": "Última actualización: diciembre de 2026.",
     "placeholders": {
@@ -26,7 +26,7 @@
       {
         "heading": "Quién más trata sus datos",
         "paragraphs": [
-          "No vendemos sus datos. Usamos estos proveedores: Meta (WhatsApp, Meta Pixel y la API de Conversiones, que recibe su nombre cifrado para medir anuncios), Google Analytics, Cloudflare (alojamiento del sitio), Neon (base de datos) y Cloudinary (fotos). Algunos guardan datos fuera de México."
+          "No vendemos sus datos. Usamos estos proveedores: Meta (WhatsApp, Meta Pixel y la API de Conversiones, que recibe su nombre cifrado para medir anuncios), Cloudflare (alojamiento del sitio), Neon (base de datos) y Cloudinary (fotos). Algunos guardan datos fuera de México."
         ]
       },
       {
@@ -44,7 +44,7 @@
       {
         "heading": "Cookies",
         "paragraphs": [
-          "Meta Pixel y Google Analytics usan cookies. Puede bloquearlas o borrarlas en la configuración de su navegador; el sitio sigue funcionando sin ellas."
+          "Meta Pixel usa cookies. Puede bloquearlas o borrarlas en la configuración de su navegador; el sitio sigue funcionando sin ellas."
         ]
       },
       {
@@ -80,7 +80,7 @@
       {
         "heading": "Who else handles your data",
         "paragraphs": [
-          "We don't sell your data. We use these providers: Meta (WhatsApp, Meta Pixel and the Conversions API, which receives your name in hashed form to measure ads), Google Analytics, Cloudflare (site hosting), Neon (database) and Cloudinary (photos). Some of them store data outside Mexico."
+          "We don't sell your data. We use these providers: Meta (WhatsApp, Meta Pixel and the Conversions API, which receives your name in hashed form to measure ads), Cloudflare (site hosting), Neon (database) and Cloudinary (photos). Some of them store data outside Mexico."
         ]
       },
       {
@@ -98,7 +98,7 @@
       {
         "heading": "Cookies",
         "paragraphs": [
-          "Meta Pixel and Google Analytics use cookies. You can block or delete them in your browser settings; the site still works without them."
+          "Meta Pixel uses cookies. You can block or delete them in your browser settings; the site still works without them."
         ]
       },
       {
