@@ -40,7 +40,8 @@ Only report real findings, with evidence (commit, file, message time). No specul
 - Commit on your branch (`docs: audit YYYY-MM-DD`), push, and bundle it into your next PR. Don't open a PR
   for the report alone unless something is ❌.
 - Message the planning session (`send_message`) with the findings that need coordination.
-- Urgent only (privacy leak, giveaway broken): message the responsible session and tell Oscar now.
+- Send the summary below to the planning session. It passes it to Oscar unchanged, under "Audit".
+- Urgent only (privacy leak, giveaway broken): also message the responsible session right away.
 
 ## 4. Summary for Oscar (phone-friendly)
 ```
