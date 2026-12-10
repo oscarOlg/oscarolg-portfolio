@@ -1,9 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Db } from "./client";
-import { createCampaign, getCampaign, isCampaignOpen } from "./campaigns";
+import { createCampaign, getCampaign, getCampaignById, isCampaignOpen, setCampaignAdSpend } from "./campaigns";
 import {
   countLeadsByStatus,
+  createManualLead,
+  getLeadHistory,
+  listLeadsForResults,
   countLeadsFromIpSince,
   countRateLimitHitsSince,
   deleteLead,
@@ -79,7 +82,7 @@ describe("leads", () => {
   it("saves a lead with defaults", async () => {
     const id = await insertLead(db, lead({ weddingDate: "2027-10-01", weddingDatePrecision: "month", answers: { budget: "x" } }));
     const saved = await getLead(db, id);
-    expect(saved).toMatchObject({ status: "new", weddingDate: "2027-10-01", weddingDatePrecision: "month", answers: { budget: "x" } });
+    expect(saved).toMatchObject({ status: "nuevo", replied: false, lostReason: null, weddingDate: "2027-10-01", weddingDatePrecision: "month", answers: { budget: "x" } });
   });
 
   it("does not duplicate a lead sent twice with the same eventId", async () => {
@@ -107,18 +110,64 @@ describe("leads", () => {
     await updateLead(db, id, { notes: "Llamar el lunes" });
     expect((await getLead(db, id))!.statusChangedAt).toEqual(before); // notes alone don't count
 
-    await updateLead(db, id, { status: "session_offered" });
+    await updateLead(db, id, { status: "sesion_agendada" });
     const after = (await getLead(db, id))!;
-    expect(after.status).toBe("session_offered");
+    expect(after.status).toBe("sesion_agendada");
     expect(after.notes).toBe("Llamar el lunes");
     expect(after.statusChangedAt.getTime()).toBeGreaterThan(before.getTime());
 
     const counts = await countLeadsByStatus(db);
-    expect(counts.session_offered).toBeGreaterThanOrEqual(1);
-    expect(Object.keys(counts).sort()).toEqual(["booked", "lost", "new", "session_done", "session_offered"]);
+    expect(counts.sesion_agendada).toBeGreaterThanOrEqual(1);
+    expect(Object.keys(counts)).toHaveLength(9);
 
-    const offered = await listLeads(db, { status: "session_offered" });
+    const offered = await listLeads(db, { status: "sesion_agendada" });
     expect(offered.map((l) => l.id)).toContain(id);
+  });
+
+  it("keeps a status history and the lost / booked details", async () => {
+    const id = await insertLead(db, lead({ source: "history-test" }));
+    await updateLead(db, id, { status: "felicitado", replied: true });
+    await updateLead(db, id, { status: "felicitado" }); // same status: no new history row
+    await updateLead(db, id, { status: "perdido", lostReason: "presupuesto", lostNote: "Buscan algo más corto" });
+
+    expect((await getLeadHistory(db, id)).map((h) => h.status)).toEqual(["nuevo", "felicitado", "perdido"]);
+    expect(await getLead(db, id)).toMatchObject({ replied: true, lostReason: "presupuesto", lostNote: "Buscan algo más corto" });
+
+    await updateLead(db, id, { status: "apartado", lostReason: null, lostNote: null, bookedValueMxn: 10_000 });
+    expect(await getLead(db, id)).toMatchObject({ status: "apartado", lostReason: null, bookedValueMxn: 10_000 });
+  });
+
+  it("adds a manual lead with its source and starting status", async () => {
+    const id = await createManualLead(db, { source: "instagram", name: "Pareja de Instagram", status: "llamada_agendada" });
+    expect(await getLead(db, id)).toMatchObject({ source: "instagram", campaignId: null, status: "llamada_agendada" });
+    expect((await getLeadHistory(db, id)).map((h) => h.status)).toEqual(["nuevo", "llamada_agendada"]);
+    expect((await listLeads(db, { source: "instagram" })).map((l) => l.id)).toContain(id);
+  });
+
+  it("lists leads in a date range with every status they had", async () => {
+    const from = new Date();
+    await new Promise((r) => setTimeout(r, 5));
+    const id = await insertLead(db, lead({ source: "range-test" }));
+    await updateLead(db, id, { status: "sesion_hecha" });
+    await updateLead(db, id, { status: "perdido" });
+
+    const rows = await listLeadsForResults(db, { from });
+    const row = rows.find((r) => r.id === id)!;
+    expect(row.statuses.sort()).toEqual(["nuevo", "perdido", "sesion_hecha"]);
+    expect(await listLeadsForResults(db, { to: from })).not.toContainEqual(expect.objectContaining({ id }));
+  });
+});
+
+describe("campaign ad spend", () => {
+  it("saves and clears the ad spend", async () => {
+    const campaign = await createCampaign(db, {
+      slug: "ad-spend-test", type: "giveaway", active: true,
+      copy: { es: copy("Prueba") }, images: { hero: null, gallery: [] }, fields: [], whatsappTemplate: { es: "Hola" },
+    });
+    await setCampaignAdSpend(db, campaign.id, 2500);
+    expect((await getCampaignById(db, campaign.id))?.adSpendMxn).toBe(2500);
+    await setCampaignAdSpend(db, campaign.id, null);
+    expect((await getCampaignById(db, campaign.id))?.adSpendMxn).toBeNull();
   });
 });
 

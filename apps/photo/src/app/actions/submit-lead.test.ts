@@ -105,7 +105,7 @@ describe("submitLead", () => {
     const saved = await getLead(state.db as Db, result.leadId!);
     expect(saved).toMatchObject({
       source: "engagement-giveaway",
-      status: "new",
+      status: "nuevo",
       name: "Ana",
       phone: "+526561234567",
       phoneRaw: "656 123 4567",

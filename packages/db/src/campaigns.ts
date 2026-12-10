@@ -97,3 +97,8 @@ export async function setCampaignActive(db: Db, id: string, active: boolean): Pr
 export async function setCampaignImages(db: Db, slug: string, images: CampaignRow["images"]): Promise<void> {
   await db.update(campaigns).set({ images }).where(eq(campaigns.slug, slug));
 }
+
+/** Ad spend for a campaign in MXN (null = not entered yet). Typed in by Oscar from Ads Manager. */
+export async function setCampaignAdSpend(db: Db, id: string, adSpendMxn: number | null): Promise<void> {
+  await db.update(campaigns).set({ adSpendMxn }).where(eq(campaigns.id, id));
+}

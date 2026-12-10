@@ -1,12 +1,14 @@
-import { LEAD_STATUSES, getCampaignById, getDb, getLead } from "@oscarolg/db";
+import { LEAD_STATUSES, LOST_REASONS, getCampaignById, getDb, getLead, getLeadHistory, listPackages } from "@oscarolg/db";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/server";
+import { LOST_REASON_LABELS, SOURCE_LABELS } from "@/lib/admin/results";
 import { formatWeddingDate } from "@/lib/leads/whatsapp";
 import { saveLeadNotes, setLeadStatus } from "../actions";
 import { STATUS_LABELS, StatusBadge, formatDateTime } from "../status";
 import { DeleteLeadButton } from "./delete-lead-button";
+import { FollowUpForm } from "./follow-up-form";
 
 export const metadata: Metadata = { title: "Lead" };
 
@@ -17,7 +19,11 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
   const db = getDb();
   const lead = await getLead(db, id);
   if (!lead) notFound();
-  const campaign = lead.campaignId ? await getCampaignById(db, lead.campaignId) : null;
+  const [campaign, history, packages] = await Promise.all([
+    lead.campaignId ? getCampaignById(db, lead.campaignId) : null,
+    getLeadHistory(db, lead.id),
+    listPackages(db, "wedding"),
+  ]);
   // Show the question as asked ("¿Ya tienen fotógrafo?"), not the field id.
   const questionLabel = (fieldId: string) => campaign?.fields.find((f) => f.id === fieldId)?.label.es ?? fieldId;
 
@@ -41,7 +47,8 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
           <StatusBadge status={lead.status} />
         </div>
         <p className="text-sm text-neutral-600">
-          {formatDateTime(lead.createdAt)} · {lead.source} · {lead.locale.toUpperCase()}
+          {formatDateTime(lead.createdAt)} · {SOURCE_LABELS[lead.source] ?? lead.source}
+          {lead.campaignId && ` · ${lead.locale.toUpperCase()}`}
         </p>
       </div>
 
@@ -97,7 +104,32 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
             </form>
           ))}
         </div>
-        <p className="mt-2 text-xs text-neutral-600">Último cambio: {formatDateTime(lead.statusChangedAt)}</p>
+        {history.length > 0 && (
+          <ol className="mt-3 flex flex-col gap-1 text-sm text-neutral-700">
+            {history.map((h) => (
+              <li key={h.id}>
+                {formatDateTime(h.changedAt)} · {STATUS_LABELS[h.status]}
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+
+      <section>
+        <h2 className="mb-2 font-semibold">Seguimiento</h2>
+        <FollowUpForm
+          key={new Date(lead.updatedAt).getTime()}
+          id={lead.id}
+          replied={lead.replied}
+          showLost={lead.status === "perdido" || lead.lostReason !== null}
+          showBooked={lead.status === "apartado" || lead.bookedPackageId !== null || lead.bookedValueMxn !== null}
+          lostReason={lead.lostReason}
+          lostNote={lead.lostNote}
+          bookedPackageId={lead.bookedPackageId}
+          bookedValueMxn={lead.bookedValueMxn}
+          lostReasons={LOST_REASONS.map((r) => ({ value: r, label: LOST_REASON_LABELS[r] }))}
+          packages={packages.filter((p) => p.kind === "collection").map((p) => ({ id: p.id, name: p.nameEs, priceMxn: p.priceMxn }))}
+        />
       </section>
 
       <section>
