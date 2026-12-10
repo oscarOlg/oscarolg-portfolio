@@ -89,7 +89,17 @@ export async function resolveCampaign(
   return fixture ? { campaign: resolveFixture(fixture, locale), campaignId: null } : null;
 }
 
-/** Active campaign by slug, or null (the page then 404s). */
+/**
+ * For the landing page: the campaign even when it's switched off, plus whether it's open.
+ * Null only for a slug that never existed. Ads may keep pointing at an old campaign
+ * (/landing/engagement-giveaway above all), so a closed campaign shows a "closed" page, never a 404.
+ */
+export async function getCampaignPage(slug: string, locale: Locale): Promise<{ campaign: Campaign; open: boolean } | null> {
+  const found = await resolveCampaign(slug, locale);
+  return found ? { campaign: found.campaign, open: found.campaign.active } : null;
+}
+
+/** Active campaign by slug, or null (home and other pages then hide it). */
 export async function getCampaign(slug: string, locale: Locale): Promise<Campaign | null> {
   const found = await resolveCampaign(slug, locale);
   return found?.campaign.active ? found.campaign : null;
