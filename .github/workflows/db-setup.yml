@@ -4,7 +4,7 @@ name: Database (migrate + seed)
 # Applies the SQL migrations in packages/db/migrations to the Neon database and, if asked,
 # loads the starter content (campaigns + wedding collections without prices + locations), and can
 # move the site's photos from Sanity to Cloudinary (scripts/import-sanity.ts). Both steps are
-# safe to repeat: applied migrations are skipped and the seed never overwrites existing rows.
+# safe to repeat: applied migrations are skipped and the seed never overwrites admin edits (campaign questions and texts are refreshed from the code; on/off, dates, photos, prices and locations are kept).
 #
 # Needs the repository secret DATABASE_URL_UNPOOLED: Neon's *direct* connection string
 # (Neon → Connect → "Connection pooling" off). Secrets are hidden in logs and never in the repo.

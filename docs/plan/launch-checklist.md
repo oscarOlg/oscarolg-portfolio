@@ -111,7 +111,7 @@ notice). Status as of 2026-12-08. Tick items as they're done.
    workflow, with "Branch with the database code" = `main` (the default once session 3's branch is
    merged). Run it before the new app's first deploy, and again whenever `packages/db/migrations` changes.
    Today it applies migration 0001 (`locations`) and seeds the 23 places. It's safe to repeat: applied
-   migrations are skipped, and the seed never overwrites edits.
+   migrations are skipped, and the seed never overwrites admin edits (it only refreshes campaign questions and texts from the code).
 8. **Photos moved from Sanity** (session 3): the site's built-in photo lists now use Cloudinary ids
    (`sanity/<id>`), so the photos must be copied **before the first deploy**:
    - GitHub → Settings → Secrets and variables → Actions: add `CLOUDINARY_CLOUD_NAME`,
