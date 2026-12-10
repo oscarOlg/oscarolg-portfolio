@@ -66,6 +66,19 @@ Node 24 (`.nvmrc`, same as Vercel), pnpm 10 (`packageManager` in package.json).
 - When you finish a piece of work, run `/session-wrapup`. Before a PR is merged, run `/ready-to-merge`.
 - Status of every workstream: `docs/plan/STATUS.md`. Keep your row current.
 
+## Reporting: one inbox for Oscar
+- Oscar talks to the **planning session** (`session_01EXqegsJdAhEeDhcV5qCUBj`, "Photography business strategy
+  and portfolio"). He does not read every session.
+- Every other session sends its results, questions and "Waiting on Oscar" items to the planning session with
+  `send_message` (`/session-wrapup` does this). Put the options and your recommendation in the question, so it
+  can be passed on as is. Don't wait in `AskUserQuestion` for him unless he is chatting in your session.
+- **Exception:** if it's strictly necessary and important that Oscar checks something directly in your session
+  (e.g. he must see it live, approve a sensitive step, or answer something only he can see), tell the planning
+  session what and why. It will ask Oscar to open your session. Keep it rare.
+- The planning session collects them, removes duplicates, asks Oscar, and sends his answers back.
+- The **audit session (A)** works next to the planning session: it sends audit and review results there, and
+  they reach Oscar unchanged.
+
 ## Privacy: this repo is public
 - No secrets in code. Env vars go in Vercel (and `.env.local`, which is git-ignored).
 - No pricing strategy, sales scripts, client data or contracts in the repo. Public brand rules live
@@ -84,6 +97,7 @@ Node 24 (`.nvmrc`, same as Vercel), pnpm 10 (`packageManager` in package.json).
   - `/prelaunch-check`: before merging a release or switching the domain.
   - `/session-wrapup`: at the end of a piece of work. Updates `docs/plan/STATUS.md` and writes Oscar's summary with the preview link.
   - `/ready-to-merge`: before Oscar merges a PR. Checks, review, preview link, and a plain summary on the PR.
+  - `/audit`: audit session only. Checks other sessions for rule breaks, unrecorded decisions, scope creep and wasted work.
   - `vercel-react-best-practices`: when writing or reviewing React/Next.js code (performance rules).
   - `web-design-guidelines`: when reviewing UI code for accessibility/UX (project overrides at the end of it).
   - `turborepo`: when changing `turbo.json`, workspace scripts or CI.
