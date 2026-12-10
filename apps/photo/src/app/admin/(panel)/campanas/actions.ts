@@ -14,5 +14,6 @@ export async function toggleCampaign(formData: FormData): Promise<void> {
   if (typeof id !== "string" || !/^[0-9a-f-]{36}$/i.test(id)) return;
   await setCampaignActive(getDb(), id, active);
   revalidatePath("/[locale]", "layout"); // landing pages, home, locations…
+  revalidatePath("/sitemap.xml"); // lists open campaigns only
   revalidatePath("/admin/campanas");
 }
