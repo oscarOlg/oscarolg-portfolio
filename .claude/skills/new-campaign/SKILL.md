@@ -27,7 +27,7 @@ they alternate cycles.
 
 ## Rules
 - **Pilots stay out of public copy**: no highlight film / video and no photo booth offers until Oscar
-  says they're launched. The optional `videoInterest` question is fine: it measures demand.
+  says they're launched (no video question on the form either).
 - No invented claims, numbers or testimonials. Missing proof → `[NEED: …]`.
 - A budget question is allowed **only** on giveaway forms (Oscar's exception), as ranges with
   "Aún no lo sabemos" first. Never on other forms.
@@ -39,8 +39,8 @@ they alternate cycles.
    (`giveaway`, `mini-session`, `service`…).
 2. **Campaign config**: a JSON file in the fixture shape: `copy.es` / `copy.en` (metaTitle,
    metaDescription, eyebrow, title, intro, prize, cta, steps, formTitle, formIntro, about, rules),
-   `coreFields`, `fields` (keep `hasPhotographer`, plus `budget` for giveaways, and the optional
-   `videoInterest` last for wedding campaigns), `whatsappTemplate` with `{details}` (it carries the lead code; the form asks for no name or phone, ADR 0011),
+   `coreFields`, `fields` (keep `hasPhotographer`, plus `budget` and `wantsOscar` ("¿Les gustaría que fuera su
+   fotógrafo?") for wedding giveaways), `whatsappTemplate` with `{details}` (it carries the lead code; the form asks for no name or phone, ADR 0011),
    `startsAt`/`endsAt`, `active: false` until launch. Images: leave placeholders if not given.
    Deliver it as a file for session 2 or `/admin`; don't merge it yourself.
 3. **Meta ads**: 3–5 variants, each a different angle (story, scarcity of spots, the session

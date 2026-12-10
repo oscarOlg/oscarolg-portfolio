@@ -23,7 +23,7 @@ free session, so the source of truth is the leads table with statuses.
 - **Ad spend per campaign**: one number Oscar types in (from Ads Manager), on the campaign record.
 
 ## Screen: one row per campaign (+ a total row), filter by date range
-| Campaign | Ad spend | Entries | Winners | Replied (≥ llamada_agendada or replied flag) | Calls | Sessions | Booked | Booked % of entries | Cost per entry | Cost per booking | Booked value | Want video (Sí %) | Top lost reason |
+| Campaign | Ad spend | Entries | Winners | Replied (≥ llamada_agendada or replied flag) | Calls | Sessions | Booked | Booked % of entries | Cost per entry | Cost per booking | Booked value | Want Oscar (Sí %) | Top lost reason |
 
 - Each count = leads that **reached** that step or a later one (a funnel, not the current status).
 - Optional "replied" flag if felicitado → reply → no call needs to be counted separately.

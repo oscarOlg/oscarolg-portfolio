@@ -13,7 +13,7 @@ into the repo, a commit, a PR or a public artifact. Read from and write to Drive
 1. **Meta Ads export** (CSV pasted or uploaded): campaign, ad set, ad, amount spent, results
    (leads), cost per result, impressions, link clicks.
 2. **Funnel counts** for the campaign: entries, winners, replied, video calls, sessions, booked,
-   booked value, lost reasons, % "Sí" on the video question, counted by lead code. Best source:
+   booked value, lost reasons, % "Sí" on `wantsOscar`, counted by lead code. Best source:
    the `/admin` Resultados CSV (spec in `docs/marketing/results-dashboard.md`). Otherwise Oscar's numbers.
 3. **Visits** (optional): Cloudflare Web Analytics for the landing page (no Google Analytics).
 4. **Past campaigns**: read from the Drive doc "Números del negocio" (folder

@@ -33,8 +33,9 @@ Background: [explainers/ad-tracking-capi.md](../plan/explainers/ad-tracking-capi
 | `Purchase` (later) | Oscar marks a lead code "Apartado" in `/admin` | — | ✅ | `value`: package price, `currency`: MXN |
 
 `Schedule` / `Purchase` come after launch, once `/admin` statuses exist (they tell Meta which ads
-produce **bookings**, not just entries). For them to match, store the lead's `fbp`/`fbc`, IP and UA
-with the lead code at entry time (no personal data). Not blocking for launch.
+produce **bookings**, not just entries). **Decision (Oscar, 2026-12-10, option a):** store only the
+lead's `fbp` / `fbc` with the lead code at entry time. **No IP or user agent is stored.** When Oscar
+marks a code as booked, the server sends `Purchase` with that `fbp`/`fbc`. Not blocking for launch.
 
 ### CAPI payload for `Lead` (server, inside `after()`)
 - `event_name: "Lead"`, `event_time`, `event_id` (generated client-side, sent with the form),
