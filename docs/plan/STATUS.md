@@ -25,3 +25,4 @@ _Last full update: 2026-12-08 (planning session)_
 | 5 | Dev portfolio | — | Not started | — | Start after the photo site launches | — | — |
 | 6 | Business ops | `claude/06-business-ops` | Drafts in Drive: pricing proposal, wedding contract v2, editorial booth terms + free pilot agreement (21 Dec), short privacy notice ES/EN (ready for the site once 2 blanks are filled) | 2026-12-10 | Finish pricing decisions; privacy notice handed to session 2 | Privacy notice: his full name (only blank left); photobook cost; website: fixed packages vs builder (with session 4) | docs only |
 | R | Code review | `claude/review-2026-12` | First review done (2026-12-04) | 2026-12-04 | Re-review 02 + 03 before merge (`/ready-to-merge`) | — | — |
+| A | Audit (process, rules, scope) | `claude/audit` | Starting | 2026-12-09 | First `/audit` of all active sessions | — | docs only |
