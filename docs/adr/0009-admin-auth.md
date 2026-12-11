@@ -1,6 +1,6 @@
 # ADR 0009: Admin login with one password and a signed cookie (no auth library)
 
-- **Status:** Accepted (session 3, 2026-12-03)
+- **Status:** Accepted (session 3, 2026-12-03). Amended 2026-12-08: the password hash is PBKDF2 (was scrypt), see Decision.
 
 ## Context
 `/admin` has exactly one user (Oscar), mostly on his iPad. The plan listed Auth.js or Better Auth.

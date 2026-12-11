@@ -15,7 +15,7 @@ export function SetupForm() {
     return (
       <div className="flex flex-col gap-4">
         <p className="text-sm">
-          Copia cada valor a <strong>Vercel → Settings → Environment Variables</strong> (Production y Preview), luego
+          Copia cada valor a <strong>Cloudflare → Workers &amp; Pages → oscarolg-photo → Settings → Variables and Secrets</strong> (tipo <em>Secret</em>), luego
           vuelve a desplegar. Esta pantalla desaparece cuando estén puestos.
         </p>
         {state.values.map((v) => (
@@ -31,7 +31,7 @@ export function SetupForm() {
   return (
     <form action={action} className="flex flex-col gap-4">
       <p className="text-sm">
-        Primera vez: elige la contraseña del admin. Te daremos los valores para pegar en Vercel.
+        Primera vez: elige la contraseña del admin. Te daremos los valores para pegar en Cloudflare.
       </p>
       <label className="flex flex-col gap-2">
         <span className="text-sm font-medium">Nueva contraseña</span>

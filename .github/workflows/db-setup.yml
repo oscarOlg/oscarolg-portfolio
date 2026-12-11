@@ -12,10 +12,6 @@ name: Database (migrate + seed)
 on:
   workflow_dispatch:
     inputs:
-      ref:
-        description: "Branch with the database code"
-        required: true
-        default: "main"
       seed:
         description: "Also load starter content (campaigns, wedding collections, locations)"
         type: boolean
@@ -35,12 +31,13 @@ permissions:
 jobs:
   migrate:
     name: Migrate${{ inputs.seed && ' + seed' || '' }}
+    # Production database: only code that's merged into main (reviewed, CI green) may change it.
+    # Started from another branch, the job is skipped.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.ref }}
 
       - uses: pnpm/action-setup@v4
 
