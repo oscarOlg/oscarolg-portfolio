@@ -1,6 +1,6 @@
 # ADR 0009: Admin login with one password and a signed cookie (no auth library)
 
-- **Status:** Accepted (session 3, 2026-12-03)
+- **Status:** Accepted (session 3, 2026-12-03). Amended 2026-12-08: the password hash is PBKDF2 (was scrypt), see Decision.
 
 ## Context
 `/admin` has exactly one user (Oscar), mostly on his iPad. The plan listed Auth.js or Better Auth.
@@ -43,4 +43,4 @@ Option 3.
 - + Works on Cloudflare Workers and Node alike (Web Crypto only).
 - − No "log out other devices" except rotating `AUTH_SECRET`. No 2FA. Acceptable for one user; switch to
   Better Auth or passkeys if a second admin is ever needed.
-- − If the password leaks, change it by generating a new hash and rotating `AUTH_SECRET` in Vercel.
+- − If the password leaks, change it by generating a new hash and rotating `AUTH_SECRET` in Cloudflare (Workers & Pages → oscarolg-photo → Settings → Variables and Secrets).

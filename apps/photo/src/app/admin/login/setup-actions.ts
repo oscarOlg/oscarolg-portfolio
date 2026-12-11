@@ -1,7 +1,7 @@
 "use server";
 // First-run helper (no terminal needed, works from an iPad). While the admin isn't configured,
 // /admin/login turns the chosen password into ADMIN_PASSWORD_HASH and makes random secrets to paste
-// into Vercel. Nothing is stored. Once both variables exist, this action refuses to run.
+// into Cloudflare. Nothing is stored. Once both variables exist, this action refuses to run.
 import { randomBytes } from "node:crypto";
 import { hashPassword } from "@/lib/auth/password";
 import { isAdminConfigured } from "@/lib/auth/server";
