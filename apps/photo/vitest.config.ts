@@ -6,6 +6,8 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: "jsdom",
+    // Some tests boot an in-process Postgres (PGlite) in beforeAll: slow on CI runners (see packages/db).
+    hookTimeout: 60_000,
     // next-intl imports "next/navigation" without an extension; let Vite resolve it.
     server: { deps: { inline: ["next-intl"] } },
   },

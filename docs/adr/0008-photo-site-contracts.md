@@ -130,6 +130,13 @@ Until the table exists, session 2 reads the same shape from a JSON fixture
 (`apps/photo/src/content/campaigns/engagement-giveaway.json`) behind `apps/photo/src/lib/campaigns.ts`,
 so swapping the source is one import.
 
+## Amendment (Oscar, 2026-12-10): campaigns are switched on/off in /admin
+- `/admin/campanas` lists the campaigns with an **Encender / Apagar** button (`campaigns.active`).
+  The database row wins over the JSON fixture, so this is the switch that counts in production.
+- A campaign that's off keeps its URL: `/landing/<slug>` shows "Esta promoción ya terminó" with a
+  WhatsApp button (noindex), never a 404, because ads may still link to it (PR #28). Home and other
+  pages stop featuring it. Only a slug that never existed is a 404.
+
 ## Amendment (Oscar, 2026-12-10, ADR 0011): leads are stored as anonymous metrics
 - `submitLead` still validates the whole form and builds the WhatsApp message from it, but the database
   keeps only: campaign/source, locale, time, the answers to **multiple-choice** (`select`) fields,

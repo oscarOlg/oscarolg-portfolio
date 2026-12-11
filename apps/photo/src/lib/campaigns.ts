@@ -16,6 +16,7 @@ import {
   type NewCampaign,
   getCampaignRow,
   getDb,
+  isCampaignOpen,
   listCampaigns,
   pick,
   toCampaign,
@@ -58,14 +59,22 @@ function resolveFixture(r: CampaignRecord, locale: Locale): Campaign {
   };
 }
 
-/** DB row for this slug, or null if there's none or the DB can't be reached. Never throws. */
-async function dbRow(slug: string): Promise<CampaignRow | null> {
+/** Thrown by `getCampaignPage` when the database is configured but couldn't be read. */
+export class CampaignReadError extends Error {
+  name = "CampaignReadError";
+}
+
+/**
+ * DB row for this slug, or null if there's none or no database is configured (local dev, CI builds).
+ * A configured database that fails: null too (fixture fallback), unless `strict`, which throws instead.
+ */
+async function dbRow(slug: string, strict = false): Promise<CampaignRow | null> {
   try {
     return await getCampaignRow(getDb(), slug);
   } catch (error) {
-    if (!(error instanceof DatabaseNotConfiguredError)) {
-      console.error("[campaigns] database read failed, using fixtures", { name: (error as Error)?.name });
-    }
+    if (error instanceof DatabaseNotConfiguredError) return null;
+    console.error("[campaigns] database read failed", { name: (error as Error)?.name, strict });
+    if (strict) throw new CampaignReadError("campaign read failed");
     return null;
   }
 }
@@ -82,20 +91,41 @@ function withDefaults(c: Campaign): Campaign {
 export async function resolveCampaign(
   slug: string,
   locale: Locale,
+  { strict = false }: { strict?: boolean } = {},
 ): Promise<{ campaign: Campaign; campaignId: string | null } | null> {
-  const row = await dbRow(slug);
+  const row = await dbRow(slug, strict);
   if (row) return { campaign: withDefaults(toCampaign(row, locale)), campaignId: row.id };
   const fixture = FIXTURES.find((r) => r.slug === slug);
   return fixture ? { campaign: resolveFixture(fixture, locale), campaignId: null } : null;
 }
 
-/** Active campaign by slug, or null (the page then 404s). */
-export async function getCampaign(slug: string, locale: Locale): Promise<Campaign | null> {
-  const found = await resolveCampaign(slug, locale);
-  return found?.campaign.active ? found.campaign : null;
+/** On, and inside its start/end dates if it has them. */
+export function campaignIsOpen(c: Pick<Campaign, "active" | "startsAt" | "endsAt">, now = new Date()): boolean {
+  return isCampaignOpen(
+    { active: c.active, startsAt: c.startsAt ? new Date(c.startsAt) : null, endsAt: c.endsAt ? new Date(c.endsAt) : null },
+    now,
+  );
 }
 
-/** Slugs of active campaigns, from the DB plus fixtures not yet in the DB. */
+/**
+ * For the landing page: the campaign even when it's switched off or past its end date, plus whether it's open.
+ * Null only for a slug that never existed. Ads may keep pointing at an old campaign
+ * (/landing/engagement-giveaway above all), so a closed campaign shows a "closed" page, never a 404.
+ */
+export async function getCampaignPage(slug: string, locale: Locale): Promise<{ campaign: Campaign; open: boolean } | null> {
+  // Strict: if the database fails during a page refresh, throw so the cached page (with the real
+  // on/off state) keeps being served, instead of rebuilding from a fixture that says "active".
+  const found = await resolveCampaign(slug, locale, { strict: true });
+  return found ? { campaign: found.campaign, open: campaignIsOpen(found.campaign) } : null;
+}
+
+/** Active campaign by slug, or null (home and other pages then hide it). */
+export async function getCampaign(slug: string, locale: Locale): Promise<Campaign | null> {
+  const found = await resolveCampaign(slug, locale);
+  return found && campaignIsOpen(found.campaign) ? found.campaign : null;
+}
+
+/** Slugs of open campaigns (on, within their dates), from the DB plus fixtures not yet in the DB. */
 export async function getCampaignSlugs(): Promise<string[]> {
   let rows: CampaignRow[] = [];
   try {
@@ -105,7 +135,7 @@ export async function getCampaignSlugs(): Promise<string[]> {
   }
   const inDb = new Set(rows.map((r) => r.slug));
   return [
-    ...rows.filter((r) => r.active).map((r) => r.slug),
-    ...FIXTURES.filter((r) => r.active && !inDb.has(r.slug)).map((r) => r.slug),
+    ...rows.filter((r) => isCampaignOpen(r)).map((r) => r.slug),
+    ...FIXTURES.filter((r) => campaignIsOpen({ active: r.active ?? false, startsAt: r.startsAt, endsAt: r.endsAt }) && !inDb.has(r.slug)).map((r) => r.slug),
   ];
 }

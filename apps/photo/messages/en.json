@@ -15,7 +15,12 @@
   "landing": {
     "galleryTitle": "A few real moments",
     "testimonialTitle": "What couples say",
-    "cta": "Enter now"
+    "cta": "Enter now",
+    "closedEyebrow": "Campaign closed",
+    "closedTitle": "This promotion has ended",
+    "closedText": "Thank you for your interest. If you're looking for a wedding photographer, message me on WhatsApp and I'll gladly tell you which dates I have open and how I work.",
+    "closedCta": "Message me on WhatsApp",
+    "closedSecondary": "See weddings"
   },
   "form": {
     "optional": "optional",

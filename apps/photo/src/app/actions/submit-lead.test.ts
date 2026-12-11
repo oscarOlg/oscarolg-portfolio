@@ -20,6 +20,8 @@ vi.mock("@/lib/tracking/meta-capi", () => ({
     meta.events.push(input);
   },
 }));
+let ipCounter = 0;
+
 /** Runs what after() queued (Next does this once the response is sent). */
 async function flushAfter() {
   while (meta.pending.length) await meta.pending.shift()!();
@@ -63,7 +65,8 @@ beforeEach(() => {
   meta.events.length = 0;
   meta.pending.length = 0;
   state.dbDown = false;
-  state.ip = `203.0.113.${Math.floor(Math.random() * 250)}`;
+  // A different IP per test (counted, not random: a random pick could repeat and trip the rate limit).
+  state.ip = `203.0.113.${++ipCounter}`;
   state.cookies = {};
 });
 

@@ -36,8 +36,9 @@ link you haven't confirmed. If the branch changed only docs, say "no preview nee
 Edit only your workstream's row: **Status**, **Last update** (date), **Next**, **Waiting on Oscar**,
 **Preview**. Keep each cell short. Commit it with your work (`docs: update status`).
 
-## 4. Message Oscar
-Use this shape, in plain language, under ~15 lines:
+## 4. Send the summary to the planning session
+Oscar doesn't read every session: the planning session (see CLAUDE.md, "Reporting") passes it on.
+Send it with `send_message` to the planning session. Also show it in your own chat. Use this shape, in plain language, under ~15 lines:
 
 ```
 **Done:** <1–3 bullets, what he would notice, not file names>
