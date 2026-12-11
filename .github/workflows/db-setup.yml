@@ -31,12 +31,17 @@ permissions:
 jobs:
   migrate:
     name: Migrate${{ inputs.seed && ' + seed' || '' }}
-    # Production database: only code that's merged into main (reviewed, CI green) may change it.
-    # Started from another branch, the job is skipped.
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Production database: only code that's merged into main (reviewed, CI green) may change it.
+      # Fails loudly (not "skipped") so a run from the wrong branch can't look like it worked.
+      - name: Only from main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Run this workflow from main (GitHub → Actions → Run workflow → 'Use workflow from: main')."
+          exit 1
+
       - uses: actions/checkout@v4
 
       - uses: pnpm/action-setup@v4
