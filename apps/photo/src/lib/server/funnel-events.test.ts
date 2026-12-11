@@ -50,7 +50,7 @@ const newLead = (fbp: string | null = "fb.1.1.999") =>
 describe("bookings back to Meta (ADR 0011)", () => {
   it("sends Schedule and Purchase once each, with the booked value", async () => {
     const { id } = await newLead();
-    await updateLead(db(), id, { status: "sesion_agendada" });
+    await updateLead(db(), id, { status: "llamada_agendada" });
     await syncFunnelEvents(id);
     expect(sent.map((e) => e.event_name)).toEqual(["Schedule"]);
 
@@ -67,7 +67,7 @@ describe("bookings back to Meta (ADR 0011)", () => {
 
   it("retries next time if Meta was down", async () => {
     const { id } = await newLead();
-    await updateLead(db(), id, { status: "sesion_agendada" });
+    await updateLead(db(), id, { status: "llamada_agendada" });
     metaUp = false;
     await syncFunnelEvents(id);
     expect((await getLead(db(), id))?.capiScheduleSentAt).toBeNull();

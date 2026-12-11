@@ -184,7 +184,7 @@ export const leads = pgTable(
     // to a booking. Never the IP or user agent in clear.
     fbp: text("fbp"),
     fbc: text("fbc"),
-    /** When the Conversions API "Schedule" (free session booked) / "Purchase" (booked) went out. Sent once. */
+    /** When the Conversions API "Schedule" (video call booked) / "Purchase" (booked) went out. Sent once. */
     capiScheduleSentAt: timestamp("capi_schedule_sent_at", { withTimezone: true }),
     capiPurchaseSentAt: timestamp("capi_purchase_sent_at", { withTimezone: true }),
     /** Browser-made UUID shared by Pixel + CAPI. Unique, so a double-tap on "Enviar" saves one lead. */

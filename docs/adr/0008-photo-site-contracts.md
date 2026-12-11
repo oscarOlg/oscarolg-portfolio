@@ -138,7 +138,7 @@ so swapping the source is one import.
   `/admin/leads` ("Buscar") and tracks its status there. If the DB is down there's no code; WhatsApp still opens.
 - The Conversions API Lead carries no name or phone: Meta matches on fbp/fbc, IP and user agent + eventID.
 - Bookings back to Meta (ADR 0011 option a): when Oscar updates a lead in `/admin`, the server sends
-  **Schedule** once it reaches "Sesión agendada" and **Purchase** (value + MXN) once it's "Apartado" with a
+  **Schedule** once it reaches "Llamada agendada" (video call booked, Oscar 2026-12-11) and **Purchase** (value + MXN) once it's "Apartado" with a
   booked value. Only fbp/fbc, `action_source: system_generated`, `event_id` = `<leadId>-schedule|purchase`,
   each sent once (`capi_*_sent_at`, retried if Meta fails). Check them in Events Manager → Test events
   (`META_TEST_EVENT_CODE`) before launch.

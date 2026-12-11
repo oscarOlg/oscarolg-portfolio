@@ -1,6 +1,6 @@
 /**
  * Conversions API events for what happens after the form, in WhatsApp (ADR 0011, option a):
- * "Schedule" when the free session is booked, "Purchase" when the couple books the wedding.
+ * "Schedule" when the video call is booked, "Purchase" when the couple books the wedding.
  * Oscar triggers them by updating the lead's status in /admin. They carry only Meta's own cookie ids
  * (fbp/fbc) saved with the lead: no name, phone, IP or user agent. Pure: no network, no env.
  */

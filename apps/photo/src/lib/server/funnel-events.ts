@@ -8,7 +8,8 @@ const reached = (statuses: string[], step: (typeof FUNNEL_STEPS)[number]) =>
   statuses.some((s) => FUNNEL_STEPS.indexOf(s as (typeof FUNNEL_STEPS)[number]) >= FUNNEL_STEPS.indexOf(step));
 
 /**
- * After Oscar updates a lead in /admin: tells Meta (once) when it reached "Sesión agendada" (Schedule)
+ * After Oscar updates a lead in /admin: tells Meta (once) when the video call was booked
+ * ("Llamada agendada": Schedule, Oscar 2026-12-11, ADR 0011)
  * and when it was booked with a value (Purchase). Skips leads without Meta cookies (manual leads,
  * ad blockers). Never throws; logs carry no personal data. No-op without the Meta env vars.
  */
@@ -23,7 +24,7 @@ export async function syncFunnelEvents(leadId: string): Promise<void> {
     const statuses = [...(await getLeadHistory(db, leadId)).map((h) => h.status), lead.status];
 
     const due: [CapiFunnelEvent, "Schedule" | "Purchase"][] = [];
-    if (!lead.capiScheduleSentAt && reached(statuses, "sesion_agendada")) due.push(["schedule", "Schedule"]);
+    if (!lead.capiScheduleSentAt && reached(statuses, "llamada_agendada")) due.push(["schedule", "Schedule"]);
     if (!lead.capiPurchaseSentAt && reached(statuses, "apartado") && lead.bookedValueMxn != null) due.push(["purchase", "Purchase"]);
 
     for (const [kind, name] of due) {
