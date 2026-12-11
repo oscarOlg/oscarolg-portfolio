@@ -28,6 +28,8 @@ benefit. Oscar uses Meta Ads Manager but does not use Google Analytics.
 cookie IDs (pseudonymous), never IP or user agent in clear. When Oscar marks a code as booked in
 `/admin`, the server sends a CAPI `Schedule`/`Purchase` event with those IDs, so Meta learns which ads
 lead to bookings. That status tap is the only bridge, since the booking happens in WhatsApp.
+The earlier signal is `Schedule` when the **video call** is booked (not the free session), because it
+happens more often and gives Meta more examples. `Purchase` is sent when the wedding is booked (Oscar, 2026-12-11).
 
 **Form (2026-12-10).** Multiple-choice only beyond the core fields. The highlight-film interest question
 is removed (it's a pilot). After "¿Ya tienen fotógrafo?" the form asks "¿Les gustaría que fuera su
