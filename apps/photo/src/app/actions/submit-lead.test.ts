@@ -162,7 +162,7 @@ describe("submitLead", () => {
     // With the DB down the JSON fixture's rules apply, so use answers from its option lists.
     const result = await submitLead(
       null,
-      giveawayEntry({ "answers.hasPhotographer": "Todavía no", "answers.wantsOscar": "Nos gustaría conocer más", "answers.budget": "Aún no lo sabemos" }),
+      giveawayEntry({ "answers.hasPhotographer": "Todavía no", "answers.wantsOscar": "Nos gustaría conocer más", "answers.weddingType": "Civil", "answers.budget": "Aún no lo sabemos", "answers.callTime": "Fin de semana" }),
     );
     expect(result).toMatchObject({ ok: true, leadId: null });
     expect(result.ok && result.whatsappUrl).toContain("https://wa.me/");
@@ -184,7 +184,9 @@ describe("submitLead", () => {
         message: "Historia de prueba.",
         "answers.hasPhotographer": "Todavía no",
         "answers.wantsOscar": "Nos gustaría conocer más",
+        "answers.weddingType": "Civil",
         "answers.budget": "Aún no lo sabemos",
+        "answers.callTime": "Fin de semana",
         eventId: randomUUID(),
       }),
     );
@@ -220,7 +222,7 @@ describe("submitLead", () => {
   it("still tells Meta when the database is down, but not for bots or rate limits", async () => {
     state.dbDown = true;
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
-    await submitLead(null, giveawayEntry({ "answers.hasPhotographer": "Todavía no", "answers.wantsOscar": "Nos gustaría conocer más", "answers.budget": "Aún no lo sabemos" }));
+    await submitLead(null, giveawayEntry({ "answers.hasPhotographer": "Todavía no", "answers.wantsOscar": "Nos gustaría conocer más", "answers.weddingType": "Civil", "answers.budget": "Aún no lo sabemos", "answers.callTime": "Fin de semana" }));
     log.mockRestore();
     await flushAfter();
     expect(meta.events).toHaveLength(1);

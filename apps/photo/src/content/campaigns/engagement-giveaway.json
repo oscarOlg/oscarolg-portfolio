@@ -90,6 +90,29 @@
       }
     },
     {
+      "id": "weddingType",
+      "kind": "select",
+      "required": true,
+      "label": {
+        "es": "¿Qué tipo de boda planean?",
+        "en": "What kind of wedding are you planning?"
+      },
+      "options": {
+        "es": [
+          "Civil",
+          "Religiosa",
+          "Civil y religiosa",
+          "Aún no sabemos"
+        ],
+        "en": [
+          "Civil",
+          "Religious",
+          "Civil and religious",
+          "Not sure yet"
+        ]
+      }
+    },
+    {
       "id": "budget",
       "kind": "select",
       "required": true,
@@ -111,6 +134,27 @@
           "$8,000 to $12,000 MXN",
           "$12,000 to $18,000 MXN",
           "Over $18,000 MXN"
+        ]
+      }
+    },
+    {
+      "id": "callTime",
+      "kind": "select",
+      "required": true,
+      "label": {
+        "es": "¿Cuándo les acomoda más la videollamada?",
+        "en": "When works best for the video call?"
+      },
+      "options": {
+        "es": [
+          "Entre semana en la tarde",
+          "Entre semana en la noche",
+          "Fin de semana"
+        ],
+        "en": [
+          "Weekday afternoon",
+          "Weekday evening",
+          "Weekend"
         ]
       }
     }
