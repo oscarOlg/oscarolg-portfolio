@@ -10,9 +10,11 @@ import { StickyCta } from "@/components/landing/StickyCta";
 import { TrackViewContent } from "@/components/tracking/TrackViewContent";
 import { getPathname, Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { getCampaign, getCampaignSlugs } from "@/lib/campaigns";
+import { WhatsAppCta } from "@/components/cta/WhatsAppCta";
+import { getCampaignPage, getCampaignSlugs } from "@/lib/campaigns";
 import cloudinaryLoader from "@/lib/cloudinary-loader";
 import { getFeaturedTestimonial } from "@/lib/testimonials";
+import { whatsappHref } from "@/lib/whatsapp-cta";
 import site from "@/content/site.json";
 
 const FORM_ID = "participar";
@@ -31,9 +33,21 @@ const href = (slug: string) => ({ pathname: "/landing/[slug]" as const, params: 
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = (await params) as { locale: Locale; slug: string };
-  const campaign = await getCampaign(slug, locale);
-  if (!campaign) return {};
+  const found = await getCampaignPage(slug, locale);
+  if (!found) return {};
+  const { campaign } = found;
   const languages = Object.fromEntries(routing.locales.map((l) => [l, getPathname({ locale: l, href: href(slug) })]));
+  if (!found.open) {
+    // Closed: generic text only. Link previews shouldn't advertise a promotion that ended, and a draft
+    // that never launched mustn't leak its title or photo. Kept out of Google.
+    const t = await getTranslations({ locale, namespace: "landing" });
+    return {
+      title: t("closedTitle"),
+      description: t("closedText"),
+      robots: { index: false, follow: true },
+      openGraph: { title: t("closedTitle"), description: t("closedText"), locale, images: [{ url: "/og-image.jpg" }] },
+    };
+  }
   return {
     title: campaign.copy.metaTitle,
     description: campaign.copy.metaDescription ?? campaign.copy.intro,
@@ -54,8 +68,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CampaignLanding({ params }: Props) {
   const { locale, slug } = (await params) as { locale: Locale; slug: string };
   setRequestLocale(locale);
-  const campaign = await getCampaign(slug, locale);
-  if (!campaign) notFound();
+  const found = await getCampaignPage(slug, locale);
+  if (!found) notFound();
+  const { campaign } = found;
+  if (!found.open) return <CampaignClosed locale={locale} slug={slug} />;
   const [t, siteT, testimonial] = await Promise.all([
     getTranslations("landing"),
     getTranslations("site"),
@@ -182,6 +198,67 @@ export default async function CampaignLanding({ params }: Props) {
 
       <StickyCta label={cta} heroId={HERO_ID} formId={FORM_ID} />
       <TrackViewContent name={campaign.slug} />
+    </>
+  );
+}
+
+/**
+ * Shown when a campaign is switched off in /admin. Meta ads can keep sending people here
+ * (/landing/engagement-giveaway above all), so this page must never be a 404: it thanks them and
+ * hands them to WhatsApp instead.
+ */
+async function CampaignClosed({ locale, slug }: { locale: Locale; slug: string }) {
+  const [t, siteT] = await Promise.all([getTranslations("landing"), getTranslations("site")]);
+  const otherLocale: Locale = locale === "es" ? "en" : "es";
+  return (
+    <>
+      <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between bg-gradient-to-b from-ink/60 to-transparent px-4 py-4 text-paper md:px-8">
+        <Link href="/" className="font-serif text-lg tracking-[0.15em] uppercase" translate="no">
+          Oscar Olg
+        </Link>
+        <Link
+          href={href(slug)}
+          locale={otherLocale}
+          lang={otherLocale}
+          hrefLang={otherLocale}
+          title={siteT("switchLanguageLabel")}
+          className="inline-flex min-h-11 items-center px-2 text-sm font-bold underline-offset-4 hover:underline"
+        >
+          {siteT("switchLanguage")}
+        </Link>
+      </header>
+      <main id="contenido">
+        {/* No campaign photo or copy here: generic, so a draft that never launched reveals nothing. */}
+        <section className="relative flex min-h-[88svh] items-end overflow-hidden bg-ink">
+          <div className="relative mx-auto w-full max-w-6xl px-4 pt-32 pb-12 text-paper md:px-8 md:pb-16">
+            <div className="max-w-xl">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-paper/85">{t("closedEyebrow")}</p>
+              <h1 className="mt-3 font-serif text-4xl leading-tight md:text-6xl">{t("closedTitle")}</h1>
+              <p className="mt-4 text-lg text-paper/90">{t("closedText")}</p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <WhatsAppCta href={whatsappHref("general", locale)} page={`landing-closed-${slug}`} className={buttonClasses("accent", "w-full sm:w-auto")}>
+                  {t("closedCta")}
+                </WhatsAppCta>
+                <Link href="/bodas" className="inline-flex min-h-12 items-center justify-center px-6 font-bold text-paper underline underline-offset-4">
+                  {t("closedSecondary")}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer className="border-t border-line px-4 py-8 text-sm text-muted">
+        <div className="mx-auto max-w-3xl space-y-3">
+          <p>
+            <Link href="/aviso-de-privacidad" className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-ink">
+              {siteT("privacy")}
+            </Link>
+          </p>
+          <p>
+            © {new Date().getFullYear()} {siteT("name")}. {siteT("rights")}
+          </p>
+        </div>
+      </footer>
     </>
   );
 }

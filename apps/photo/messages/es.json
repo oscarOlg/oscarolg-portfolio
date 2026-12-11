@@ -14,7 +14,12 @@
   "landing": {
     "galleryTitle": "Algunos momentos reales",
     "testimonialTitle": "Lo que dicen las parejas",
-    "cta": "Quiero participar"
+    "cta": "Quiero participar",
+    "closedEyebrow": "Campaña cerrada",
+    "closedTitle": "Esta promoción ya terminó",
+    "closedText": "Gracias por su interés. Si buscan fotógrafo para su boda, escríbanme por WhatsApp y con gusto les cuento qué fechas tengo libres y cómo trabajo.",
+    "closedCta": "Escribir por WhatsApp",
+    "closedSecondary": "Ver bodas"
   },
   "form": {
     "optional": "opcional",
