@@ -108,10 +108,16 @@ notice). Status as of 2026-12-08. Tick items as they're done.
    - Verified on the preview (PageView, ViewContent, Lead deduplicated Browser + Server, Contact) before the switch.
 6. **Prices** entered in `/admin/paquetes` (production DB). Until then `/bodas` shows "Inversión a consultar".
 7. **Database up to date:** after the merge, GitHub → Actions → **Database (migrate + seed)** → Run
-   workflow, with "Branch with the database code" = `main` (the default once session 3's branch is
-   merged). Run it before the new app's first deploy, and again whenever `packages/db/migrations` changes.
+   workflow from `main` (it refuses any other branch: reviewed code only). Run it before the new app's
+   first deploy, and again whenever `packages/db/migrations` or `apps/photo/src/content/campaigns` changes.
    Today it applies migration 0001 (`locations`) and seeds the 23 places. It's safe to repeat: applied
-   migrations are skipped, and the seed never overwrites admin edits (it only refreshes campaign questions and texts from the code).
+   migrations are skipped. The seed adds what's missing and refreshes campaign questions and texts from the
+   code; on/off, dates, photos, prices and locations edited in /admin are kept.
+7b. **Admin configured** (session 3): on the first Cloudflare deploy, open `/admin/login`. The setup screen
+   prints `ADMIN_PASSWORD_HASH`, `AUTH_SECRET` and `LEAD_IP_SALT`; add them as Cloudflare secrets and
+   redeploy. Check that `/admin/login` then asks for the password and that logging in works.
+7c. **Campaigns on/off** (session 3): in `/admin/campanas`, turn **sesión concepto** off (it's still on in
+   the database; the database wins over the code). Only the campaigns meant to run should say "Encendida".
 8. **Photos moved from Sanity** (session 3): the site's built-in photo lists now use Cloudinary ids
    (`sanity/<id>`), so the photos must be copied **before the first deploy**:
    - GitHub → Settings → Secrets and variables → Actions: add `CLOUDINARY_CLOUD_NAME`,

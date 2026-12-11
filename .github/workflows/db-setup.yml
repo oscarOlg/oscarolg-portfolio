@@ -12,10 +12,6 @@ name: Database (migrate + seed)
 on:
   workflow_dispatch:
     inputs:
-      ref:
-        description: "Branch with the database code"
-        required: true
-        default: "main"
       seed:
         description: "Also load starter content (campaigns, wedding collections, locations)"
         type: boolean
@@ -38,9 +34,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Production database: only code that's merged into main (reviewed, CI green) may change it.
+      # Fails loudly (not "skipped") so a run from the wrong branch can't look like it worked.
+      - name: Only from main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Run this workflow from main (GitHub → Actions → Run workflow → 'Use workflow from: main')."
+          exit 1
+
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.ref }}
 
       - uses: pnpm/action-setup@v4
 
