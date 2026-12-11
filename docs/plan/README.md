@@ -84,7 +84,7 @@ oscarolg-portfolio/              (pnpm + Turborepo monorepo, public repo)
 | Dynamic content | DB via `/admin` (galleries, prices, testimonials, leads) | Edit from phone/iPad without code |
 | i18n | `/es` and `/en` routes (next-intl) + hreflang | Bilingual SEO for Juárez **and** El Paso |
 | Lead capture | Server Action → DB → Meta Conversions API → WhatsApp | Every lead is stored and measured |
-| Personal data (Oscar, 2026-12-10) | Minimum data: campaign forms have no phone or email field (WhatsApp gives the number); CAPI matches on name, fbp/fbc, IP and UA. Privacy contact is WhatsApp. One-line cookie note in the footer, no consent banner | Less data to protect; the notice stays short |
+| Personal data (Oscar, 2026-12-10) | Minimum data: campaign forms have no phone or email field (WhatsApp gives the number); CAPI matches on fbp/fbc, IP and UA (no name or phone, ADR 0011). Privacy contact is WhatsApp. One-line cookie note in the footer, no consent banner | Less data to protect; the notice stays short |
 | Client galleries | Pixieset now → own galleries on Cloudflare R2 (phase 2, [ADR 0010](../adr/0010-client-galleries.md)) | Cancel Pixieset after 2–3 pilot deliveries |
 
 ### The new photo workflow (replaces all upload scripts)

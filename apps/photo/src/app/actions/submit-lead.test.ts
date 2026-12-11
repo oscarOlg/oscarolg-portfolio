@@ -125,11 +125,12 @@ describe("submitLead", () => {
     expect(saved?.ipHash).not.toContain("203.0.113");
   });
 
-  it("applies the campaign's rules", async () => {
+  it("applies the campaign's rules, but never requires the removed phone field", async () => {
+    // The row above still lists phone as required (an older DB row); the form has no phone input (ADR 0011).
     const result = await submitLead(null, giveawayEntry({ phone: "", "answers.hasPhotographer": "" }));
     expect(result).toEqual({
       ok: false,
-      fieldErrors: { phone: ["required"], "answers.hasPhotographer": ["required"] },
+      fieldErrors: { "answers.hasPhotographer": ["required"] },
     });
   });
 

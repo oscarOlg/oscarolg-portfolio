@@ -46,8 +46,8 @@ function resolveFixture(r: CampaignRecord, locale: Locale): Campaign {
     endsAt: r.endsAt,
     copy: pick(r.copy, locale),
     images: r.images ?? { hero: null, gallery: [] },
-    coreFields: r.coreFields?.length ? r.coreFields : [...CORE_LEAD_FIELDS],
-    required: r.requiredCoreFields ?? [],
+    coreFields: noPhone(r.coreFields?.length ? r.coreFields : [...CORE_LEAD_FIELDS]),
+    required: noPhone(r.requiredCoreFields ?? []),
     fields: r.fields.map((f) => ({
       id: f.id,
       kind: f.kind,
@@ -71,8 +71,16 @@ async function dbRow(slug: string): Promise<CampaignRow | null> {
   }
 }
 
+/**
+ * The form has no phone field (ADR 0011: WhatsApp gives the number). Drop it from any campaign config,
+ * including older DB rows, so a "required phone" can never block a submit with no field to fix.
+ */
+function noPhone<T extends string>(fields: readonly T[]): T[] {
+  return fields.filter((f) => f !== "phone");
+}
+
 function withDefaults(c: Campaign): Campaign {
-  return { ...c, coreFields: c.coreFields.length ? c.coreFields : [...CORE_LEAD_FIELDS] };
+  return { ...c, coreFields: noPhone(c.coreFields.length ? c.coreFields : [...CORE_LEAD_FIELDS]), required: noPhone(c.required) };
 }
 
 /**

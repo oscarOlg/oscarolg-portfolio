@@ -8,8 +8,9 @@ describe("privacy notice", () => {
   });
 
   it("marks a missing name as a placeholder and turns [[text]] into a WhatsApp link", () => {
-    const parts = fillNotice("{name}. Contacto: [[el WhatsApp de este sitio]].", "es");
-    if (!notice.responsibleName) expect(parts[0]).toEqual({ placeholder: "[NOMBRE COMPLETO]" });
+    const parts = fillNotice("{name}. Contacto: [[el WhatsApp de este sitio]].", "es", null);
+    expect(parts[0]).toEqual({ placeholder: "[NOMBRE COMPLETO]" });
+    expect(fillNotice("{name}", "en")[0]).toEqual({ text: notice.responsibleName });
     expect(parts[2]).toEqual({ whatsapp: "el WhatsApp de este sitio" });
     expect(parts[3]).toEqual({ text: "." });
   });

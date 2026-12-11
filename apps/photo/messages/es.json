@@ -35,7 +35,7 @@
     "select": "Elijan una opción",
     "submit": "Enviar y abrir WhatsApp",
     "submitting": "Enviando…",
-    "privacyNote": "Al enviar este formulario acepta nuestro <link>aviso de privacidad</link>.",
+    "privacyNote": "Al enviar este formulario aceptan nuestro <link>aviso de privacidad</link>.",
     "errorSummary": "Revisen los campos marcados.",
     "successTitle": "¡Gracias! Ya casi está.",
     "successBody": "Se está abriendo WhatsApp con su mensaje. Solo presionen enviar.",

@@ -1,5 +1,5 @@
 {
-  "$comment": "Aviso de privacidad (LFPDPPP), text from session 6 (Drive: 'Aviso de privacidad (sitio web)', 2026-12-10). Oscar fills responsibleName; while null the page shows a marked placeholder. {name} is replaced; [[text]] becomes a WhatsApp link with the 'privacy' message.",
+  "$comment": "Aviso de privacidad (LFPDPPP), final text from session 6 (Drive: 'Aviso de privacidad (sitio web)', ADR 0011). {name} is replaced by responsibleName (a marked placeholder if empty); [[text]] becomes a WhatsApp link with the 'privacy' message.",
   "responsibleName": "Oscar Ernesto Sanchez Olguin",
   "es": {
     "updated": "Última actualización: diciembre de 2026.",

@@ -99,8 +99,10 @@ notice). Status as of 2026-12-08. Tick items as they're done.
 4. **Privacy notice** on `/aviso-de-privacidad` (LFPDPPP). Text by session 6, published by session 2
    (`apps/photo/src/content/privacy-notice.json`); the giveaway form and a one-line cookie note in the footer
    link to it. Privacy contact is WhatsApp. Oscar's **full legal name** (`responsibleName` in
-   that file) is now filled in (Oscar Ernesto Sanchez Olguin, no accents). Waiting only on session 6's final
-   text after ADR 0011 (leads as anonymous metrics, no Google Analytics). No consent banner (Oscar, 2026-12-10).
+   that file) is filled in (Oscar Ernesto Sanchez Olguin, no accents). Final text from session 6 (ADR 0011).
+   No consent banner (Oscar, 2026-12-10).
+   **Still blocking:** the notice says the site doesn't store what couples write in the form. That's only true
+   once session 3's metrics-only leads change (`claude/03-lead-metrics`) is merged.
 5. **Tracking** (built by session 2, verified by session 4 + Oscar; spec
    `docs/marketing/tracking-plan.md` on `claude/04-marketing`):
    - Meta Pixel + Conversions API only; Google Analytics removed (ADR 0011).
@@ -148,8 +150,8 @@ notice). Status as of 2026-12-08. Tick items as they're done.
      `cf-connecting-ip` first (it can't be spoofed by the visitor), then fall back.
    - [ ] **P7** (sessions 3 + 6): no retention rule for `leads` and `rate_limit_hits`. Decide how long each
      is kept (privacy notice, step 4) and delete older rows automatically.
-   - [x] **P8** (session 2, fixed on `claude/02-photo-site`): `sesion-concepto` is now `active: false`.
-     It goes live when its first cycle starts (the giveaways alternate, never both at once).
+   - [ ] **P8** (session 2): `sesion-concepto` is `active: false` in its campaign file. A campaign row already
+     in the DB wins over the file, so also switch it off in /admin (the seed refresh keeps /admin's on/off).
 
 ## Not blocking (can follow the launch)
 
