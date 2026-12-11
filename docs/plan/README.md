@@ -137,9 +137,10 @@ Session 1 should finish before 2, 3 and the code part of 5.
 | [0005](../adr/0005-ci-pipeline.md) | GitHub Actions + Turborepo `--affected`; legacy lint/tests non-blocking | Accepted |
 | [0006](../adr/0006-claude-code-setup.md) | CLAUDE.md files for knowledge; 2 subagents + `/prelaunch-check`; Copilot agents removed | Accepted |
 | [0007](../adr/0007-hosting-plan.md) | Photo site on Cloudflare Workers (free, OpenNext); `apps/dev` stays on Vercel Hobby. Page cache on KV + D1, no card (amended 2026-12-09) | Accepted |
-| [0008](../adr/0008-photo-site-contracts.md) | Photo site ↔ backend contracts: Cloudinary `next/image` loader, one `submitLead` Server Action, campaign config shape | Accepted |
+| [0008](../adr/0008-photo-site-contracts.md) | Photo site ↔ backend contracts: Cloudinary `next/image` loader, one `submitLead` Server Action, campaign config shape. Campaigns switched on/off in `/admin/campanas`; off = "promotion ended" page, never 404 (amended 2026-12-10) | Accepted |
 | [0009](../adr/0009-admin-auth.md) | Admin login: one password hashed with PBKDF2 (fits Cloudflare's 10 ms CPU limit; was scrypt) + signed cookie, no auth library | Accepted |
 | [0010](../adr/0010-client-galleries.md) | Client galleries: replace Pixieset with own galleries on Cloudflare R2 (session 3, phase 2) | Accepted |
+| [0011](../adr/0011-lead-data-and-analytics.md) | Leads stored as anonymous metrics + lead code (no names/stories); Meta Pixel + CAPI kept, GA4 removed, Cloudflare Web Analytics added | Accepted |
 
 ## Open questions (for Oscar)
 

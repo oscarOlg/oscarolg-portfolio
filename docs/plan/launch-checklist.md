@@ -115,7 +115,7 @@ notice). Status as of 2026-12-08. Tick items as they're done.
 7b. **Admin configured** (session 3): on the first Cloudflare deploy, open `/admin/login`. The setup screen
    prints `ADMIN_PASSWORD_HASH`, `AUTH_SECRET` and `LEAD_IP_SALT`; add them as Cloudflare secrets and
    redeploy. Check that `/admin/login` then asks for the password and that logging in works.
-7c. **Campaigns on/off** (session 3, needs PR #30 merged): in `/admin/campanas`, turn **sesión concepto** off (it's still on in
+7c. **Campaigns on/off** (session 3): in `/admin/campanas`, turn **sesión concepto** off (it's still on in
    the database; the database wins over the code). Only the campaigns meant to run should say "Encendida".
 8. **Photos moved from Sanity** (session 3): the site's built-in photo lists now use Cloudinary ids
    (`sanity/<id>`), so the photos must be copied **before the first deploy**:
