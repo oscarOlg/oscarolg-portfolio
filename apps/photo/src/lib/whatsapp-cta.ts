@@ -5,7 +5,7 @@
 import type { Locale } from "next-intl";
 import messages from "@/content/whatsapp-messages.json";
 
-export type WhatsAppMessageKind = "general" | "collection" | "portfolio" | "location";
+export type WhatsAppMessageKind = "general" | "collection" | "portfolio" | "location" | "privacy";
 
 const number = () => (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
 

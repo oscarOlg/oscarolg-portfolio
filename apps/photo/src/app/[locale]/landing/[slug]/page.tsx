@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { CookieNote } from "@/components/CookieNote";
 import { Photo } from "@/components/Photo";
 import { LeadForm } from "@/components/landing/LeadForm";
 import { StickyCta } from "@/components/landing/StickyCta";
@@ -188,11 +189,7 @@ export default async function CampaignLanding({ params }: Props) {
       <footer className="border-t border-line px-4 pt-8 pb-28 text-sm text-muted md:pb-8">
         <div className="mx-auto max-w-3xl space-y-3">
           {copy.rules && <p>{copy.rules}</p>}
-          <p>
-            <Link href="/aviso-de-privacidad" className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-ink">
-              {siteT("privacy")}
-            </Link>
-          </p>
+          <CookieNote />
           <p>
             © {new Date().getFullYear()} {siteT("name")}. {siteT("rights")}
           </p>
@@ -252,11 +249,7 @@ async function CampaignClosed({ locale, slug }: { locale: Locale; slug: string }
       </main>
       <footer className="border-t border-line px-4 py-8 text-sm text-muted">
         <div className="mx-auto max-w-3xl space-y-3">
-          <p>
-            <Link href="/aviso-de-privacidad" className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-ink">
-              {siteT("privacy")}
-            </Link>
-          </p>
+          <CookieNote />
           <p>
             © {new Date().getFullYear()} {siteT("name")}. {siteT("rights")}
           </p>

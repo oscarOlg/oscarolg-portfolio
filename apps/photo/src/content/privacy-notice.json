@@ -1,0 +1,112 @@
+{
+  "$comment": "Aviso de privacidad (LFPDPPP), final text from session 6 (Drive: 'Aviso de privacidad (sitio web)', ADR 0011). {name} is replaced by responsibleName (a marked placeholder if empty); [[text]] becomes a WhatsApp link with the 'privacy' message.",
+  "responsibleName": "Oscar Ernesto Sanchez Olguin",
+  "es": {
+    "updated": "Última actualización: diciembre de 2026.",
+    "placeholders": {
+      "name": "[NOMBRE COMPLETO]"
+    },
+    "intro": "{name}, fotógrafo con domicilio en Ciudad Juárez, Chihuahua, México, que ofrece sus servicios como \"Oscar Olg Photo\", es responsable de los datos personales que usted nos da en este sitio y por WhatsApp. Contacto para temas de privacidad: [[el WhatsApp de este sitio]].",
+    "sections": [
+      {
+        "heading": "Qué datos recabamos",
+        "paragraphs": [
+          "Lo que escribe en el formulario de este sitio (sus nombres, la fecha y el lugar de su evento, su historia) se envía directo a nuestro WhatsApp: el sitio no lo guarda. En el sitio solo guardamos datos para medir la campaña: de qué campaña llegó, la fecha, sus respuestas de opción múltiple y un código anónimo. Por WhatsApp recibimos lo que nos envíe, incluido su número. También usamos datos técnicos de su visita: de qué anuncio llegó, su dirección IP, su dispositivo y cookies de Meta. No pedimos datos sensibles."
+        ]
+      },
+      {
+        "heading": "Para qué los usamos",
+        "list": [
+          "Contactarle y responder su solicitud.",
+          "Registrar su participación en dinámicas y avisarle el resultado.",
+          "Cotizar, agendar y dar el servicio que contrate.",
+          "Medir qué anuncios funcionan y mostrar anuncios en Facebook e Instagram. Este uso es opcional: puede pedirnos que no usemos sus datos para esto, sin que afecte el servicio."
+        ]
+      },
+      {
+        "heading": "Quién más trata sus datos",
+        "paragraphs": [
+          "No vendemos sus datos. Usamos estos proveedores: Meta (WhatsApp, y Meta Pixel y la API de Conversiones para medir anuncios: reciben cookies, su dirección IP y datos de su dispositivo, no su nombre ni su teléfono), Cloudflare (alojamiento del sitio y estadísticas de visitas sin cookies), Neon (base de datos) y Cloudinary (fotos). Algunos guardan datos fuera de México."
+        ]
+      },
+      {
+        "heading": "Cuánto tiempo los guardamos",
+        "paragraphs": [
+          "Si no contrata un servicio, borramos sus datos a más tardar 24 meses después de su último contacto. Si contrata, los guardamos mientras dure el servicio y el tiempo que exija la ley."
+        ]
+      },
+      {
+        "heading": "Sus derechos (ARCO)",
+        "paragraphs": [
+          "Puede pedir acceder a sus datos, corregirlos, borrarlos u oponerse a su uso, y retirar su consentimiento. [[Escríbanos por WhatsApp]], al número de este sitio, con su nombre y lo que pide. Le respondemos en un máximo de 20 días hábiles."
+        ]
+      },
+      {
+        "heading": "Cookies",
+        "paragraphs": [
+          "Meta Pixel usa cookies; las estadísticas de visitas de Cloudflare no. Puede bloquear o borrar las cookies en la configuración de su navegador; el sitio sigue funcionando sin ellas."
+        ]
+      },
+      {
+        "heading": "Cambios a este aviso",
+        "paragraphs": [
+          "Publicaremos cualquier cambio en esta página."
+        ]
+      }
+    ]
+  },
+  "en": {
+    "updated": "Last updated: December 2026.",
+    "placeholders": {
+      "name": "[FULL NAME]"
+    },
+    "intro": "{name}, a photographer based in Ciudad Juárez, Chihuahua, Mexico, doing business as \"Oscar Olg Photo\", is responsible for the personal data you give us on this site and on WhatsApp. Privacy contact: [[the WhatsApp number on this site]].",
+    "sections": [
+      {
+        "heading": "What data we collect",
+        "paragraphs": [
+          "What you write in the form on this site (your names, the date and place of your event, your story) goes straight to our WhatsApp: the site doesn't store it. On the site we only store data to measure the campaign: which campaign you came from, the date, your multiple-choice answers and an anonymous code. On WhatsApp we receive whatever you send us, including your number. We also use technical data about your visit: which ad you came from, your IP address, your device and Meta cookies. We don't ask for sensitive data."
+        ]
+      },
+      {
+        "heading": "How we use it",
+        "list": [
+          "To contact you and answer your request.",
+          "To record your giveaway entry and tell you the result.",
+          "To quote, schedule and provide the service you book.",
+          "To measure which ads work and show ads on Facebook and Instagram. This use is optional: you can ask us not to use your data for it, and it won't affect the service."
+        ]
+      },
+      {
+        "heading": "Who else handles your data",
+        "paragraphs": [
+          "We don't sell your data. We use these providers: Meta (WhatsApp, plus Meta Pixel and the Conversions API to measure ads: they receive cookies, your IP address and device data, not your name or phone number), Cloudflare (site hosting and cookie-free visit statistics), Neon (database) and Cloudinary (photos). Some of them store data outside Mexico."
+        ]
+      },
+      {
+        "heading": "How long we keep it",
+        "paragraphs": [
+          "If you don't book a service, we delete your data no later than 24 months after your last contact. If you book, we keep it while the service lasts and for as long as the law requires."
+        ]
+      },
+      {
+        "heading": "Your rights (ARCO)",
+        "paragraphs": [
+          "You can ask to access, correct or delete your data, object to its use, and withdraw your consent. [[Message us on WhatsApp]], at the number on this site, with your name and your request. We reply within 20 business days."
+        ]
+      },
+      {
+        "heading": "Cookies",
+        "paragraphs": [
+          "Meta Pixel uses cookies; Cloudflare's visit statistics don't. You can block or delete cookies in your browser settings; the site still works without them."
+        ]
+      },
+      {
+        "heading": "Changes to this notice",
+        "paragraphs": [
+          "We'll publish any change on this page."
+        ]
+      }
+    ]
+  }
+}

@@ -45,7 +45,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
         <Analytics
           pixelId={process.env.NEXT_PUBLIC_FB_PIXEL_ID}
-          gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}
           mode={process.env.VERCEL_ENV === "production" || process.env.TRACKING_PREVIEW === "on" ? "on" : "debug"}
         />
       </body>
