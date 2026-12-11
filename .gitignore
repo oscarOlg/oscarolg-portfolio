@@ -24,3 +24,8 @@ next-env.d.ts
 .vercel
 npm-debug.log*
 pnpm-debug.log*
+
+# Private marketing context read by the marketing skills (repo is public)
+.agents/product-marketing.md
+.claude/product-marketing.md
+product-marketing-context.md
