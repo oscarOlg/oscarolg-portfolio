@@ -28,7 +28,9 @@ export async function syncFunnelEvents(leadId: string): Promise<void> {
 
     for (const [kind, name] of due) {
       if (!(await claimCapiEvent(db, leadId, kind))) continue; // another request already sent it
+      // Token in the body, not the URL: URLs end up in logs and proxies.
       const body: Record<string, unknown> = {
+        access_token: token,
         data: [
           buildFunnelEvent({
             name,
@@ -42,7 +44,7 @@ export async function syncFunnelEvents(leadId: string): Promise<void> {
         ],
       };
       if (process.env.META_TEST_EVENT_CODE) body.test_event_code = process.env.META_TEST_EVENT_CODE;
-      const ok = await fetch(`https://graph.facebook.com/${GRAPH_VERSION}/${pixelId}/events?access_token=${encodeURIComponent(token)}`, {
+      const ok = await fetch(`https://graph.facebook.com/${GRAPH_VERSION}/${pixelId}/events`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),

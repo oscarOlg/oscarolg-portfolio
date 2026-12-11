@@ -22,9 +22,12 @@ beforeAll(async () => {
   close = t.close;
   vi.stubEnv("NEXT_PUBLIC_FB_PIXEL_ID", "123");
   vi.stubEnv("META_CAPI_ACCESS_TOKEN", "test-token");
-  vi.stubGlobal("fetch", async (_url: string, init: { body: string }) => {
+  vi.stubGlobal("fetch", async (url: string, init: { body: string }) => {
     if (!metaUp) return new Response("down", { status: 500 });
-    sent.push(...JSON.parse(init.body).data);
+    const body = JSON.parse(init.body);
+    // The token travels in the body, never in the URL (URLs end up in logs).
+    if (url.includes("access_token") || body.access_token !== "test-token") return new Response("bad", { status: 400 });
+    sent.push(...body.data);
     return new Response("{}", { status: 200 });
   });
 });
