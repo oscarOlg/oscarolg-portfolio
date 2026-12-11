@@ -249,11 +249,7 @@ async function CampaignClosed({ locale, slug }: { locale: Locale; slug: string }
       </main>
       <footer className="border-t border-line px-4 py-8 text-sm text-muted">
         <div className="mx-auto max-w-3xl space-y-3">
-          <p>
-            <Link href="/aviso-de-privacidad" className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-ink">
-              {siteT("privacy")}
-            </Link>
-          </p>
+          <CookieNote />
           <p>
             © {new Date().getFullYear()} {siteT("name")}. {siteT("rights")}
           </p>
