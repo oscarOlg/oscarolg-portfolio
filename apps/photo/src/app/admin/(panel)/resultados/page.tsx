@@ -14,6 +14,15 @@ const isDay = (v?: string) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefine
 const mxn = (n: number) => `$${n.toLocaleString("es-MX")}`;
 const pct = (r: number | null) => (r === null ? "—" : `${Math.round(r * 100)}%`);
 
+/** Same day N months earlier (YYYY-MM-DD), clamped to the month's last day: May 31 → Feb 28/29. */
+function monthsBefore(isoDay: string, months: number): string {
+  const [y, m, d] = isoDay.split("-").map(Number) as [number, number, number];
+  const target = new Date(Date.UTC(y, m - 1 - months, 1));
+  const lastDay = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate();
+  target.setUTCDate(Math.min(d, lastDay));
+  return target.toISOString().slice(0, 10);
+}
+
 /** Today in Ciudad Juárez as YYYY-MM-DD (en-CA formats dates that way). */
 function juarezToday(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Ciudad_Juarez" }).format(new Date());
@@ -37,8 +46,7 @@ export default async function ResultsPage({ searchParams }: { searchParams: Sear
 
   const today = juarezToday();
   const monthStart = `${today.slice(0, 8)}01`;
-  const threeMonthsAgo = new Date(`${today}T12:00:00Z`);
-  threeMonthsAgo.setUTCMonth(threeMonthsAgo.getUTCMonth() - 3);
+  const threeMonthsAgo = monthsBefore(today, 3);
   const query = new URLSearchParams({ ...(desde ? { desde } : {}), ...(hasta ? { hasta } : {}) }).toString();
 
   return (
@@ -68,7 +76,7 @@ export default async function ResultsPage({ searchParams }: { searchParams: Sear
         <RangeLink href={`/admin/resultados?desde=${monthStart}`} active={desde === monthStart && !hasta}>
           Este mes
         </RangeLink>
-        <RangeLink href={`/admin/resultados?desde=${threeMonthsAgo.toISOString().slice(0, 10)}`} active={false}>
+        <RangeLink href={`/admin/resultados?desde=${threeMonthsAgo}`} active={desde === threeMonthsAgo && !hasta}>
           Últimos 3 meses
         </RangeLink>
         <a href={`/admin/resultados/csv${query ? `?${query}` : ""}`} className="ml-auto flex min-h-10 items-center rounded-full bg-white px-4">

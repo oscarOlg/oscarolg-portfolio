@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, gte, inArray, isNull, lt, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, inArray, lt, type SQL } from "drizzle-orm";
 import type { Db } from "./client";
 import {
   LEAD_STATUSES,
@@ -42,9 +42,13 @@ export async function insertLead(db: Db, values: NewLeadInput): Promise<{ id: st
       .onConflictDoNothing()
       .returning({ id: leads.id, code: leads.code, status: leads.status, createdAt: leads.createdAt });
     if (inserted) {
-      // First history entry. No transaction on the HTTP driver: if this fails, /admin/resultados
-      // still counts the lead from its current status.
-      await db.insert(leadStatusChanges).values({ leadId: inserted.id, status: inserted.status, changedAt: inserted.createdAt });
+      // First history entry. No transaction on the HTTP driver: if this fails, the lead is still saved
+      // and /admin/resultados counts it from its current status, so don't fail (the code must reach WhatsApp).
+      try {
+        await db.insert(leadStatusChanges).values({ leadId: inserted.id, status: inserted.status, changedAt: inserted.createdAt });
+      } catch (error) {
+        console.error("[leads] first history row failed", { leadId: inserted.id, name: (error as Error)?.name });
+      }
       return { id: inserted.id, code: inserted.code };
     }
     // Conflict: either the same eventId (a retry: return that lead) or, rarely, the code was taken.
@@ -135,27 +139,28 @@ export async function updateLead(db: Db, id: string, changes: LeadChanges): Prom
 }
 
 export type CapiFunnelEvent = "schedule" | "purchase";
-const CAPI_COLUMN = { schedule: leads.capiScheduleSentAt, purchase: leads.capiPurchaseSentAt } as const;
 
-/**
- * Marks a Conversions API event as sent for this lead, only if it wasn't already. Returns true when this
- * call won (send the event), false when it was sent before. Atomic, so two taps can't send it twice.
- */
-export async function claimCapiEvent(db: Db, id: string, event: CapiFunnelEvent): Promise<boolean> {
-  const column = CAPI_COLUMN[event];
+/** Records that a Conversions API event reached Meta (call only after Meta answered OK). */
+export async function markCapiEventSent(db: Db, id: string, event: CapiFunnelEvent): Promise<void> {
   const key = event === "schedule" ? "capiScheduleSentAt" : "capiPurchaseSentAt";
-  const rows = await db
-    .update(leads)
-    .set({ [key]: new Date() })
-    .where(and(eq(leads.id, id), isNull(column)))
-    .returning({ id: leads.id });
-  return rows.length > 0;
+  await db.update(leads).set({ [key]: new Date() }).where(eq(leads.id, id));
 }
 
-/** Undoes `claimCapiEvent` when sending failed, so the next status save tries again. */
-export async function releaseCapiEvent(db: Db, id: string, event: CapiFunnelEvent): Promise<void> {
-  const key = event === "schedule" ? "capiScheduleSentAt" : "capiPurchaseSentAt";
-  await db.update(leads).set({ [key]: null }).where(eq(leads.id, id));
+/**
+ * Undoes the most recent status change (a wrong tap): removes it from the history and puts the lead back
+ * on the previous status. Returns the restored status, or null when there's nothing to undo.
+ */
+export async function undoLastStatusChange(db: Db, id: string): Promise<LeadStatus | null> {
+  const history = await db
+    .select()
+    .from(leadStatusChanges)
+    .where(eq(leadStatusChanges.leadId, id))
+    .orderBy(desc(leadStatusChanges.changedAt));
+  const [last, previous] = history;
+  if (!last || !previous) return null;
+  await db.delete(leadStatusChanges).where(eq(leadStatusChanges.id, last.id));
+  await db.update(leads).set({ status: previous.status, statusChangedAt: previous.changedAt }).where(eq(leads.id, id));
+  return previous.status;
 }
 
 /** A lead's status history, oldest first. */

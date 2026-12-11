@@ -11,6 +11,7 @@ import {
   getDb,
   getLeadByCode,
   parseLeadCode,
+  undoLastStatusChange,
   updateLead,
 } from "@oscarolg/db";
 import { revalidatePath } from "next/cache";
@@ -42,6 +43,15 @@ export async function setLeadStatus(formData: FormData): Promise<void> {
   after(() => syncFunnelEvents(id));
 }
 
+/** "Deshacer último cambio": a wrong tap on a status button shouldn't count in Resultados forever. */
+export async function undoStatusAction(formData: FormData): Promise<void> {
+  await requireAdmin();
+  const id = formData.get("id");
+  if (!isUuid(id)) return;
+  await undoLastStatusChange(getDb(), id);
+  refresh(id);
+}
+
 export type FollowUpState = { ok?: boolean; error?: string };
 
 /** "Respondió", why it was lost, or which package they booked and for how much. */
@@ -53,12 +63,18 @@ export async function saveLeadFollowUp(_prev: FollowUpState, formData: FormData)
   const packageId = formData.get("bookedPackageId");
   const value = parsePrice(String(formData.get("bookedValueMxn") ?? ""));
   if (value === "invalid") return { error: "El monto debe ser un número en pesos, sin centavos (ej. 10000)." };
-  await updateLead(getDb(), id, {
-    replied: formData.get("replied") === "on",
-    lostReason: isLostReason(reason) ? reason : null,
-    bookedPackageId: isUuid(packageId) ? packageId : null,
-    bookedValueMxn: value,
-  });
+  try {
+    await updateLead(getDb(), id, {
+      replied: formData.get("replied") === "on",
+      lostReason: isLostReason(reason) ? reason : null,
+      bookedPackageId: isUuid(packageId) ? packageId : null,
+      bookedValueMxn: value,
+    });
+  } catch (error) {
+    // E.g. the selected package was deleted in another tab (foreign key).
+    console.error("[leads] follow-up save failed", { id, name: (error as Error)?.name });
+    return { error: "No se pudo guardar. Recarga la página y vuelve a intentar." };
+  }
   refresh(id);
   after(() => syncFunnelEvents(id)); // the booked value may complete a Purchase event
   return { ok: true };

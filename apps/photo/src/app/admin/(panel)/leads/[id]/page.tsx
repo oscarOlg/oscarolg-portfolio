@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LOST_REASON_LABELS, SOURCE_LABELS } from "@/lib/admin/results";
 import { requireAdmin } from "@/lib/auth/server";
-import { setLeadStatus } from "../actions";
+import { setLeadStatus, undoStatusAction } from "../actions";
 import { STATUS_LABELS, StatusBadge, formatDateTime } from "../status";
 import { DeleteLeadButton } from "./delete-lead-button";
 import { FollowUpForm } from "./follow-up-form";
@@ -82,6 +82,15 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
               </li>
             ))}
           </ol>
+        )}
+        {history.length > 1 && (
+          <form action={undoStatusAction} className="mt-2">
+            <input type="hidden" name="id" value={lead.id} />
+            <button type="submit" className="min-h-11 text-sm text-neutral-700 underline underline-offset-2">
+              Deshacer último cambio
+            </button>
+            <p className="text-xs text-neutral-600">Si ya se avisó a Meta (llamada o apartado), ese aviso no se borra.</p>
+          </form>
         )}
       </section>
 

@@ -1,5 +1,5 @@
 import "server-only";
-import { FUNNEL_STEPS, type CapiFunnelEvent, claimCapiEvent, getDb, getLead, getLeadHistory, releaseCapiEvent } from "@oscarolg/db";
+import { FUNNEL_STEPS, type CapiFunnelEvent, getDb, getLead, getLeadHistory, markCapiEventSent } from "@oscarolg/db";
 import { buildFunnelEvent } from "@/lib/tracking/meta-funnel-event";
 
 /** Same Graph API version as the Lead event (lib/tracking/meta-capi.ts). */
@@ -28,7 +28,6 @@ export async function syncFunnelEvents(leadId: string): Promise<void> {
     if (!lead.capiPurchaseSentAt && reached(statuses, "apartado") && lead.bookedValueMxn != null) due.push(["purchase", "Purchase"]);
 
     for (const [kind, name] of due) {
-      if (!(await claimCapiEvent(db, leadId, kind))) continue; // another request already sent it
       // Token in the body, not the URL: URLs end up in logs and proxies.
       const body: Record<string, unknown> = {
         access_token: token,
@@ -53,10 +52,10 @@ export async function syncFunnelEvents(leadId: string): Promise<void> {
       })
         .then((r) => r.ok)
         .catch(() => false);
-      if (!ok) {
-        await releaseCapiEvent(db, leadId, kind);
-        console.error("[meta-capi] funnel event failed", { leadId, event: name });
-      }
+      // Marked only once Meta said OK: if this run is cut short, the next save simply sends it again.
+      // Two saves at the same moment may both send; Meta drops the duplicate (same event_id).
+      if (ok) await markCapiEventSent(db, leadId, kind);
+      else console.error("[meta-capi] funnel event failed", { leadId, event: name });
     }
   } catch (error) {
     console.error("[meta-capi] funnel events skipped", { leadId, name: (error as Error)?.name });

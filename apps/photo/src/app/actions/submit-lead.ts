@@ -56,9 +56,16 @@ export async function submitLead(_prev: LeadResult | null, formData: FormData): 
       if (recent >= RATE_LIMIT.max) return { ok: false, fieldErrors: {}, formError: "rate_limited" };
     }
 
-    // Only multiple-choice answers are kept (never free text).
-    const choiceIds = new Set(campaign?.fields.filter((f) => f.kind === "select").map((f) => f.id) ?? []);
-    const answers = Object.fromEntries(Object.entries(lead.answers).filter(([id]) => choiceIds.has(id)));
+    // Only multiple-choice answers are kept (never free text), always in Spanish so Resultados counts
+    // "Not yet" and "Todavía no" as the same answer.
+    const spanish = locale === "es" ? campaign : ((await resolveCampaign(source, "es"))?.campaign ?? campaign);
+    const answers: Record<string, string> = {};
+    for (const field of campaign?.fields ?? []) {
+      const answer = lead.answers[field.id];
+      if (field.kind !== "select" || !answer) continue;
+      const index = field.options?.indexOf(answer) ?? -1;
+      answers[field.id] = spanish?.fields.find((f) => f.id === field.id)?.options?.[index] ?? answer;
+    }
     ({ id: leadId, code } = await insertLead(db, {
       campaignId: resolved?.campaignId ?? null,
       source: lead.source,

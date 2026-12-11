@@ -12,9 +12,9 @@ import {
   deleteLead,
   getLead,
   insertLead,
-  claimCapiEvent,
   getLeadByCode,
-  releaseCapiEvent,
+  markCapiEventSent,
+  undoLastStatusChange,
   listLeads,
   newLeadCode,
   parseLeadCode,
@@ -167,13 +167,26 @@ describe("leads", () => {
 });
 
 describe("Conversions API booking events", () => {
-  it("are claimed once, and can be released to retry", async () => {
+  it("records when an event reached Meta", async () => {
     const { id } = await insertLead(db, lead({ fbp: "fb.1.1.1" }));
-    expect(await claimCapiEvent(db, id, "purchase")).toBe(true);
-    expect(await claimCapiEvent(db, id, "purchase")).toBe(false);
-    expect(await claimCapiEvent(db, id, "schedule")).toBe(true);
-    await releaseCapiEvent(db, id, "purchase");
-    expect(await claimCapiEvent(db, id, "purchase")).toBe(true);
+    expect((await getLead(db, id))?.capiPurchaseSentAt).toBeNull();
+    await markCapiEventSent(db, id, "purchase");
+    expect((await getLead(db, id))?.capiPurchaseSentAt).toBeInstanceOf(Date);
+    expect((await getLead(db, id))?.capiScheduleSentAt).toBeNull();
+  });
+});
+
+describe("undoLastStatusChange", () => {
+  it("removes a wrong tap from the history and restores the previous status", async () => {
+    const { id } = await insertLead(db, lead());
+    await updateLead(db, id, { status: "felicitado" });
+    await new Promise((r) => setTimeout(r, 5));
+    await updateLead(db, id, { status: "apartado" }); // wrong tap
+    expect(await undoLastStatusChange(db, id)).toBe("felicitado");
+    expect((await getLead(db, id))?.status).toBe("felicitado");
+    expect((await getLeadHistory(db, id)).map((h) => h.status)).toEqual(["nuevo", "felicitado"]);
+    await undoLastStatusChange(db, id);
+    expect(await undoLastStatusChange(db, id)).toBeNull(); // "nuevo" is the start: nothing to undo
   });
 });
 

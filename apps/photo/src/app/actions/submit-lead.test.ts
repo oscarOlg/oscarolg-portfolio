@@ -145,6 +145,25 @@ describe("submitLead", () => {
     expect(JSON.stringify(saved)).not.toContain("Ana");
   });
 
+  it("saves English answers in Spanish, so Resultados counts them together", async () => {
+    const result = await submitLead(
+      null,
+      form({
+        source: "sesion-concepto",
+        locale: "en",
+        name: "Sam",
+        eventId: randomUUID(),
+        "answers.conceptType": "A movie or show",
+        "answers.hasPhotographer": "Not yet",
+        "answers.budget": "We don't know yet",
+      }),
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    const saved = await getLead(state.db as Db, result.leadId!);
+    expect(saved?.answers).toEqual({ conceptType: "Una película o serie", hasPhotographer: "Todavía no", budget: "Aún no lo sabemos" });
+  });
+
   it("applies the campaign's rules", async () => {
     const result = await submitLead(null, giveawayEntry({ phone: "", "answers.hasPhotographer": "" }));
     expect(result).toEqual({
