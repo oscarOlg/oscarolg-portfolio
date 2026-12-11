@@ -137,6 +137,19 @@ so swapping the source is one import.
   WhatsApp button (noindex), never a 404, because ads may still link to it (PR #28). Home and other
   pages stop featuring it. Only a slug that never existed is a 404.
 
+## Amendment (Oscar, 2026-12-10, ADR 0011): leads are stored as anonymous metrics
+- `submitLead` still validates the whole form and builds the WhatsApp message from it, but the database
+  keeps only: campaign/source, locale, time, the answers to **multiple-choice** (`select`) fields,
+  attribution (UTM, fbclid, Meta cookies), the hashed IP (rate limit) and a short **lead code**.
+- The message ends with "Código: #K7M2" (English: "Code: #K7M2"). Oscar finds the lead by that code in
+  `/admin/leads` ("Buscar") and tracks its status there. If the DB is down there's no code; WhatsApp still opens.
+- The Conversions API Lead carries no name or phone: Meta matches on fbp/fbc, IP and user agent + eventID.
+- Bookings back to Meta (ADR 0011 option a): when Oscar updates a lead in `/admin`, the server sends
+  **Schedule** once it reaches "Llamada agendada" (video call booked, Oscar 2026-12-11) and **Purchase** (value + MXN) once it's "Apartado" with a
+  booked value. Only fbp/fbc, `action_source: system_generated`, `event_id` = `<leadId>-schedule|purchase`,
+  each sent once (`capi_*_sent_at`, retried if Meta fails). Check them in Events Manager → Test events
+  (`META_TEST_EVENT_CODE`) before launch.
+
 ## Consequences
 - + Both sessions can build in parallel against fixtures; the swap to real data is local.
 - + No Vercel image-optimization usage; Cloudinary transformations stay bounded by the size list.
