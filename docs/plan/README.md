@@ -140,6 +140,7 @@ Session 1 should finish before 2, 3 and the code part of 5.
 | [0008](../adr/0008-photo-site-contracts.md) | Photo site ↔ backend contracts: Cloudinary `next/image` loader, one `submitLead` Server Action, campaign config shape | Accepted |
 | [0009](../adr/0009-admin-auth.md) | Admin login: one scrypt-hashed password + signed cookie, no auth library | Accepted |
 | [0010](../adr/0010-client-galleries.md) | Client galleries: replace Pixieset with own galleries on Cloudflare R2 (session 3, phase 2) | Accepted |
+| [0011](../adr/0011-lead-data-and-analytics.md) | Leads stored as anonymous metrics + lead code (no names/stories); Meta Pixel + CAPI kept, GA4 removed, Cloudflare Web Analytics added | Accepted |
 
 ## Open questions (for Oscar)
 
