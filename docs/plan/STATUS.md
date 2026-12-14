@@ -4,20 +4,22 @@ One row per session. Each session updates its own row with `/session-wrapup`.
 The planning session keeps the "Overall" section current. **Public repo:** no prices, business figures
 or client names here. Those live in Oscar's Drive (see CLAUDE.md, "Privacy").
 
-_Last full update: 2026-12-08 (planning session)_
+_Last full update: 2026-12-14 (planning session). Summary for Oscar: [docs/overview/](../overview/README.md)_
 
 ## Overall
 - **Next milestone:** launch the new photo site (`apps/photo`) in place of `legacy/`.
-- **Hosting decided:** photo site → Cloudflare Workers, free plan (ADR 0007). Session 2 adapts it.
-- **Blocking launch:** Cloudflare project setup (account, KV + D1 done), prices in `/admin/paquetes`, privacy notice text,
-  tracking on the new site, then merging branches 02 + 03 after `/ready-to-merge`.
+- **Merged:** new site + backend (#23), CI fix + closed-campaign page (#28), ADR 0011 (#29), campaign switch (#30),
+  admin login checks (#32), marketing skills (#26).
+- **Ready to merge:** #31 (privacy notice, minimal form, Meta-only tracking), #33 (anonymous leads + Resultados).
+- **Then for launch:** database job, Cloudinary + photo import, prices in `/admin/paquetes`, Cloudflare deploy,
+  Meta Pixel/CAPI test, launch checklist, DNS + domain switch (see the overview).
 - **Pilots (not public):** highlight film, editorial photo booth (first pilot at a wedding on 21 Dec 2026).
 
 ## Sessions
 
 | # | Workstream | Branch | Status | Last update | Next | Waiting on Oscar | Preview |
 |---|---|---|---|---|---|---|---|
-| 0 | Planning | `claude/photography-business-portfolio-e04y96` | Active | 2026-12-08 | Relay decisions, keep plan in sync | — | — |
+| 0 | Planning | `claude/photography-business-portfolio-e04y96` | Active | 2026-12-14 | Relay decisions, keep plan in sync | — | — |
 | 1 | Platform & AI setup | `claude/01-platform-setup` | ✅ Done (PR #20 merged) | 2026-12-03 | — | GitHub ruleset target → default branch (if not done) | — |
 | 2 | Photo site | `claude/02-photo-site` | Feature-complete; runs on Cloudflare Workers (tested locally, 1.8 MiB < 3 MiB free limit); tracking built; in PR #23 via 03 | 2026-12-08 | Measure CPU on first Cloudflare deploy; help with launch prep (checklist) | Cloudflare account (free); approve DNS move step by step at launch prep; location photos + Sobre mí photos (in admin) | [photo preview](https://oscarolg-photo-git-claude-02-photo-site-oscarolgs-projects.vercel.app) |
 | 3 | Backend & admin | `claude/03-backend-admin` | Admin done (leads, packages, galleries + iPad upload, site photos, locations, Sanity import); Neon prod DB up; Cloudflare KV + D1 created (no card, ADR 0007); in PR #23 | 2026-12-09 | "Resultados" dashboard after PR #23 merges; client galleries = phase 2 (ADR 0010) | Merge PR #23, then run the Database workflow; Cloudinary account + secrets | [photo preview](https://oscarolg-photo-git-claude-03-backend-admin-oscarolgs-projects.vercel.app) |
