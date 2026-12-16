@@ -10,10 +10,9 @@ describe("buildLeadEvent", () => {
     contentCategory: "giveaway",
   };
 
-  it("never sends name or phone, even hashed (ADR 0011)", () => {
-    const event = buildLeadEvent({ ...base, name: "  Ana María López ", phone: "+52 656 123 4567", ip: "1.2.3.4", userAgent: "UA", fbp: "fb.1.1.1", fbc: "fb.1.2.abc" });
+  it("sends only cookies, IP and user agent: no name or phone (ADR 0011)", () => {
+    const event = buildLeadEvent({ ...base, ip: "1.2.3.4", userAgent: "UA", fbp: "fb.1.1.1", fbc: "fb.1.2.abc" });
     expect(event.user_data).toEqual({ client_ip_address: "1.2.3.4", client_user_agent: "UA", fbp: "fb.1.1.1", fbc: "fb.1.2.abc" });
-    expect(JSON.stringify(event)).not.toMatch(/Ana|López|lopez|6561234567/);
     expect(event).toMatchObject({
       event_name: "Lead",
       event_time: 1799604000,

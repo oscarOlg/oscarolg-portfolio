@@ -76,6 +76,14 @@ export function buildWhatsAppMessage(
   return template.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match).trim();
 }
 
+/**
+ * Adds the lead's short code at the end ("Código: #K7M2"). Oscar finds the lead in /admin by this code:
+ * the database keeps no names or stories (ADR 0011), the conversation lives in WhatsApp.
+ */
+export function withLeadCode(message: string, code: string, locale: Locale): string {
+  return `${message}\n\n${locale === "es" ? "Código" : "Code"}: #${code}`;
+}
+
 /** `https://wa.me/<number>?text=…`. The number comes from NEXT_PUBLIC_WHATSAPP_NUMBER (same as legacy). */
 export function buildWhatsAppUrl(phoneNumber: string, message: string): string {
   const digits = phoneNumber.replace(/\D/g, "");

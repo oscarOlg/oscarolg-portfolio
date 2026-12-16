@@ -102,6 +102,9 @@ Node 24 (`.nvmrc`, same as Vercel), pnpm 10 (`packageManager` in package.json).
   - `web-design-guidelines`: when reviewing UI code for accessibility/UX (project overrides at the end of it).
   - `turborepo`: when changing `turbo.json`, workspace scripts or CI.
   - `neon-postgres`: when working on the database (`packages/db`, Drizzle, Neon). Read its "Project rules" first.
+  - `/new-campaign`: plan a giveaway or dynamic (landing config, Meta ad copy, WhatsApp sequence, checklist).
+  - `/campaign-report`: results of a finished campaign. Real figures go only to the Drive doc, never the repo.
+  - `copywriting`, `marketing-psychology`, `seo-audit`: vendored marketing skills (see `docs/marketing/skills.md`).
 - External skills are vendored copies (source commit noted at the bottom of each). Update them on purpose
   and review the diff. Never auto-install skills from the internet.
 - Add a new agent/skill only when a task repeats. Knowledge goes in this file or in docs, not in agents.

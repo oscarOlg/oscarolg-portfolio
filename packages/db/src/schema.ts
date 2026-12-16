@@ -95,12 +95,58 @@ export const campaigns = pgTable("campaigns", {
   coreFields: text("core_fields").array().$type<CoreLeadField[]>().notNull().default(sql`'{}'::text[]`),
   requiredCoreFields: text("required_core_fields").array().$type<CoreLeadField[]>().notNull().default(sql`'{}'::text[]`),
   whatsappTemplate: jsonb("whatsapp_template").$type<Localized>().notNull(),
+  /** What Oscar spent on ads for this campaign (MXN, from Ads Manager), typed in /admin/resultados. */
+  adSpendMxn: integer("ad_spend_mxn"),
   ...timestamps,
 });
 
-export const LEAD_STATUSES = ["new", "session_offered", "session_done", "booked", "lost"] as const;
+/**
+ * Where a lead is in the funnel. Same names as Oscar's WhatsApp labels (docs/marketing/results-dashboard.md).
+ * The first 8 are the funnel in order (see `FUNNEL_STEPS`); `perdido` and `no_seleccionado` end it.
+ */
+export const LEAD_STATUSES = [
+  "nuevo",
+  "felicitado",
+  "llamada_agendada",
+  "sesion_agendada",
+  "sesion_hecha",
+  "fotos_entregadas",
+  "apartado",
+  "perdido",
+  "no_seleccionado",
+] as const;
 export type LeadStatus = (typeof LEAD_STATUSES)[number];
 export const leadStatus = pgEnum("lead_status", LEAD_STATUSES);
+
+/** The funnel steps in order. A lead "reached" a step if it was ever at that step or a later one. */
+export const FUNNEL_STEPS = [
+  "nuevo",
+  "felicitado",
+  "llamada_agendada",
+  "sesion_agendada",
+  "sesion_hecha",
+  "fotos_entregadas",
+  "apartado",
+] as const satisfies readonly LeadStatus[];
+export type FunnelStep = (typeof FUNNEL_STEPS)[number];
+
+/** Why a lead was lost (status `perdido`). */
+export const LOST_REASONS = [
+  "sin_respuesta",
+  "ya_tenian_fotografo",
+  "presupuesto",
+  "fecha_ocupada",
+  "boda_lejana",
+  "solo_querian_sesion",
+  "eligieron_foto_video",
+  "otro",
+] as const;
+export type LostReason = (typeof LOST_REASONS)[number];
+export const lostReason = pgEnum("lost_reason", LOST_REASONS);
+
+/** Where a lead Oscar added by hand came from (`leads.source`, no campaign). Form leads use the campaign slug or "contact". */
+export const MANUAL_LEAD_SOURCES = ["web_whatsapp", "instagram", "facebook", "referido", "otro"] as const;
+export type ManualLeadSource = (typeof MANUAL_LEAD_SOURCES)[number];
 
 export const leads = pgTable(
   "leads",
@@ -108,25 +154,25 @@ export const leads = pgTable(
     id: uuid("id").primaryKey().defaultRandom(),
     // Null for the general contact form. Kept if the campaign is deleted (set null) so numbers survive.
     campaignId: uuid("campaign_id").references(() => campaigns.id, { onDelete: "set null" }),
-    /** "contact" or the campaign slug at the time of the submission. */
+    /** "contact", the campaign slug at the time of the submission, or a `MANUAL_LEAD_SOURCES` value. */
     source: text("source").notNull(),
     locale: text("locale").notNull(),
-    name: text("name").notNull(),
-    partnerName: text("partner_name"),
-    /** Normalized to E.164 (+52…/+1…) when we could tell the country, else null. */
-    phone: text("phone"),
-    /** Exactly what they typed. */
-    phoneRaw: text("phone_raw"),
-    /** First day of the month when they only knew the month (see `weddingDatePrecision`). */
-    weddingDate: date("wedding_date"),
-    weddingDatePrecision: text("wedding_date_precision").$type<"day" | "month">(),
-    venue: text("venue"),
-    message: text("message"),
+    /**
+     * Short code shown in the couple's WhatsApp message ("Código: #K7M2"). Oscar finds the lead by it in
+     * /admin. Leads are anonymous metrics (ADR 0011): no names, phones, venues or stories are stored.
+     */
+    code: text("code").notNull().unique(),
+    /** Answers to the campaign's multiple-choice questions only (never free text). */
     answers: jsonb("answers").$type<Record<string, string>>().notNull().default({}),
-    status: leadStatus("status").notNull().default("new"),
+    status: leadStatus("status").notNull().default("nuevo"),
     statusChangedAt: timestamp("status_changed_at", { withTimezone: true }).notNull().defaultNow(),
-    /** Oscar's private notes (from /admin). */
-    notes: text("notes"),
+    /** They answered after being congratulated, even if no call happened (counts as "replied"). */
+    replied: boolean("replied").notNull().default(false),
+    /** Set when status = perdido. */
+    lostReason: lostReason("lost_reason"),
+    /** Set when status = apartado: which package and for how much (MXN, whole pesos). */
+    bookedPackageId: uuid("booked_package_id").references((): AnyPgColumn => packages.id, { onDelete: "set null" }),
+    bookedValueMxn: integer("booked_value_mxn"),
     // Attribution: which ad / link brought them.
     utmSource: text("utm_source"),
     utmMedium: text("utm_medium"),
@@ -134,9 +180,13 @@ export const leads = pgTable(
     utmTerm: text("utm_term"),
     utmContent: text("utm_content"),
     fbclid: text("fbclid"),
-    // Meta cookies, kept so later events (e.g. "booked") can be sent to the Conversions API.
+    // Meta's own pseudonymous cookie ids (ADR 0011 option a): the only way to tell Meta which ads led
+    // to a booking. Never the IP or user agent in clear.
     fbp: text("fbp"),
     fbc: text("fbc"),
+    /** When the Conversions API "Schedule" (video call booked) / "Purchase" (booked) went out. Sent once. */
+    capiScheduleSentAt: timestamp("capi_schedule_sent_at", { withTimezone: true }),
+    capiPurchaseSentAt: timestamp("capi_purchase_sent_at", { withTimezone: true }),
     /** Browser-made UUID shared by Pixel + CAPI. Unique, so a double-tap on "Enviar" saves one lead. */
     eventId: uuid("event_id").notNull().unique(),
     /** SHA-256 of IP + secret salt. Only for rate limiting; the raw IP is never stored. */
@@ -149,6 +199,23 @@ export const leads = pgTable(
     index("leads_campaign_idx").on(t.campaignId),
     index("leads_ip_hash_created_at_idx").on(t.ipHash, t.createdAt),
   ],
+);
+
+/**
+ * Every status a lead has had, with when. Used for "reached this step" counts on /admin/resultados,
+ * days-to-book, and later Conversions API events (Schedule/Purchase).
+ */
+export const leadStatusChanges = pgTable(
+  "lead_status_changes",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    leadId: uuid("lead_id")
+      .notNull()
+      .references(() => leads.id, { onDelete: "cascade" }),
+    status: leadStatus("status").notNull(),
+    changedAt: timestamp("changed_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("lead_status_changes_lead_idx").on(t.leadId, t.changedAt)],
 );
 
 /** Generic "this key did something at this time" log, for rate limits (e.g. admin login attempts). */
@@ -319,6 +386,7 @@ export type CampaignRow = typeof campaigns.$inferSelect;
 export type NewCampaign = typeof campaigns.$inferInsert;
 export type Lead = typeof leads.$inferSelect;
 export type NewLead = typeof leads.$inferInsert;
+export type LeadStatusChange = typeof leadStatusChanges.$inferSelect;
 export type Gallery = typeof galleries.$inferSelect;
 export type Photo = typeof photos.$inferSelect;
 export type Package = typeof packages.$inferSelect;

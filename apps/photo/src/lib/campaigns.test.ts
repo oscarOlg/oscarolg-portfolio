@@ -14,7 +14,7 @@ vi.mock("@oscarolg/db", async (importOriginal) => {
   };
 });
 
-import { FIXTURES, campaignIsOpen, getCampaign, getCampaignPage } from "./campaigns";
+import { CampaignReadError, FIXTURES, campaignIsOpen, getCampaign, getCampaignPage, resolveCampaign } from "./campaigns";
 
 const giveaway = FIXTURES.find((f) => f.slug === "engagement-giveaway")!;
 const row = (active: boolean, endsAt: Date | null = null) => ({ ...giveaway, id: "00000000-0000-0000-0000-000000000001", active, startsAt: null, endsAt, adSpendMxn: null, createdAt: new Date(), updatedAt: new Date() });
@@ -54,9 +54,12 @@ describe("campaign landing pages never 404 (ads link to them)", () => {
     expect(campaignIsOpen({ active: false, startsAt: null, endsAt: null }, now)).toBe(false);
   });
 
-  it("still finds the giveaway when the database is down (fixture fallback)", async () => {
+  it("doesn't rebuild the landing page from a fixture when the database fails", async () => {
+    // Throwing keeps the cached page (with the real on/off state) instead of reviving a switched-off campaign.
     db.fail = true;
-    expect(await getCampaignPage("engagement-giveaway", "en")).not.toBeNull();
+    await expect(getCampaignPage("engagement-giveaway", "en")).rejects.toThrow(CampaignReadError);
+    // The lead action still works from the fixture, so no couple gets an error.
+    expect(await resolveCampaign("engagement-giveaway", "en")).not.toBeNull();
   });
 
   it("404s only for a slug that never existed", async () => {

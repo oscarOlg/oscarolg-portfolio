@@ -145,14 +145,15 @@ export async function orderUploadedPhotos(galleryId: string, publicIds: string[]
 
 // ---- Photo actions ---------------------------------------------------------------------------
 
+/** Reads the photo the form points at. Callers check the login first (requireAdmin) themselves. */
 async function photoFromForm(formData: FormData) {
-  await requireAdmin();
   const id = formData.get("photoId");
   if (!isUuid(id)) return null;
   return getPhoto(getDb(), id);
 }
 
 export async function movePhotoAction(formData: FormData): Promise<void> {
+  await requireAdmin();
   const photo = await photoFromForm(formData);
   const direction = formData.get("direction");
   if (!photo || (direction !== "up" && direction !== "down")) return;
@@ -161,6 +162,7 @@ export async function movePhotoAction(formData: FormData): Promise<void> {
 }
 
 export async function setCoverAction(formData: FormData): Promise<void> {
+  await requireAdmin();
   const photo = await photoFromForm(formData);
   if (!photo) return;
   await setGalleryCover(getDb(), photo.galleryId, photo.id);
@@ -168,6 +170,7 @@ export async function setCoverAction(formData: FormData): Promise<void> {
 }
 
 export async function savePhotoAlt(formData: FormData): Promise<void> {
+  await requireAdmin();
   const photo = await photoFromForm(formData);
   if (!photo) return;
   await updatePhoto(getDb(), photo.id, {
@@ -178,6 +181,7 @@ export async function savePhotoAlt(formData: FormData): Promise<void> {
 }
 
 export async function deletePhotoAction(formData: FormData): Promise<void> {
+  await requireAdmin();
   const photo = await photoFromForm(formData);
   if (!photo) return;
   await deletePhoto(getDb(), photo.id);

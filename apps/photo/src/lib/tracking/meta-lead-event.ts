@@ -13,10 +13,6 @@ export type LeadEventInput = {
   /** Campaign slug and type. */
   contentName: string;
   contentCategory: string;
-  /** @deprecated Ignored: no name is sent to Meta (ADR 0011). Kept until submitLead stops passing it. */
-  name?: string | null;
-  /** @deprecated Ignored: no phone is sent to Meta (ADR 0011). */
-  phone?: string | null;
   ip?: string | null;
   userAgent?: string | null;
   fbp?: string | null;
