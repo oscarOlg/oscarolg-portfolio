@@ -67,11 +67,14 @@ notice). Status as of 2026-12-08. Tick items as they're done.
      page cache, so pushes don't use KV's 1,000 writes/day).
    - **Build variables** (Settings → Build → Variables; baked in at build time, so set them here):
      `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `NEXT_PUBLIC_FB_PIXEL_ID`,
-     `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NODE_VERSION=24`. `SITE_INDEXING=on` is added on switch day (production only).
+     `NODE_VERSION=24`. `SITE_INDEXING=on` is added on switch day (production only).
    - **Runtime secrets** (Settings → Variables and Secrets → type *Secret*): `DATABASE_URL`, `AUTH_SECRET`,
      `ADMIN_PASSWORD_HASH`, `LEAD_IP_SALT`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`,
      `META_CAPI_ACCESS_TOKEN`. Preview-only for verification: `META_TEST_EVENT_CODE`, `TRACKING_PREVIEW=on`.
      `DATABASE_URL_UNPOOLED` is only for migrations (GitHub workflow), not needed in Cloudflare.
+     Also add `DATABASE_URL` as an encrypted **build** variable: pages are prerendered at build time, and
+     without it the landings use the repo's campaign files (e.g. their `active` flag) for up to an hour after
+     each deploy, until the hourly refresh reads the DB. Until then, keep the files' `active` in line with /admin.
    - **Database driver** (session 3, done): the app talks to Neon over HTTP (`@neondatabase/serverless`),
      nothing shared between requests. The admin password hash fits the free plan's 10 ms CPU limit (ADR 0009).
    - Where each value comes from (session 3):
@@ -93,12 +96,16 @@ notice). Status as of 2026-12-08. Tick items as they're done.
    - Porkbun → Domain → Nameservers → replace with the two Cloudflare nameservers. Wait for Cloudflare to
      say "Active" (usually under an hour, up to 24 h). The old site keeps working throughout.
 3b. **Cloudinary account** (Oscar, free plan, no card): needed for photo uploads in /admin.
-4. **Privacy notice text** (session 6) on `/aviso-de-privacidad`. The giveaway forms collect personal
-   data (LFPDPPP), so the placeholder shouldn't go live.
+4. **Privacy notice** on `/aviso-de-privacidad` (LFPDPPP). Text by session 6, published by session 2
+   (`apps/photo/src/content/privacy-notice.json`); the giveaway form and a one-line cookie note in the footer
+   link to it. Privacy contact is WhatsApp. Oscar's **full legal name** (`responsibleName` in
+   that file) is filled in (Oscar Ernesto Sanchez Olguin, no accents). Final text from session 6 (ADR 0011).
+   No consent banner (Oscar, 2026-12-10).
+   The notice's "the site doesn't store it" matches the code since PR #33 (anonymous leads, ADR 0011).
 5. **Tracking** (built by session 2, verified by session 4 + Oscar; spec
    `docs/marketing/tracking-plan.md` on `claude/04-marketing`):
-   - Cloudflare: `NEXT_PUBLIC_FB_PIXEL_ID`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` (build variables, public IDs,
-     same names as the old site), `META_CAPI_ACCESS_TOKEN` (secret: Oscar pastes it into Cloudflare himself).
+   - Meta Pixel + Conversions API only; Google Analytics removed (ADR 0011).
+   - Cloudflare: `NEXT_PUBLIC_FB_PIXEL_ID` (build variable, public ID, same name as the old site), `META_CAPI_ACCESS_TOKEN` (secret: Oscar pastes it into Cloudflare himself).
      For preview verification only: `META_TEST_EVENT_CODE`, and `TRACKING_PREVIEW=on` (or open the preview
      with `?debug_tracking=1`). Scripts load in Production only otherwise, and never on `/admin`.
    - Browser: PageView (every page), ViewContent (landings, `/bodas`), Lead (giveaway stored, shares
@@ -106,6 +113,10 @@ notice). Status as of 2026-12-08. Tick items as they're done.
    - Server: CAPI `Lead` via `sendMetaLeadEvent()` (`src/lib/tracking/meta-capi.ts`), called by session 3's
      `submitLead` inside `after()`.
    - Verified on the preview (PageView, ViewContent, Lead deduplicated Browser + Server, Contact) before the switch.
+   - **Cloudflare Web Analytics** (cookieless, free, no code): once `www.oscarolgphoto.com` is on the Worker
+     (switch day step 6), Cloudflare dashboard → Analytics & Logs → Web Analytics → add the site with
+     automatic setup, so Cloudflare adds its beacon at the edge. No env var or script in the app. If automatic
+     setup isn't offered for the Worker, tell session 2: the fallback is the beacon script with a public token.
 6. **Prices** entered in `/admin/paquetes` (production DB). Until then `/bodas` shows "Inversión a consultar".
 7. **Database up to date:** after the merge, GitHub → Actions → **Database (migrate + seed)** → Run
    workflow from `main` (it refuses any other branch: reviewed code only). Run it before the new app's
@@ -128,6 +139,20 @@ notice). Status as of 2026-12-08. Tick items as they're done.
      giveaway photos are updated. It must end green: a failed site photo fails the run. Safe to repeat.
    - If the log says the archive was skipped (private dataset), add `SANITY_API_TOKEN` as a secret
      (Sanity → API → Tokens, Viewer) and run it again. The site photos don't need it.
+
+9. **Code fixes from the December review** (`docs/reviews/2026-12-04-review.md` on `claude/review-2026-12`).
+   Checked against `main` at 384f37e on 2026-12-10:
+   - [ ] **P1** (session 3, in progress): when a campaign is switched off, its landing page returns a 404.
+     The ad URL `/landing/engagement-giveaway` must never 404. Show a "giveaway closed" page instead.
+   - [ ] **P4** (session 3): `src/lib/server/request.ts` falls back to `"dev-only-salt"` when
+     `LEAD_IP_SALT` is missing. In production it should fail loudly instead of hashing IPs with a public salt.
+   - [ ] **P5** (session 3): when `NEXT_PUBLIC_WHATSAPP_NUMBER` is missing, WhatsApp links have no number
+     (`submit-lead.ts` uses `?? ""`). Make the production build fail without it.
+   - [ ] **CF4** (session 3): `request.ts` reads `x-forwarded-for` first. On Cloudflare, read
+     `cf-connecting-ip` first (it can't be spoofed by the visitor), then fall back.
+   - [ ] **P7** (sessions 3 + 6): no retention rule for `leads` and `rate_limit_hits`. Decide how long each
+     is kept (privacy notice, step 4) and delete older rows automatically.
+   - [x] **P8** (session 2): `sesion-concepto` is `active: false` in its campaign file. The DB row is step 7c.
 
 ## Not blocking (can follow the launch)
 

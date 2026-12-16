@@ -9,8 +9,7 @@
     "rights": "Todos los derechos reservados."
   },
   "privacy": {
-    "title": "Aviso de privacidad",
-    "pending": "Estamos preparando este aviso. Sus datos solo se usan para responderles por WhatsApp sobre su boda o sesión, y nunca se venden ni se comparten."
+    "title": "Aviso de privacidad"
   },
   "landing": {
     "galleryTitle": "Algunos momentos reales",
@@ -26,8 +25,6 @@
     "optional": "opcional",
     "name": "Tu nombre",
     "partnerName": "Nombre de tu pareja",
-    "phone": "Tu WhatsApp",
-    "phoneHint": "Por si el mensaje no llega.",
     "weddingDate": "¿Cuándo es la boda?",
     "weddingMonth": "Mes",
     "weddingYear": "Año",
@@ -38,7 +35,7 @@
     "select": "Elijan una opción",
     "submit": "Enviar y abrir WhatsApp",
     "submitting": "Enviando…",
-    "privacyNote": "Al enviar aceptan nuestro <link>aviso de privacidad</link>.",
+    "privacyNote": "Al enviar este formulario aceptan nuestro <link>aviso de privacidad</link>.",
     "errorSummary": "Revisen los campos marcados.",
     "successTitle": "¡Gracias! Ya casi está.",
     "successBody": "Se está abriendo WhatsApp con su mensaje. Solo presionen enviar.",
@@ -116,7 +113,8 @@
   },
   "footer": {
     "followUs": "Síganos",
-    "location": "Ciudad Juárez, Chihuahua · El Paso, Texas"
+    "location": "Ciudad Juárez, Chihuahua · El Paso, Texas",
+    "cookieNote": "Usamos cookies para medir nuestros anuncios. <link>Aviso de privacidad</link>"
   },
   "weddings": {
     "metaTitle": "Fotografía de bodas en Ciudad Juárez y El Paso",

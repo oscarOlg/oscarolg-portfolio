@@ -134,14 +134,17 @@ describe("submitLead", () => {
         "answers.conceptType": "Una película o serie",
         "answers.concept": "Nuestra idea secreta de prueba",
         "answers.hasPhotographer": "Todavía no",
+        "answers.wantsOscar": "Nos gustaría conocer más",
+        "answers.weddingType": "Civil",
         "answers.budget": "Aún no lo sabemos",
+        "answers.callTime": "Fin de semana",
       }),
     );
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(new URL(result.whatsappUrl).searchParams.get("text")).toContain("Nuestra idea secreta de prueba");
     const saved = await getLead(state.db as Db, result.leadId!);
-    expect(saved?.answers).toEqual({ conceptType: "Una película o serie", hasPhotographer: "Todavía no", budget: "Aún no lo sabemos" });
+    expect(saved?.answers).toEqual({ conceptType: "Una película o serie", hasPhotographer: "Todavía no", wantsOscar: "Nos gustaría conocer más", weddingType: "Civil", budget: "Aún no lo sabemos", callTime: "Fin de semana" });
     expect(JSON.stringify(saved)).not.toContain("Ana");
   });
 
@@ -155,20 +158,24 @@ describe("submitLead", () => {
         eventId: randomUUID(),
         "answers.conceptType": "A movie or show",
         "answers.hasPhotographer": "Not yet",
+        "answers.wantsOscar": "We'd like to know more",
+        "answers.weddingType": "Civil",
         "answers.budget": "We don't know yet",
+        "answers.callTime": "Weekend",
       }),
     );
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     const saved = await getLead(state.db as Db, result.leadId!);
-    expect(saved?.answers).toEqual({ conceptType: "Una película o serie", hasPhotographer: "Todavía no", budget: "Aún no lo sabemos" });
+    expect(saved?.answers).toEqual({ conceptType: "Una película o serie", hasPhotographer: "Todavía no", wantsOscar: "Nos gustaría conocer más", weddingType: "Civil", budget: "Aún no lo sabemos", callTime: "Fin de semana" });
   });
 
-  it("applies the campaign's rules", async () => {
+  it("applies the campaign's rules, but never requires the removed phone field", async () => {
+    // The row above still lists phone as required (an older DB row); the form has no phone input (ADR 0011).
     const result = await submitLead(null, giveawayEntry({ phone: "", "answers.hasPhotographer": "" }));
     expect(result).toEqual({
       ok: false,
-      fieldErrors: { phone: ["required"], "answers.hasPhotographer": ["required"] },
+      fieldErrors: { "answers.hasPhotographer": ["required"] },
     });
   });
 
@@ -204,7 +211,7 @@ describe("submitLead", () => {
     // With the DB down the JSON fixture's rules apply, so use answers from its option lists.
     const result = await submitLead(
       null,
-      giveawayEntry({ "answers.hasPhotographer": "Todavía no", "answers.budget": "Aún no lo sabemos" }),
+      giveawayEntry({ "answers.hasPhotographer": "Todavía no", "answers.wantsOscar": "Nos gustaría conocer más", "answers.weddingType": "Civil", "answers.budget": "Aún no lo sabemos", "answers.callTime": "Fin de semana" }),
     );
     expect(result).toMatchObject({ ok: true, leadId: null });
     expect(result.ok && result.whatsappUrl).toContain("https://wa.me/");
@@ -225,7 +232,10 @@ describe("submitLead", () => {
         name: "Ana",
         message: "Historia de prueba.",
         "answers.hasPhotographer": "Todavía no",
+        "answers.wantsOscar": "Nos gustaría conocer más",
+        "answers.weddingType": "Civil",
         "answers.budget": "Aún no lo sabemos",
+        "answers.callTime": "Fin de semana",
         eventId: randomUUID(),
       }),
     );
@@ -261,7 +271,7 @@ describe("submitLead", () => {
   it("still tells Meta when the database is down, but not for bots or rate limits", async () => {
     state.dbDown = true;
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
-    await submitLead(null, giveawayEntry({ "answers.hasPhotographer": "Todavía no", "answers.budget": "Aún no lo sabemos" }));
+    await submitLead(null, giveawayEntry({ "answers.hasPhotographer": "Todavía no", "answers.wantsOscar": "Nos gustaría conocer más", "answers.weddingType": "Civil", "answers.budget": "Aún no lo sabemos", "answers.callTime": "Fin de semana" }));
     log.mockRestore();
     await flushAfter();
     expect(meta.events).toHaveLength(1);

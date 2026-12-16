@@ -9,8 +9,7 @@
     "rights": "All rights reserved."
   },
   "privacy": {
-    "title": "Privacy notice",
-    "pending": "We're preparing this notice. Your details are only used to reply to you on WhatsApp about your wedding or session, and they're never sold or shared."
+    "title": "Privacy notice"
   },
   "landing": {
     "galleryTitle": "A few real moments",
@@ -26,8 +25,6 @@
     "optional": "optional",
     "name": "Your name",
     "partnerName": "Your partner's name",
-    "phone": "Your WhatsApp number",
-    "phoneHint": "In case the message doesn't come through.",
     "weddingDate": "When is the wedding?",
     "weddingMonth": "Month",
     "weddingYear": "Year",
@@ -38,7 +35,7 @@
     "select": "Choose an option",
     "submit": "Send and open WhatsApp",
     "submitting": "Sending…",
-    "privacyNote": "By sending this you accept our <link>privacy notice</link>.",
+    "privacyNote": "By sending this form you accept our <link>privacy notice</link>.",
     "errorSummary": "Please check the highlighted fields.",
     "successTitle": "Thank you! Almost done.",
     "successBody": "WhatsApp is opening with your message. Just press send.",
@@ -116,7 +113,8 @@
   },
   "footer": {
     "followUs": "Follow along",
-    "location": "El Paso, Texas · Ciudad Juárez, Chihuahua"
+    "location": "El Paso, Texas · Ciudad Juárez, Chihuahua",
+    "cookieNote": "We use cookies to measure our ads. <link>Privacy notice</link>"
   },
   "weddings": {
     "metaTitle": "Wedding photography in El Paso and Ciudad Juárez",

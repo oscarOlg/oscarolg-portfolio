@@ -2,7 +2,7 @@
   "$comment": "Concept-session giveaway (Oscar, 2026-12-03). Same shape as a campaigns row (ADR 0008). Photos temporarily on the old Sanity CDN; Oscar may swap them.",
   "slug": "sesion-concepto",
   "type": "giveaway",
-  "active": true,
+  "active": false,
   "startsAt": null,
   "endsAt": null,
   "images": {
@@ -39,7 +39,6 @@
   },
   "coreFields": [
     "partnerName",
-    "phone",
     "weddingDate",
     "venue"
   ],
@@ -103,6 +102,50 @@
       }
     },
     {
+      "id": "wantsOscar",
+      "kind": "select",
+      "required": true,
+      "label": {
+        "es": "¿Les gustaría que fuera su fotógrafo?",
+        "en": "Would you like me to be your wedding photographer?"
+      },
+      "options": {
+        "es": [
+          "Sí, nos encantaría",
+          "Nos gustaría conocer más",
+          "Por ahora solo la sesión"
+        ],
+        "en": [
+          "Yes, we'd love that",
+          "We'd like to know more",
+          "Just the session for now"
+        ]
+      }
+    },
+    {
+      "id": "weddingType",
+      "kind": "select",
+      "required": true,
+      "label": {
+        "es": "¿Qué tipo de boda planean?",
+        "en": "What kind of wedding are you planning?"
+      },
+      "options": {
+        "es": [
+          "Civil",
+          "Religiosa",
+          "Civil y religiosa",
+          "Aún no sabemos"
+        ],
+        "en": [
+          "Civil",
+          "Religious",
+          "Civil and religious",
+          "Not sure yet"
+        ]
+      }
+    },
+    {
       "id": "budget",
       "kind": "select",
       "required": true,
@@ -128,23 +171,23 @@
       }
     },
     {
-      "id": "videoInterest",
+      "id": "callTime",
       "kind": "select",
-      "required": false,
+      "required": true,
       "label": {
-        "es": "¿Les interesaría un video corto con sus mejores momentos de la boda?",
-        "en": "Would you like a short video of the best moments of your wedding?"
+        "es": "¿Cuándo les acomoda más la videollamada?",
+        "en": "When works best for the video call?"
       },
       "options": {
         "es": [
-          "Sí, nos encantaría",
-          "Tal vez",
-          "No por ahora"
+          "Entre semana en la tarde",
+          "Entre semana en la noche",
+          "Fin de semana"
         ],
         "en": [
-          "Yes, we'd love that",
-          "Maybe",
-          "Not for now"
+          "Weekday afternoon",
+          "Weekday evening",
+          "Weekend"
         ]
       }
     }

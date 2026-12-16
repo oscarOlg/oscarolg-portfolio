@@ -24,7 +24,8 @@ describe("LeadForm (engagement giveaway)", async () => {
   it("labels every field and marks optional ones", () => {
     renderForm();
     expect(screen.getByLabelText("Tu nombre")).toBeTruthy();
-    expect(screen.getByLabelText(/Tu WhatsApp/).getAttribute("autocomplete")).toBe("tel");
+    // No phone field: WhatsApp gives Oscar the number (data minimization, 2026-12-10).
+    expect(screen.queryByRole("textbox", { name: /WhatsApp|teléfono/i })).toBeNull();
     expect(screen.getByLabelText(/Nombre de tu pareja/).closest("div")!.textContent).toContain("(opcional)");
     // Short option lists are tappable radio buttons, grouped under their question.
     const budget = screen.getByRole("group", { name: "¿Qué inversión tienen contemplada para su fotografía de boda?" });

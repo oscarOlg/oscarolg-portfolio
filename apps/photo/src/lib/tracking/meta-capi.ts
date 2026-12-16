@@ -16,8 +16,10 @@ export async function sendMetaLeadEvent(input: LeadEventInput): Promise<void> {
   if (!pixelId || !token) return;
   const body: Record<string, unknown> = { data: [buildLeadEvent(input)] };
   if (process.env.META_TEST_EVENT_CODE) body.test_event_code = process.env.META_TEST_EVENT_CODE;
+  // Token in the body, not the URL: URLs end up in logs and proxies.
+  body.access_token = token;
   try {
-    const res = await fetch(`https://graph.facebook.com/${GRAPH_VERSION}/${pixelId}/events?access_token=${encodeURIComponent(token)}`, {
+    const res = await fetch(`https://graph.facebook.com/${GRAPH_VERSION}/${pixelId}/events`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
