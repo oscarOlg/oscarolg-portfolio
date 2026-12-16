@@ -111,7 +111,8 @@ notice). Status as of 2026-12-08. Tick items as they're done.
    workflow from `main` (it refuses any other branch: reviewed code only). Run it before the new app's
    first deploy, and again whenever `packages/db/migrations` or `apps/photo/src/content/campaigns` changes.
    Today it applies migration 0001 (`locations`) and seeds the 23 places. It's safe to repeat: applied
-   migrations are skipped, and the seed only adds what's missing (it never overwrites edits made in /admin).
+   migrations are skipped. The seed adds what's missing and refreshes campaign questions and texts from the
+   code; on/off, dates, photos, prices and locations edited in /admin are kept.
 7b. **Admin configured** (session 3): on the first Cloudflare deploy, open `/admin/login`. The setup screen
    prints `ADMIN_PASSWORD_HASH`, `AUTH_SECRET` and `LEAD_IP_SALT`; add them as Cloudflare secrets and
    redeploy. Check that `/admin/login` then asks for the password and that logging in works.
